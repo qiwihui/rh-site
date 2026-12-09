@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#1d4ed8"/>
+  <rect x="8" y="8" width="48" height="48" rx="12" fill="#ffffff" fill-opacity="0.1" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="32" y="45" fill="#ffffff" font-family="Georgia, Times New Roman, serif" font-size="40" font-weight="700" text-anchor="middle">ζ</text>
+</svg>
