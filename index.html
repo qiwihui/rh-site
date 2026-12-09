@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>黎曼猜想全景脉络：从质数原子到 2026 形式化验证</title>
-<meta name="description" content="基于漫士沉思录视频梳理理解黎曼猜想的 9 幕脉络、24 条公式、21 条定理与 37 位学者机构，含临界线螺旋与零点波形交互实验。" />
+<meta name="description" content="以 9 幕推导脉络为主轴，系统组织理解黎曼猜想的 24 条核心公式、21 条定理猜想、37 位学者机构，并在对应幕次原生嵌入临界线螺旋与零点波形交互实验。" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
@@ -13,14 +13,14 @@
 <link rel="alternate" type="text/plain" title="LLMs Index" href="https://rh.qiwihui.com/llms.txt" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="黎曼猜想全景脉络：从质数原子到 2026 形式化验证" />
-<meta property="og:description" content="基于漫士沉思录视频梳理理解黎曼猜想的 9 幕脉络、24 条公式、21 条定理与 37 位学者机构，含临界线螺旋与零点波形交互实验。" />
+<meta property="og:description" content="以 9 幕推导脉络为主轴，系统组织理解黎曼猜想的 24 条核心公式、21 条定理猜想、37 位学者机构，并在对应幕次原生嵌入临界线螺旋与零点波形交互实验。" />
 <meta property="og:url" content="https://rh.qiwihui.com/" />
 <meta property="og:image" content="https://rh.qiwihui.com/og-cover.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="黎曼猜想全景脉络：从质数原子到 2026 形式化验证" />
-<meta name="twitter:description" content="基于漫士沉思录视频梳理理解黎曼猜想的 9 幕脉络、24 条公式、21 条定理与 37 位学者机构，含临界线螺旋与零点波形交互实验。" />
+<meta name="twitter:description" content="以 9 幕推导脉络为主轴，系统组织理解黎曼猜想的 24 条核心公式、21 条定理猜想、37 位学者机构，并在对应幕次原生嵌入临界线螺旋与零点波形交互实验。" />
 <meta name="twitter:image" content="https://rh.qiwihui.com/og-cover.png" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
@@ -123,16 +123,15 @@
   a:hover { text-decoration: underline; }
 
   .wrap {
-    max-width: 1180px;
+    max-width: 1240px;
     margin: 0 auto;
     padding: 0 20px;
   }
 
-  /* Header */
   .site-header {
     border-bottom: 1px solid var(--border);
     background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
-    padding: 28px 0 22px;
+    padding: 26px 0 20px;
   }
   .header-top {
     display: flex;
@@ -156,7 +155,7 @@
   }
   h1 {
     margin: 0 0 8px;
-    font-size: clamp(24px, 3.4vw, 34px);
+    font-size: clamp(23px, 3.2vw, 33px);
     line-height: 1.24;
     letter-spacing: -0.02em;
   }
@@ -213,7 +212,7 @@
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 12px;
-    margin-top: 18px;
+    margin-top: 16px;
   }
   .kpi-card {
     background: var(--surface);
@@ -224,6 +223,7 @@
     cursor: pointer;
     transition: border-color .15s, transform .15s;
     text-align: left;
+    min-width: 0;
   }
   .kpi-card:hover { border-color: var(--accent); transform: translateY(-1px); }
   .kpi-num {
@@ -239,12 +239,11 @@
     margin-top: 3px;
   }
 
-  /* Sticky Nav */
   .sticky-nav {
     position: sticky;
     top: 0;
     z-index: 40;
-    background: color-mix(in srgb, var(--bg) 90%, transparent);
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border);
   }
@@ -254,11 +253,12 @@
     justify-content: space-between;
     gap: 12px;
     padding: 10px 0;
+    flex-wrap: wrap;
   }
   .nav-links {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 6px;
     overflow-x: auto;
     max-width: 100%;
     min-width: 0;
@@ -268,12 +268,16 @@
   .nav-links::-webkit-scrollbar { display: none; }
   .nav-link {
     white-space: nowrap;
-    padding: 6px 12px;
+    padding: 6px 13px;
     border-radius: 999px;
     font-size: 13px;
     font-weight: 500;
     color: var(--text-2);
     border: 1px solid transparent;
+    background: transparent;
+    cursor: pointer;
+    font-family: inherit;
+    transition: color .15s, background .15s, border-color .15s;
   }
   .nav-link:hover { color: var(--text); background: var(--surface-2); text-decoration: none; }
   .nav-link.active {
@@ -281,9 +285,19 @@
     background: var(--accent-soft);
     border-color: var(--accent-border);
   }
+
+  .search-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 0 1 380px;
+    min-width: 0;
+    max-width: 100%;
+  }
   .global-search {
     position: relative;
-    flex: 0 0 260px;
+    flex: 1 1 240px;
+    min-width: 0;
   }
   .global-search input {
     width: 100%;
@@ -304,39 +318,32 @@
     color: var(--text-3);
     pointer-events: none;
   }
-
-  /* Sections */
-  section.block { padding: 38px 0 12px; scroll-margin-top: 64px; }
-  .sec-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 18px;
+  .search-summary {
+    font-size: 12px;
+    color: var(--text-3);
+    white-space: nowrap;
   }
-  .sec-head h2 {
-    margin: 0;
-    font-size: 22px;
-    letter-spacing: -0.01em;
-  }
-  .sec-desc { margin: 4px 0 0; color: var(--text-2); font-size: 14px; }
 
-  .filter-bar {
-    display: flex;
+  .status-filter-row {
+    display: none;
+    align-items: center;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 16px;
+    padding: 0 0 10px;
+  }
+  .status-filter-row.visible {
+    display: flex;
   }
   .pill {
-    padding: 5px 12px;
+    padding: 4px 11px;
     border-radius: 999px;
     border: 1px solid var(--border-strong);
     background: var(--surface);
     color: var(--text-2);
-    font-size: 13px;
+    font-size: 12.5px;
     cursor: pointer;
     transition: all .15s;
+    font-family: inherit;
   }
   .pill:hover { border-color: var(--accent); color: var(--text); }
   .pill.active {
@@ -345,15 +352,146 @@
     color: #fff;
   }
 
-  /* SVG Diagram */
+  .story-layout {
+    display: grid;
+    grid-template-columns: 236px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+    padding-top: 26px;
+  }
+
+  #actSidebar {
+    position: sticky;
+    top: 72px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+    max-width: 100%;
+    max-height: calc(100vh - 92px);
+    overflow-y: auto;
+  }
+  .sb-heading {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--text-3);
+    padding: 2px 6px 8px;
+    text-transform: uppercase;
+  }
+  .sb-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .sb-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    width: 100%;
+    text-align: left;
+    padding: 7px 9px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-2);
+    cursor: pointer;
+    font-family: inherit;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  .sb-item:hover {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  .sb-item.active {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--accent);
+  }
+  .sb-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .sb-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .sb-ts {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-3);
+    flex-shrink: 0;
+  }
+  .sb-counts {
+    display: flex;
+    gap: 6px;
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--text-3);
+  }
+  .sb-item.active .sb-counts { color: var(--accent); opacity: 0.9; }
+  .sb-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 10px 4px;
+  }
+  .sb-quick {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .sb-quick-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 9px;
+    border-radius: var(--radius-sm);
+    font-size: 12.5px;
+    color: var(--text-2);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    text-decoration: none;
+    font-family: inherit;
+    text-align: left;
+  }
+  .sb-quick-link:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+  #sec-storyline {
+    min-width: 0;
+    max-width: 100%;
+    scroll-margin-top: 76px;
+  }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+  }
+  .sec-desc { margin: 4px 0 0; color: var(--text-2); font-size: 14px; }
+
   .diagram-card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 16px;
+    padding: 14px 16px;
     box-shadow: var(--shadow);
     margin-bottom: 22px;
     overflow-x: auto;
+    max-width: 100%;
+    min-width: 0;
   }
   .diagram-caption {
     font-size: 12.5px;
@@ -374,33 +512,75 @@
   .arc-node rect { transition: stroke .15s, fill .15s; }
   .arc-node:hover rect { stroke: var(--accent); stroke-width: 2; }
 
-  /* Roadmap Cards */
-  .acts-list {
+  #storylineContainer {
     display: flex;
     flex-direction: column;
-    gap: 16px;
-  }
-  .act-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 20px 22px;
-    box-shadow: var(--shadow);
-    scroll-margin-top: 76px;
+    gap: 26px;
     min-width: 0;
     max-width: 100%;
   }
-  .act-top {
+
+  .act-chapter {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    scroll-margin-top: 82px;
+    min-width: 0;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .act-header {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     gap: 12px;
     flex-wrap: wrap;
-    margin-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 14px;
+  }
+  .act-header-main {
+    min-width: 0;
+    flex: 1 1 320px;
+  }
+  .act-badge-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .act-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+  }
+  .act-count-pills {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .count-pill {
+    font-size: 11.5px;
+    font-family: var(--font-mono);
+    color: var(--text-2);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 1px 8px;
   }
   .act-title {
     margin: 0;
-    font-size: 18px;
+    font-size: 19px;
     line-height: 1.35;
   }
   .ts-link {
@@ -417,14 +597,31 @@
     white-space: nowrap;
   }
   .ts-link:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+  .act-narrative {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
   .act-question {
     font-weight: 600;
     color: var(--text);
-    margin: 0 0 10px;
+    margin: 0;
     font-size: 14.5px;
   }
+  .act-question-compact {
+    margin: 0;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 13.5px;
+    color: var(--text-2);
+  }
+  .act-question-compact strong { color: var(--text); }
   .act-steps {
-    margin: 0 0 12px;
+    margin: 0;
     padding-left: 20px;
     color: var(--text-2);
   }
@@ -436,60 +633,64 @@
     border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
     font-size: 13.5px;
     color: var(--text);
-    margin-bottom: 12px;
   }
-  .chip-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    align-items: center;
-  }
-  .chip-group-label {
-    font-size: 12px;
-    color: var(--text-3);
-    margin-right: 2px;
-  }
-  .chip {
-    display: inline-flex;
-    align-items: center;
-    padding: 2px 9px;
-    border-radius: 6px;
-    font-size: 12px;
-    border: 1px solid var(--border);
-    background: var(--surface-2);
-    color: var(--text-2);
-    cursor: pointer;
-    transition: border-color .15s, color .15s;
-  }
-  .chip:hover { border-color: var(--accent); color: var(--accent); }
-  .chip-f { border-color: var(--accent-border); background: var(--accent-soft); color: var(--accent); }
-  .chip-t { border-color: var(--ok-border); background: var(--ok-soft); color: var(--ok); }
-  .chip-p { border-color: var(--border-strong); }
 
-  /* Interactive Labs */
-  .labs-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-  }
-  .lab-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 18px;
-    box-shadow: var(--shadow);
+  .sub-block {
     display: flex;
     flex-direction: column;
     gap: 12px;
+    min-width: 0;
+    max-width: 100%;
   }
-  .lab-card h3 { margin: 0; font-size: 17px; }
-  .lab-sub { margin: 0; font-size: 13px; color: var(--text-2); }
+  .sub-block-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .sub-block-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sub-block-count {
+    font-size: 12px;
+    font-weight: 600;
+    font-family: var(--font-mono);
+    color: var(--text-3);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+
+  .lab-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    scroll-margin-top: 84px;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .lab-card h4 { margin: 0; font-size: 16px; }
+  .lab-sub { margin: 2px 0 0; font-size: 13px; color: var(--text-2); }
   .lab-canvas-wrap {
     position: relative;
     border-radius: var(--radius-sm);
     border: 1px solid var(--border);
-    background: var(--surface-2);
+    background: var(--surface);
     overflow: hidden;
+    min-width: 0;
+    max-width: 100%;
   }
   canvas.lab-canvas {
     display: block;
@@ -500,44 +701,43 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px 12px;
+    gap: 8px 10px;
   }
-  .lab-controls input[type="range"] { flex: 1 1 150px; accent-color: var(--accent); }
+  .lab-controls input[type="range"] { flex: 1 1 150px; min-width: 0; accent-color: var(--accent); }
   .lab-readout {
     font-family: var(--font-mono);
     font-size: 12.5px;
     color: var(--text-2);
-    background: var(--surface-2);
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     padding: 8px 11px;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 6px;
+    overflow-wrap: anywhere;
   }
 
-  /* Grids for Formulas, Theorems, People */
   .card-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+    gap: 14px;
+    min-width: 0;
+    max-width: 100%;
   }
   .people-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px;
+    min-width: 0;
+    max-width: 100%;
   }
   .item-card {
-    background: var(--surface);
+    background: var(--surface-2);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 17px 18px;
-    box-shadow: var(--shadow);
+    padding: 15px 16px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    scroll-margin-top: 76px;
+    gap: 9px;
+    scroll-margin-top: 84px;
     min-width: 0;
     max-width: 100%;
   }
@@ -547,8 +747,9 @@
     align-items: flex-start;
     gap: 8px;
   }
-  .card-title { margin: 0; font-size: 16px; line-height: 1.35; }
-  .card-sub { font-size: 12.5px; color: var(--text-3); margin-top: 2px; }
+  .card-head > div { min-width: 0; }
+  .card-title { margin: 0; font-size: 15.5px; line-height: 1.35; overflow-wrap: anywhere; }
+  .card-sub { font-size: 12px; color: var(--text-3); margin-top: 2px; overflow-wrap: anywhere; }
 
   .badge {
     display: inline-block;
@@ -558,21 +759,23 @@
     border-radius: 999px;
     white-space: nowrap;
     border: 1px solid transparent;
+    flex-shrink: 0;
   }
   .b-proved { background: var(--ok-soft); color: var(--ok); border-color: var(--ok-border); }
   .b-2026 { background: var(--violet-soft); color: var(--violet); border-color: var(--violet-border); }
   .b-equiv { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
   .b-open { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-border); }
-  .b-neutral { background: var(--surface-2); color: var(--text-2); border-color: var(--border); }
+  .b-neutral { background: var(--surface); color: var(--text-2); border-color: var(--border); }
 
   .math-box {
-    background: var(--surface-2);
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
-    padding: 12px 14px;
+    padding: 10px 12px;
     overflow-x: auto;
+    min-width: 0;
     max-width: 100%;
-    font-size: 15px;
+    font-size: 14.5px;
   }
   .math-box .katex-display { margin: 0.2em 0; }
 
@@ -580,7 +783,7 @@
     margin: 0;
     padding: 0;
     list-style: none;
-    font-size: 13px;
+    font-size: 12.5px;
     color: var(--text-2);
     display: flex;
     flex-direction: column;
@@ -591,7 +794,7 @@
   .sym-key {
     font-family: var(--font-mono);
     color: var(--text);
-    background: var(--surface-2);
+    background: var(--surface);
     padding: 1px 6px;
     border-radius: 4px;
     flex-shrink: 0;
@@ -599,13 +802,53 @@
   .card-body { font-size: 13.5px; color: var(--text-2); margin: 0; overflow-wrap: anywhere; }
   .card-body strong { color: var(--text); font-weight: 600; }
 
-  /* Transcript */
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    min-width: 0;
+  }
+  .related-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    border: 1px dashed var(--border-strong);
+    font-size: 12.5px;
+    color: var(--text-3);
+    min-width: 0;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: 6px;
+    font-size: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-2);
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color .15s, color .15s;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+  .chip-f { border-color: var(--accent-border); background: var(--accent-soft); color: var(--accent); }
+  .chip-t { border-color: var(--ok-border); background: var(--ok-soft); color: var(--ok); }
+  .chip-p { border-color: var(--border-strong); }
+
+  section.block { padding: 38px 0 12px; scroll-margin-top: 72px; }
   .transcript-box {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 18px;
     box-shadow: var(--shadow);
+    min-width: 0;
+    max-width: 100%;
   }
   .transcript-toolbar {
     display: flex;
@@ -616,6 +859,7 @@
   }
   .transcript-toolbar input {
     flex: 1 1 260px;
+    min-width: 0;
     padding: 8px 12px;
     border-radius: var(--radius-sm);
     border: 1px solid var(--border-strong);
@@ -630,6 +874,7 @@
     background: var(--bg);
     color: var(--text);
     font-size: 13px;
+    max-width: 100%;
   }
   .transcript-list {
     max-height: 540px;
@@ -649,11 +894,10 @@
     border: 1px solid var(--border);
     align-items: start;
   }
-  .tr-text { font-size: 14px; color: var(--text); }
+  .tr-text { font-size: 14px; color: var(--text); overflow-wrap: anywhere; }
   .tr-act { font-size: 11.5px; color: var(--text-3); margin-top: 3px; }
   mark { background: var(--mark); color: var(--mark-text); padding: 0 2px; border-radius: 3px; }
 
-  /* Highlight pulse on cross-link jump */
   @keyframes pulseTarget {
     0% { box-shadow: 0 0 0 3px var(--accent); border-color: var(--accent); }
     100% { box-shadow: var(--shadow); }
@@ -661,8 +905,7 @@
   .pulse-target { animation: pulseTarget 1.8s ease-out; }
 
   .empty-state {
-    grid-column: 1 / -1;
-    padding: 28px;
+    padding: 36px 24px;
     text-align: center;
     color: var(--text-3);
     background: var(--surface);
@@ -682,16 +925,49 @@
     gap: 12px;
   }
 
-  @media (max-width: 960px) {
-    .labs-grid, .card-grid { grid-template-columns: 1fr; }
+  @media (max-width: 1024px) {
+    .story-layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      padding-top: 18px;
+    }
+    #actSidebar {
+      position: static;
+      max-height: none;
+      overflow-y: visible;
+      padding: 10px;
+    }
+    .sb-heading { display: none; }
+    .sb-list {
+      flex-direction: row;
+      overflow-x: auto;
+      scrollbar-width: none;
+      gap: 8px;
+      padding-bottom: 2px;
+    }
+    .sb-list::-webkit-scrollbar { display: none; }
+    .sb-item {
+      flex: 0 0 auto;
+      width: auto;
+      min-width: 152px;
+      border-color: var(--border);
+      background: var(--surface-2);
+    }
+    .sb-divider { margin: 8px 0; }
+    .sb-quick {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+    .card-grid { grid-template-columns: minmax(0, 1fr); }
     .people-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 640px) {
+    .wrap { padding: 0 14px; }
     .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .people-grid { grid-template-columns: 1fr; }
-    .global-search { flex: 1 1 100%; }
-    .nav-inner { flex-wrap: wrap; }
-    .tr-row { grid-template-columns: 1fr; gap: 6px; }
+    .people-grid { grid-template-columns: minmax(0, 1fr); }
+    .search-group { flex: 1 1 100%; }
+    .act-chapter { padding: 16px; }
+    .tr-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   }
 </style>
 </head>
@@ -716,19 +992,19 @@
     </div>
 
     <div class="kpi-grid">
-      <button class="kpi-card" type="button" data-jump="#sec-roadmap">
+      <button class="kpi-card" type="button" data-focus-jump="all">
         <div class="kpi-num" id="kpiActs">9</div>
         <div class="kpi-label">幕核心推演脉络</div>
       </button>
-      <button class="kpi-card" type="button" data-jump="#sec-formulas">
+      <button class="kpi-card" type="button" data-focus-jump="formulas">
         <div class="kpi-num" id="kpiFormulas">24</div>
         <div class="kpi-label">条核心数学公式</div>
       </button>
-      <button class="kpi-card" type="button" data-jump="#sec-theorems">
+      <button class="kpi-card" type="button" data-focus-jump="theorems">
         <div class="kpi-num" id="kpiTheorems">21</div>
         <div class="kpi-label">条定理与猜想</div>
       </button>
-      <button class="kpi-card" type="button" data-jump="#sec-people">
+      <button class="kpi-card" type="button" data-focus-jump="people">
         <div class="kpi-num" id="kpiPeople">37</div>
         <div class="kpi-label">位学者与机构</div>
       </button>
@@ -736,216 +1012,146 @@
   </div>
 </header>
 
-<nav class="sticky-nav" aria-label="页面导航">
-  <div class="wrap nav-inner">
-    <div class="nav-links">
-      <a class="nav-link active" href="#sec-roadmap">整体脉络</a>
-      <a class="nav-link" href="#sec-labs">交互实验</a>
-      <a class="nav-link" href="#sec-formulas">核心公式</a>
-      <a class="nav-link" href="#sec-theorems">定理与猜想</a>
-      <a class="nav-link" href="#sec-people">人物与机构</a>
-      <a class="nav-link" href="#sec-transcript">原片字幕检索</a>
-    </div>
-    <div class="global-search">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      <input id="globalSearch" type="search" placeholder="筛选公式、定理或人物…" aria-label="全局搜索" />
-    </div>
-  </div>
-</nav>
-
-<main class="wrap">
-  <!-- 1. Roadmap -->
-  <section class="block" id="sec-roadmap">
-    <div class="sec-head">
-      <div>
-        <h2>理解黎曼猜想的整体脉络（9 幕推演主线）</h2>
-        <p class="sec-desc">点击全景图节点或下方卡片中的公式、定理与人物标签，可直接在站内交叉定位。</p>
+<nav class="sticky-nav" aria-label="视角与检索控制栏">
+  <div class="wrap">
+    <div class="nav-inner">
+      <div class="nav-links" id="focusTabs">
+        <button class="nav-link active" type="button" data-focus="all">完整脉络</button>
+        <button class="nav-link" type="button" data-focus="formulas">按脉络看公式</button>
+        <button class="nav-link" type="button" data-focus="theorems">按脉络看定理</button>
+        <button class="nav-link" type="button" data-focus="people">按脉络看人物</button>
+        <a class="nav-link" href="#sec-transcript">原片字幕</a>
       </div>
-    </div>
-
-    <div class="diagram-card">
-      <div class="diagram-caption">
-        <span>逻辑主链与三座桥梁：数论加法 ↔ 质数乘法 → 复平面旋转频谱 → 零点与质数波对偶</span>
-        <span>点击任意节点跳转至对应幕次</span>
-      </div>
-      <svg class="arc-svg" viewBox="0 0 1100 230" role="img" aria-label="黎曼猜想九幕推导全景图">
-        <defs>
-          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
-          </marker>
-        </defs>
-        <!-- Row 1: Acts 0 -> 4 -->
-        <g id="arcGraphEdges" stroke="var(--accent)" stroke-width="1.7" fill="none" opacity="0.65">
-          <path d="M196 52 L226 52" marker-end="url(#arr)"/>
-          <path d="M406 52 L436 52" marker-end="url(#arr)"/>
-          <path d="M616 52 L646 52" marker-end="url(#arr)"/>
-          <path d="M826 52 L856 52" marker-end="url(#arr)"/>
-          <!-- Bend down from Act 4 to Act 5 -->
-          <path d="M946 84 L946 116 L112 116 L112 142" marker-end="url(#arr)"/>
-          <!-- Row 2: Acts 5 -> 8 -->
-          <path d="M226 176 L262 176" marker-end="url(#arr)"/>
-          <path d="M482 176 L518 176" marker-end="url(#arr)"/>
-          <path d="M738 176 L774 176" marker-end="url(#arr)"/>
-        </g>
-        <g id="arcGraphNodes" font-family="PingFang SC, -apple-system, sans-serif">
-          <g class="arc-node" data-act="act-0" transform="translate(16,20)">
-            <rect width="180" height="64" rx="10" fill="var(--violet-soft)" stroke="var(--violet-border)" stroke-width="1.4"/>
-            <text x="12" y="24" font-size="11.5" font-weight="700" fill="var(--violet)">序幕 · 0:00</text>
-            <text x="12" y="45" font-size="13" font-weight="600" fill="var(--text)">2026 Lean 4 震动</text>
-          </g>
-          <g class="arc-node" data-act="act-1" transform="translate(226,20)">
-            <rect width="180" height="64" rx="10" fill="var(--surface-2)" stroke="var(--border-strong)" stroke-width="1.4"/>
-            <text x="12" y="24" font-size="11.5" font-weight="700" fill="var(--accent)">第 1 幕 · 3:28</text>
-            <text x="12" y="45" font-size="13" font-weight="600" fill="var(--text)">质数原子与 Li(x)</text>
-          </g>
-          <g class="arc-node" data-act="act-2" transform="translate(436,20)">
-            <rect width="180" height="64" rx="10" fill="var(--surface-2)" stroke="var(--border-strong)" stroke-width="1.4"/>
-            <text x="12" y="24" font-size="11.5" font-weight="700" fill="var(--accent)">第 2 幕 · 9:17</text>
-            <text x="12" y="45" font-size="13" font-weight="600" fill="var(--text)">欧拉乘积（加法↔乘法）</text>
-          </g>
-          <g class="arc-node" data-act="act-3" transform="translate(646,20)">
-            <rect width="180" height="64" rx="10" fill="var(--surface-2)" stroke="var(--border-strong)" stroke-width="1.4"/>
-            <text x="12" y="24" font-size="11.5" font-weight="700" fill="var(--accent)">第 3 幕 · 16:44</text>
-            <text x="12" y="45" font-size="13" font-weight="600" fill="var(--text)">1859 论文与梅林变换</text>
-          </g>
-          <g class="arc-node" data-act="act-4" transform="translate(856,20)">
-            <rect width="180" height="64" rx="10" fill="var(--surface-2)" stroke="var(--border-strong)" stroke-width="1.4"/>
-            <text x="12" y="24" font-size="11.5" font-weight="700" fill="var(--accent)">第 4 幕 · 30:11</text>
-            <text x="12" y="45" font-size="13" font-weight="600" fill="var(--text)">复数旋转与傅里叶筛</text>
-          </g>
-
-          <g class="arc-node" data-act="act-5" transform="translate(16,144)">
-            <rect width="210" height="64" rx="10" fill="var(--surface-2)" stroke="var(--border-strong)" stroke-width="1.4"/>
-            <text x="12" y="24" font-size="11.5" font-weight="700" fill="var(--accent)">第 5 幕 · 42:07</text>
-            <text x="12" y="45" font-size="13" font-weight="600" fill="var(--text)">解析延拓与临界线诞生</text>
-          </g>
-          <g class="arc-node" data-act="act-6" transform="translate(262,144)">
-            <rect width="220" height="64" rx="10" fill="var(--accent-soft)" stroke="var(--accent-border)" stroke-width="1.6"/>
-            <text x="12" y="24" font-size="11.5" font-weight="700" fill="var(--accent)">第 6 幕 · 56:28</text>
-            <text x="12" y="45" font-size="13" font-weight="600" fill="var(--text)">留数定理与黎曼显式公式</text>
-          </g>
-          <g class="arc-node" data-act="act-7" transform="translate(518,144)">
-            <rect width="220" height="64" rx="10" fill="var(--ok-soft)" stroke="var(--ok-border)" stroke-width="1.4"/>
-            <text x="12" y="24" font-size="11.5" font-weight="700" fill="var(--ok)">第 7 幕 · 1:06:15</text>
-            <text x="12" y="45" font-size="13" font-weight="600" fill="var(--text)">数论推论、RSA 与 GUE</text>
-          </g>
-          <g class="arc-node" data-act="act-8" transform="translate(774,144)">
-            <rect width="262" height="64" rx="10" fill="var(--violet-soft)" stroke="var(--violet-border)" stroke-width="1.6"/>
-            <text x="12" y="24" font-size="11.5" font-weight="700" fill="var(--violet)">第 8 幕 · 1:18:10</text>
-            <text x="12" y="45" font-size="13" font-weight="600" fill="var(--text)">三条路线与 2026 证明复盘</text>
-          </g>
-        </g>
-      </svg>
-    </div>
-
-    <div class="acts-list" id="actsContainer"></div>
-  </section>
-
-  <!-- 2. Interactive Labs -->
-  <section class="block" id="sec-labs">
-    <div class="sec-head">
-      <div>
-        <h2>交互数学实验：亲眼看到“花瓣刺穿原点”与“零点合成质数阶梯”</h2>
-        <p class="sec-desc">两项数值计算完全在浏览器端实时运行：左侧以 22 阶 Borwein 级数精确绘制临界线，右侧用经过数值验算的前 50 对非平凡零点重构切比雪夫阶梯。</p>
-      </div>
-    </div>
-
-    <div class="labs-grid">
-      <div class="lab-card">
-        <div>
-          <h3>实验 A：临界线螺旋花瓣 ζ(1/2 + it)</h3>
-          <p class="lab-sub">当虚部 t 沿着临界线 Re(s)=1/2 攀升时，函数轨迹反复收拢并刺穿坐标原点 (0, 0)。</p>
+      <div class="search-group">
+        <div class="global-search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="globalSearch" type="search" placeholder="筛选公式、定理或人物…" aria-label="全局搜索" />
         </div>
-        <div class="lab-canvas-wrap">
-          <canvas id="canvasSpiral" class="lab-canvas"></canvas>
-        </div>
-        <div class="lab-controls">
-          <button class="btn" id="spiralPlayBtn" type="button">播放</button>
-          <input id="spiralSlider" type="range" min="0" max="45" step="any" value="26.5" aria-label="虚部 t 上限" />
-          <button class="btn" type="button" data-gamma="14.134725">γ₁=14.13</button>
-          <button class="btn" type="button" data-gamma="21.022040">γ₂=21.02</button>
-          <button class="btn" type="button" data-gamma="25.010858">γ₃=25.01</button>
-        </div>
-        <div class="lab-readout" id="spiralReadout">t = 26.50 | ζ(1/2+it) = ...</div>
-      </div>
-
-      <div class="lab-card">
-        <div>
-          <h3>实验 B：零点余弦波叠加还原质数阶梯 ψ(x)</h3>
-          <p class="lab-sub">按显式公式逐步叠加前 N 对非平凡零点的平滑余弦波，观察它们如何压平合数并切出质数幂悬崖。</p>
-        </div>
-        <div class="lab-canvas-wrap">
-          <canvas id="canvasWave" class="lab-canvas"></canvas>
-        </div>
-        <div class="lab-controls">
-          <span style="font-size:13px;color:var(--text-2)">零点对数 N:</span>
-          <input id="waveSlider" type="range" min="0" max="50" step="1" value="15" aria-label="叠加零点对数 N" />
-          <button class="btn" type="button" data-n="0">N=0</button>
-          <button class="btn" type="button" data-n="5">N=5</button>
-          <button class="btn" type="button" data-n="15">N=15</button>
-          <button class="btn" type="button" data-n="50">N=50</button>
-        </div>
-        <div class="lab-readout" id="waveReadout">已叠加前 15 对非平凡零点（蓝线：真实阶梯 ψ(x)；橙线：零点波重构；虚线：主趋势 y=x）</div>
+        <span class="search-summary" id="searchSummary"></span>
       </div>
     </div>
-  </section>
-
-  <!-- 3. Formulas -->
-  <section class="block" id="sec-formulas">
-    <div class="sec-head">
-      <div>
-        <h2>核心公式全览</h2>
-        <p class="sec-desc">涵盖从初等质数分布到 2026 证明平衡式的全链条关键方程，附符号含义与直观解释。</p>
-      </div>
-    </div>
-    <div class="filter-bar" id="formulaFilters">
-      <button class="pill active" type="button" data-cat="all">全部</button>
-      <button class="pill" type="button" data-cat="prime">素数分布</button>
-      <button class="pill" type="button" data-cat="euler">欧拉级数与乘积</button>
-      <button class="pill" type="button" data-cat="transform">生成函数与变换</button>
-      <button class="pill" type="button" data-cat="analytic">延拓、留数与显式公式</button>
-      <button class="pill" type="button" data-cat="consequence">推论与量子物理</button>
-    </div>
-    <div class="card-grid" id="formulasContainer"></div>
-  </section>
-
-  <!-- 4. Theorems -->
-  <section class="block" id="sec-theorems">
-    <div class="sec-head">
-      <div>
-        <h2>定理、推论与猜想状态总表</h2>
-        <p class="sec-desc">清晰区分经典已证定理、视频所述 2026 年 11 月 Lean 4 形式化验证结论、RH/GRH 等价推论以及仍未解决的猜想。</p>
-      </div>
-    </div>
-    <div class="filter-bar" id="theoremFilters">
+    <div class="status-filter-row" id="theoremStatusRow" aria-label="定理状态筛选">
       <button class="pill active" type="button" data-status="all">全部</button>
       <button class="pill" type="button" data-status="proved">经典已证</button>
       <button class="pill" type="button" data-status="proved_2026">2026 形式化验证</button>
       <button class="pill" type="button" data-status="corollary_equiv">推论与等价</button>
       <button class="pill" type="button" data-status="open">仍未解决</button>
     </div>
-    <div class="card-grid" id="theoremsContainer"></div>
-  </section>
+  </div>
+</nav>
 
-  <!-- 5. People & Organizations -->
-  <section class="block" id="sec-people">
-    <div class="sec-head">
-      <div>
-        <h2>关键人物、公司与开源社区</h2>
-        <p class="sec-desc">按历史时期整理原视频提及的所有数学家、物理学家、计算机科学家，以及 2026 年证明背后的机构与社区。</p>
+<main class="wrap">
+  <div class="story-layout">
+    <aside id="actSidebar" aria-label="九幕快速导航">
+      <div class="sb-heading">9 幕脉络目录</div>
+      <div class="sb-list" id="actSidebarList"></div>
+      <div class="sb-divider"></div>
+      <div class="sb-quick">
+        <button class="sb-quick-link" type="button" data-jump-id="lab-spiral" data-jump-type="lab">
+          <span>实验 A · 临界线螺旋</span><span>第 5 幕</span>
+        </button>
+        <button class="sb-quick-link" type="button" data-jump-id="lab-wave" data-jump-type="lab">
+          <span>实验 B · 零点质数波</span><span>第 6 幕</span>
+        </button>
+        <a class="sb-quick-link" href="#sec-transcript">
+          <span>原片字幕检索</span><span>663 段</span>
+        </a>
       </div>
-    </div>
-    <div class="filter-bar" id="peopleFilters">
-      <button class="pill active" type="button" data-era="all">全部</button>
-      <button class="pill" type="button" data-era="classical">古典奠基</button>
-      <button class="pill" type="button" data-era="foundation">19 世纪复分析与数论</button>
-      <button class="pill" type="button" data-era="modern">20 世纪攻关与跨界</button>
-      <button class="pill" type="button" data-era="2026">2026 突破与机构</button>
-    </div>
-    <div class="people-grid" id="peopleContainer"></div>
-  </section>
+    </aside>
 
-  <!-- 6. Transcript -->
+    <section id="sec-storyline">
+      <div class="sec-head">
+        <div>
+          <h2>理解黎曼猜想的整体脉络（9 幕推演主线）</h2>
+          <p class="sec-desc">以 9 幕推导为主轴，将 24 条公式、21 条定理与猜想、37 位学者机构及两项交互数值实验按发生位置原生嵌入每一幕。</p>
+        </div>
+      </div>
+
+      <div class="diagram-card">
+        <div class="diagram-caption">
+          <span>逻辑主链与三座桥梁：数论加法 ↔ 质数乘法 → 复平面旋转频谱 → 零点与质数波对偶</span>
+          <span>点击任意节点跳转至对应幕次</span>
+        </div>
+        <svg class="arc-svg" viewBox="0 0 1100 250" role="img" aria-label="黎曼猜想九幕推导全景图">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+            </marker>
+          </defs>
+          <g id="arcGraphEdges" stroke="var(--accent)" stroke-width="1.7" fill="none" opacity="0.65">
+            <path d="M196 57 L226 57" marker-end="url(#arr)"/>
+            <path d="M406 57 L436 57" marker-end="url(#arr)"/>
+            <path d="M616 57 L646 57" marker-end="url(#arr)"/>
+            <path d="M826 57 L856 57" marker-end="url(#arr)"/>
+            <path d="M946 94 L946 124 L112 124 L112 150" marker-end="url(#arr)"/>
+            <path d="M226 189 L262 189" marker-end="url(#arr)"/>
+            <path d="M482 189 L518 189" marker-end="url(#arr)"/>
+            <path d="M738 189 L774 189" marker-end="url(#arr)"/>
+          </g>
+          <g id="arcGraphNodes" font-family="PingFang SC, -apple-system, sans-serif">
+            <g class="arc-node" data-act="act-0" transform="translate(16,20)">
+              <rect width="180" height="74" rx="10" fill="var(--violet-soft)" stroke="var(--violet-border)" stroke-width="1.4"/>
+              <text x="12" y="23" font-size="11.5" font-weight="700" fill="var(--violet)">序幕 · 0:00</text>
+              <text x="12" y="43" font-size="13" font-weight="600" fill="var(--text)">2026 Lean 4 震动</text>
+              <text class="arc-counts" data-counts-for="act-0" x="12" y="61" font-size="10.5" fill="var(--text-3)"></text>
+            </g>
+            <g class="arc-node" data-act="act-1" transform="translate(226,20)">
+              <rect width="180" height="74" rx="10" fill="var(--surface-2)" stroke="var(--border-strong)" stroke-width="1.4"/>
+              <text x="12" y="23" font-size="11.5" font-weight="700" fill="var(--accent)">第 1 幕 · 3:28</text>
+              <text x="12" y="43" font-size="13" font-weight="600" fill="var(--text)">质数原子与 Li(x)</text>
+              <text class="arc-counts" data-counts-for="act-1" x="12" y="61" font-size="10.5" fill="var(--text-3)"></text>
+            </g>
+            <g class="arc-node" data-act="act-2" transform="translate(436,20)">
+              <rect width="180" height="74" rx="10" fill="var(--surface-2)" stroke="var(--border-strong)" stroke-width="1.4"/>
+              <text x="12" y="23" font-size="11.5" font-weight="700" fill="var(--accent)">第 2 幕 · 9:17</text>
+              <text x="12" y="43" font-size="13" font-weight="600" fill="var(--text)">欧拉乘积（加法↔乘法）</text>
+              <text class="arc-counts" data-counts-for="act-2" x="12" y="61" font-size="10.5" fill="var(--text-3)"></text>
+            </g>
+            <g class="arc-node" data-act="act-3" transform="translate(646,20)">
+              <rect width="180" height="74" rx="10" fill="var(--surface-2)" stroke="var(--border-strong)" stroke-width="1.4"/>
+              <text x="12" y="23" font-size="11.5" font-weight="700" fill="var(--accent)">第 3 幕 · 16:44</text>
+              <text x="12" y="43" font-size="13" font-weight="600" fill="var(--text)">1859 论文与梅林变换</text>
+              <text class="arc-counts" data-counts-for="act-3" x="12" y="61" font-size="10.5" fill="var(--text-3)"></text>
+            </g>
+            <g class="arc-node" data-act="act-4" transform="translate(856,20)">
+              <rect width="180" height="74" rx="10" fill="var(--surface-2)" stroke="var(--border-strong)" stroke-width="1.4"/>
+              <text x="12" y="23" font-size="11.5" font-weight="700" fill="var(--accent)">第 4 幕 · 30:11</text>
+              <text x="12" y="43" font-size="13" font-weight="600" fill="var(--text)">复数旋转与傅里叶筛</text>
+              <text class="arc-counts" data-counts-for="act-4" x="12" y="61" font-size="10.5" fill="var(--text-3)"></text>
+            </g>
+
+            <g class="arc-node" data-act="act-5" transform="translate(16,152)">
+              <rect width="210" height="74" rx="10" fill="var(--surface-2)" stroke="var(--border-strong)" stroke-width="1.4"/>
+              <text x="12" y="23" font-size="11.5" font-weight="700" fill="var(--accent)">第 5 幕 · 42:07</text>
+              <text x="12" y="43" font-size="13" font-weight="600" fill="var(--text)">解析延拓与临界线诞生</text>
+              <text class="arc-counts" data-counts-for="act-5" x="12" y="61" font-size="10.5" fill="var(--text-3)"></text>
+            </g>
+            <g class="arc-node" data-act="act-6" transform="translate(262,152)">
+              <rect width="220" height="74" rx="10" fill="var(--accent-soft)" stroke="var(--accent-border)" stroke-width="1.6"/>
+              <text x="12" y="23" font-size="11.5" font-weight="700" fill="var(--accent)">第 6 幕 · 56:28</text>
+              <text x="12" y="43" font-size="13" font-weight="600" fill="var(--text)">留数定理与黎曼显式公式</text>
+              <text class="arc-counts" data-counts-for="act-6" x="12" y="61" font-size="10.5" fill="var(--text-3)"></text>
+            </g>
+            <g class="arc-node" data-act="act-7" transform="translate(518,152)">
+              <rect width="220" height="74" rx="10" fill="var(--ok-soft)" stroke="var(--ok-border)" stroke-width="1.4"/>
+              <text x="12" y="23" font-size="11.5" font-weight="700" fill="var(--ok)">第 7 幕 · 1:06:15</text>
+              <text x="12" y="43" font-size="13" font-weight="600" fill="var(--text)">数论推论、RSA 与 GUE</text>
+              <text class="arc-counts" data-counts-for="act-7" x="12" y="61" font-size="10.5" fill="var(--text-3)"></text>
+            </g>
+            <g class="arc-node" data-act="act-8" transform="translate(774,152)">
+              <rect width="262" height="74" rx="10" fill="var(--violet-soft)" stroke="var(--violet-border)" stroke-width="1.6"/>
+              <text x="12" y="23" font-size="11.5" font-weight="700" fill="var(--violet)">第 8 幕 · 1:18:10</text>
+              <text x="12" y="43" font-size="13" font-weight="600" fill="var(--text)">三条路线与 2026 证明复盘</text>
+              <text class="arc-counts" data-counts-for="act-8" x="12" y="61" font-size="10.5" fill="var(--text-3)"></text>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div id="storylineContainer"></div>
+    </section>
+  </div>
+
   <section class="block" id="sec-transcript">
     <div class="sec-head">
       <div>
@@ -971,7 +1177,7 @@
   <span>机器索引：<a href="./llms.txt">llms.txt</a> · <a href="./llms-full.txt">llms-full.txt</a> · <a href="./data/content.json">content.json</a></span>
 </footer>
 
-<script id="contentData" type="application/json">{"meta":{"title":"黎曼猜想全景脉络：从质数原子到 2026 形式化验证","subtitle":"基于漫士沉思录《所以，到底什么是黎曼猜想？怎么解决的？》全片 1 小时 30 分逐字整理","domain":"rh.qiwihui.com","canonicalUrl":"https://rh.qiwihui.com/","video":{"videoId":"oFX1JteHx5E","url":"https://www.youtube.com/watch?v=oFX1JteHx5E","title":"【漫士】所以，到底什么是黎曼猜想？怎么解决的？","enTitle":"[Man-Shi] So, What Exactly Is the Riemann Hypothesis? And How Was It Solved?","channel":"漫士沉思录 Meditation Math","channelUrl":"https://www.youtube.com/@manshi_math","publishDate":"2026-11-29","duration":"1:30:37","durationSec":5437,"segmentCount":663},"provenanceNote":"本站点整理的 9 幕脉络、数学推导、历史事件及 2026 年 11 月 Lean 4 证明相关数字与叙述，均严格依据原视频（2026-11-29 发布，663 段字幕）归纳并标注原始时间戳，供系统梳理与溯源学习；站内两项交互数值实验则由浏览器端实时数值计算独立验证。"},"acts":[{"id":"act-0","order":0,"shortTitle":"序幕 · 2026 震动","title":"序幕：临界线螺旋花瓣与 2026 年 11 月的历史性消息","timeRange":"0:00 – 3:28","tsSec":0,"tsLabel":"0:00","coreQuestion":"为什么一个复变函数的零点位置能“掐住上千条数论定理的咽喉”，又为何在 2026 年 11 月以 1,700 万行 Lean 4 代码的形式震动数学界？","steps":["展示复平面临界线 Re(s) = 1/2 上的函数轨迹：随虚部 t 上升，ζ(1/2 + it) 不断收拢并反复精准穿过原点。","回顾希尔伯特名言（沉睡 500 年后醒来的第一个问题），引出黎曼诞辰 200 周年（1826–2026）节点。","按原片叙述记录 2026 年 11 月 20 日进展：Anthropic 数论学家莱文特·阿尔珀格（Levent Alpöge）在 Claude 协助下放出 14 个压缩包、175,187 个 Lean 4 文件（约 1,700 万行代码），完成黎曼猜想与广义黎曼猜想形式化证明。","11 月 21 日 Lean 与 Mathlib 社区通过多个独立实现核验编译通过，确认顶层命题与标准库一字不差且未引入额外公理；但若打印成论文将超 25 万页、重逾一吨，尚无人类读完细节。"],"keyInsight":"我们正处在一个先借助机器形式化验证确认定理成立、再由人类反向压缩并重构直觉的新时代。","formulaIds":["f-zero-wave"],"theoremIds":["t-rh","t-grh"],"personIds":["p-hilbert","p-riemann","p-alpoge","p-anthropic-claude","p-lean-mathlib","p-manshi"]},{"id":"act-1","order":1,"shortTitle":"第 1 幕 · 素数分布","title":"第 1 幕：从石子到素数分布——局部无序与宏观密度","timeRange":"3:28 – 9:17","tsSec":208,"tsLabel":"3:28","coreQuestion":"质数作为不可再分的“算术原子”在局部毫无章法，人类最早是如何发现其宏观统计规律的？","steps":["12 颗石子可排成 3×4 或 2×6 矩形，7 颗石子只能排成单条：引出质数定义与算术基本定理（大于 1 的整数唯一分解为质数乘积）。","2300 年前欧几里得反证法：假定有限质数全乘再加 1 得 N，则任意已知质数除 N 余 1，故必存在新质数。","构造任意大间隙 n!+2, n!+3, …, n!+n 证明质数荒漠可任意长；对比至今未解的最小间隔问题——孪生质数猜想。","1792 年 15 岁高斯分段手算质数表，察觉局部平均密度约为 1/ln x，累加积分即对数积分 Li(x)（1849 年平安夜致恩克信才披露）；1808 年勒让德独立给出经验公式 x/(ln x - 1.08366)。","长期算至 10^19 始终有 π(x) < Li(x)，但 1914 年利特尔伍德借黎曼工具证明两者会无穷次交替反超，首次反超约在 1.398 × 10^316 附近。"],"keyInsight":"只靠逐个枚举永远看不穿 10^316 之外的反转，必须借助超越数轴计数本身的解析函数工具。","formulaIds":["f-pi-li","f-legendre","f-prime-gap"],"theoremIds":["t-fta","t-euclid-inf","t-twin-prime","t-pnt","t-littlewood"],"personIds":["p-euclid","p-gauss","p-encke","p-legendre","p-littlewood"]},{"id":"act-2","order":2,"shortTitle":"第 2 幕 · 欧拉乘积","title":"第 2 幕：欧拉的级数魔术与欧拉乘积——打通加法与乘法","timeRange":"9:17 – 16:44","tsSec":557,"tsLabel":"9:17","coreQuestion":"欧拉如何用无穷级数将全体正整数的“加法”与全体质数的“乘法”焊成同一条等式？","steps":["回顾欧拉对发散级数的“野生”操作（格兰迪级数 1/2、1-2+3-4=1/4、1+2+3+4=-1/12），埋下“解析延拓投影”的伏笔。","用 sin(πx)/(πx) 的零点无穷乘积展开比对 x² 系数，一举解决巴塞尔问题 ∑1/n² = π²/6 及所有偶次幂倒数和。","1737 年推广至 ∑n^(-s)，利用等比级数与算术基本定理推导出欧拉乘积公式：左侧对全整数求和，右侧对全质数连乘。","魔术一：令 s → 1⁺，左侧调和级数分组（每组均大于 1/2）发散至无穷，反推右侧必有无穷多个质数。","魔术二：令 s = 2，两随机整数互质（无共同质因子）的概率恰为 1/ζ(2) = 6/π² ≈ 60.79%。"],"keyInsight":"欧拉乘积是全篇第一座大桥梁：把离散质数的乘法结构，无损编码进了连续变量 s 的无穷级数里。","formulaIds":["f-euler-divergent","f-basel-sin","f-euler-product","f-coprime-prob"],"theoremIds":["t-basel","t-euler-product"],"personIds":["p-euler","p-cauchy"]},{"id":"act-3","order":3,"shortTitle":"第 3 幕 · 1859 论文","title":"第 3 幕：黎曼 1859 年 8 页论文、狄利克雷旅馆与梅林变换","timeRange":"16:44 – 30:11","tsSec":1004,"tsLabel":"16:44","coreQuestion":"黎曼为何把欧拉级数里的实指数换成复数 s = σ + it，又如何搭建从 ζ(s) 通往质数阶梯 ψ(x) 的积分桥梁？","steps":["1859 年 33 岁黎曼提交唯一一篇数论论文《论小于给定值的素数个数》，核心动作是将实数 s 升级为复数 s = σ + it。","从“掷两颗骰子”的加法生成函数出发，说明对调底数与指数后得到的狄利克雷级数 ∑f(n)n^(-s)（“无穷房间旅馆”）天然对应乘法卷积：ζ² ↔ d(n)、ζ(s)ζ(s-1) ↔ σ(n)、ζ(s-1)/ζ(s) ↔ φ(n)。","对欧拉乘积取自然对数 ln ζ(s) 清除混合合数，再求负导数 -ζ'(s)/ζ(s) = ∑Λ(n)n^(-s)，既消掉分数 1/k 又避开复对数的多值麻烦。","定义累加阶梯函数——切比雪夫函数 ψ(x) = ln lcm(1,…,⌊x⌋)，说明证明 ψ(x) ~ x 即等价于素数定理 π(x) ~ x/ln x。","用三维立体“竖切 vs 横切”（分部积分）建立梅林变换，再做变量代换 x = e^u 化为拉普拉斯变换；但在纯实数里衰减曲线混杂，无法直接反演解出 ψ(x)。"],"keyInsight":"在纯实数域里，每个质数的贡献混成了一个单一数字，必须借用复数把指数变成可分辨频率的旋转。","formulaIds":["f-dirichlet-series","f-log-deriv-mangoldt","f-chebyshev-psi","f-mellin-laplace"],"theoremIds":["t-pnt"],"personIds":["p-riemann","p-dirichlet","p-mangoldt","p-chebyshev"]},{"id":"act-4","order":4,"shortTitle":"第 4 幕 · 复数旋转","title":"第 4 幕：复数旋转、单位根筛选与傅里叶频谱对偶","timeRange":"30:11 – 42:07","tsSec":1811,"tsLabel":"30:11","coreQuestion":"引入虚数 i 后，复数怎样充当“筛子”，从无穷级数中精确提取出指定质数幂的信息并反演阶梯函数？","steps":["从 i² = -1 张成二维复平面，利用 (u, iu) 相似斜坐标系直觉证明复数乘法的几何本质：模长相乘、幅角相加。","用 5 次单位根正五边形对称抵消，秒解“{1,…,2000} 中元素和为 5 的倍数的子集个数”竞赛题，揭示离散傅里叶筛选原理。","过渡到连续版本：欧拉公式 e^(it) = cos t + i sin t 驱动匀速圆周运动；乘以反向旋转因子并取积分平均，可令目标频率静止保留、其余频率归零。","代入复数 s = σ + it 后，每一项 n^(-σ-it) 拥有唯一转速 ln n；沿竖直线扫描 -ζ'(s)/ζ(s) 即可筛出质数幂的尖锐谱线 Λ(n)。","将完全相同的复频谱反演用于 ψ(e^u) 的拉普拉斯变换，得到沿竖直线积分还原 ψ(x) 的佩龙逆变换公式。"],"keyInsight":"虚部 t 为每个正整数赋予了独一无二的旋转角频率 ln n，这是解析数论与傅里叶分析汇流的真正开关。","formulaIds":["f-euler-complex-exp","f-roots-of-unity","f-perron-inverse"],"theoremIds":["t-euler-product"],"personIds":["p-euler","p-riemann","p-mangoldt"]},{"id":"act-5","order":5,"shortTitle":"第 5 幕 · 解析延拓","title":"第 5 幕：复平面地形图、解析延拓与黎曼猜想的诞生","timeRange":"42:07 – 56:28","tsSec":2527,"tsLabel":"42:07","coreQuestion":"原始级数在 Re(s) ≤ 1 发散，为何 left-half 平面上的 ζ(s) 函数值依然唯一确定？非平凡零点为何落在临界线上？","steps":["用“高度 = |ζ(s)|、彩虹色 = 幅角”绘制四维复变函数地形图：在 Re(s) > 1 箭头螺旋收敛；沿边界 Re(s) = 1 上下点并不发散，只有 (1,0) 是一根孤立的极点“烟囱”。","类比 1/(1-z) 理解级数收敛圆只是“局部窗口”；引入交错 η(s) 将 ζ(s) 合法推至 Re(s) > 0，黎曼再用积分延拓至全平面并给出 s ↔ 1-s 函数方程。","解释全纯函数（处处可导）的刚性：局部只能旋转+等比缩放（保角方格），一旦在 Re(s) > 1 定死，向全平面铺开的延拓 100% 唯一。","用翻转 sigmoid 函数 1/(1+e^u) 在 u=0 的对称性与各阶导数，一次性重现欧拉的 -1/12 并锁死全体负偶数 -2, -4, -6,… 为“平凡零点”。","由函数方程左右对称性与 Re(s) > 1 无零点推出：一切非平凡零点必落于临界带 0 ≤ Re(s) ≤ 1；黎曼手算前几个零点（1/2+14.1347i 等）均在对称轴 Re(s) = 1/2 上，由此提出黎曼猜想。"],"keyInsight":"全纯函数的刚性锁死了发散域之外唯一真实的 ζ(s) 版图，欧拉早年“扯淡”的 -1/12 正是这座唯一冰山在水面下的真实轮廓。","formulaIds":["f-eta-sigmoid","f-functional-eq"],"theoremIds":["t-analytic-uniq","t-functional-eq","t-rh"],"personIds":["p-riemann","p-euler","p-cauchy"]},{"id":"act-6","order":6,"shortTitle":"第 6 幕 · 显式公式","title":"第 6 幕：柯西留数定理与黎曼显式公式——零点与质数的对偶","timeRange":"56:28 – 1:06:15","tsSec":3388,"tsLabel":"56:28","coreQuestion":"黎曼如何把竖直线上的连续积分变成离散零点求和，并让素数定理与黎曼猜想的等价含义彻底透明？","steps":["展示对数负导数 -ζ'(s)/ζ(s) 如何像多项式分解一样，把 ζ(s) 的每个零点 ρ 变成留数为 -1 的独立简单极点。","用“小方格保角抵消”直观证明柯西积分定理，并收缩围道得到留数定理：封闭路径积分仅取决于内部极点的留数之和 2πiA。","将竖直线补成向左无限延展的大矩形（上、下、左三边趋于 0），收集四类极点留数得到黎曼显式公式：ψ(x) = x - ∑ x^ρ/ρ - ln(2π) - (1/2)ln(1 - x^(-2))。","把共轭零点对 ρ = β ± iγ 合并成实余弦波：虚部 γ 决定振荡频率，实部 β 决定振幅包络 x^β；质数阶梯实为线性主项与无穷多列零点声波叠加的“方波”。","直接看穿等价性：1896 年阿达马与德拉瓦莱普桑证明 β=1 线上无零点即获素数定理；RH 等价于所有波动振幅被压至最低限度 x^(1/2)，反过来若能证误差不超过 x^(1/2+ε) 就等价于证成 RH（2026 反向路线）。"],"keyInsight":"质数幂是 ζ(s) 在竖直线频谱里的频率，而 ζ(s) 的非平凡零点反过来又是质数阶梯波的频率——二者构成完美的傅里叶对偶。","formulaIds":["f-cauchy-residue","f-explicit-formula","f-zero-wave"],"theoremIds":["t-cauchy-residue","t-explicit-formula","t-pnt","t-rh"],"personIds":["p-cauchy","p-riemann","p-hadamard","p-vallee-poussin","p-chebyshev"]},{"id":"act-7","order":7,"shortTitle":"第 7 幕 · 推论与量子","title":"第 7 幕：从猜想到定理——数论推论、密码学与量子混沌","timeRange":"1:06:15 – 1:18:10","tsSec":3975,"tsLabel":"1:06:15","coreQuestion":"如果黎曼猜想与广义黎曼猜想成立，上千条数论定理、RSA 密码系统与重原子核物理会发生什么？","steps":["更换“狄利克雷旅馆”房客为周期乘法特征 χ(n)，得到狄利克雷 L-函数与广义黎曼猜想（GRH）；推出尾数为 1/3/7/9 的质数分布公平且任何合法生日尾数首见质数上限可控。","米尔斯常数 A ≈ 1.30637788386 的最小性依赖每对相邻立方数间必有质数（间距 ~3x^(2/3) 远大于 RH 误差 √x ln²x）；而勒让德猜想（平方数间距 ~2√x）仍卡在对数因子而未解决。","澄清误解：RSA 加密靠大数质因数分解困难，RH 无法分解整数故不会破译密码；相反 GRH 使米勒–拉宾素性检验无需赌概率，只需测试 ≤ 2(ln n)² 底数即可确定判别。","从柏拉图《法律篇》城邦理想数 5040 出发，介绍 1984 年罗宾等价定理：对一切 n > 5040，σ(n) < e^γ n ln ln n 当且仅当 RH 成立。","1972 年蒙哥马利算出零点间距呈 1 - (sin πu / πu)² 排斥分布，普林斯顿下午茶被戴森认出与铀-238 重核能级的随机矩阵 GUE 完全一致；奥德利兹科在 10^20 零点验证，呼应至今神秘的希尔伯特–波利亚厄米特算符。"],"keyInsight":"最纯粹的算术原子与重原子核量子能级共享同一套排斥规律，而承载这一规律的量子物理算符至今仍隐身于迷雾之中。","formulaIds":["f-dirichlet-l","f-mills-const","f-robin-ineq","f-gue-pair"],"theoremIds":["t-grh","t-mills","t-legendre","t-miller-rabin","t-robin","t-hilbert-polya"],"personIds":["p-dirichlet","p-mills","p-legendre","p-miller","p-rabin","p-plato","p-robin","p-montgomery","p-dyson","p-odlyzko","p-hilbert","p-polya"]},{"id":"act-8","order":8,"shortTitle":"第 8 幕 · 2026 突破与未来","title":"第 8 幕：2026 突破复盘——三条路线、Lean 4 验证与大阐释时代","timeRange":"1:18:10 – 1:30:37","tsSec":4690,"tsLabel":"1:18:10","coreQuestion":"167 年三条攻关路线各自走到哪一步？阿尔珀格与 Claude 如何走通第三条路，人类数学家接下来的角色又是什么？","steps":["梳理历史三条路线：①正面算临界线零点占比（1914 哈代证无穷多、1942 塞尔伯格证正比例、2026 夏 AI 推至 67.2% 且数值验算超 10 万亿零点，但难到 100%）；②寻找物理厄米特算符；③有限域函数域类比（韦伊/德利涅已证，核心是斯捷潘诺夫高重数辅助多项式求导法）。","转述 Claude 对 2026 证明思路的解释：走第三条路配合“反向误差界”，针对整数无法直接求导的难点，借高阶自守形式构造长度 m 的 θ-提升格点链模拟高阶重数，由 x/m + m 在 m = √x 取得均值不等式平衡，从而将误差锁死在 √x。","解释 Lean 4 为何“无人读完却可确认成立”：每步推理化为严格类型检查，缺少前提或循环论证即报错拒绝编译；社区核验顶层陈述与标准库一致且无额外公理。","还原人类专家与 AI 的真实分工：证明面对 1000^20 = 10^60 分叉迷宫，阿尔珀格（哈佛本科、普林斯顿巴尔加瓦博士，此前与 Claude 解决雅可比猜想、6 维球面复结构及无外力 NS 爆破解）用直觉选对方向，Claude 接管跨领域检索与千万行编码。","展望“大压缩与大阐释时代”：塞尔瑙等人用程序与 AI 把 1,700 万行代码压缩到 30 万行可读版与 7.6 万行紧凑版，并出现一两百页讲义；引述 MIT 萨瑟兰感叹与麦克斯韦 20 方程到亥维赛 4 方程的类比——提炼启发人类直觉的视角将成为数学核心任务。"],"keyInsight":"正如亥维赛把麦克斯韦的 20 个繁琐方程提炼成 4 个矢量方程，未来数学的重要使命在于把机器挖掘出的庞大矿石压缩成点亮人类直觉的简洁理论。","formulaIds":["f-theta-balance","f-explicit-formula"],"theoremIds":["t-hardy-selberg","t-weil-deligne","t-rh","t-grh","t-2026-sibling"],"personIds":["p-hardy","p-selberg","p-weil","p-deligne","p-stepanov","p-alpoge","p-bhargava","p-anthropic-claude","p-lean-mathlib","p-sernau","p-sutherland","p-maxwell","p-heaviside","p-manshi"]}],"formulas":[{"id":"f-pi-li","name":"素数计数函数与对数积分渐近式","category":"prime","latex":"\\pi(x) \\sim \\operatorname{Li}(x) = \\int_2^x \\frac{dt}{\\ln t} \\sim \\frac{x}{\\ln x}","plainFallback":"π(x) ~ Li(x) = ∫_2^x (1 / ln t) dt ~ x / ln x","symbols":[{"sym":"\\pi(x)","meaning":"不超过实数 x 的质数个数（此处 π 表示 prime 计数，非圆周率）"},{"sym":"\\operatorname{Li}(x)","meaning":"高斯提出的对数积分，将局部质数密度 1/ln t 累加"}],"intuition":"在 x 附近随机抓一个整数，它是质数的平均概率约为 1/ln x；把局部概率从 2 一路积分到 x 即得总数估计。","roleInArc":"确立高斯在 1792 年察觉的宏观规律，也是后续所有复分析机器最终要精确解释和控界的对象。","actId":"act-1","tsSec":401,"tsLabel":"6:41","personIds":["p-gauss","p-encke","p-littlewood"],"theoremIds":["t-pnt","t-littlewood"]},{"id":"f-legendre","name":"勒让德素数经验近似公式","category":"prime","latex":"\\pi(x) \\approx \\frac{x}{\\ln x - 1.08366}","plainFallback":"π(x) ≈ x / (ln x - 1.08366)","symbols":[{"sym":"1.08366","meaning":"勒让德在千万量级内通过数据拟合凑出的经验修正偏置"}],"intuition":"在 10^7 范围内比直接写 x/ln x 更贴合数据，但它只是局部经验拟合，进入更大尺度后会偏离对数积分的主导规律。","roleInArc":"说明光靠有限范围曲线拟合容易误判渐近结构，需要严谨分析。","actId":"act-1","tsSec":451,"tsLabel":"7:31","personIds":["p-legendre"],"theoremIds":["t-pnt"]},{"id":"f-prime-gap","name":"任意长连续合数（素数间隔）构造","category":"prime","latex":"n!+2,\\; n!+3,\\; \\dots,\\; n!+n \\quad (\\text{共 } n-1 \\text{ 个连续合数})","plainFallback":"n! + 2, n! + 3, ..., n! + n （共 n-1 个连续合数）","symbols":[{"sym":"n!","meaning":"1 到 n 的乘积，可被 2, 3, …, n 全部整除"}],"intuition":"n!+k 必然有因子 k（2 ≤ k ≤ n），因此可人为制造任意宽度的“无质数荒漠”。","roleInArc":"反衬质数局部极度不规则：既有任意大的间隔，又有相距为 2 的孪生质数悬念。","actId":"act-1","tsSec":315,"tsLabel":"5:15","personIds":["p-euclid"],"theoremIds":["t-euclid-inf","t-twin-prime"]},{"id":"f-euler-divergent","name":"欧拉发散级数操作（切萨罗/解析值原型）","category":"euler","latex":"\\sum_{n=1}^{\\infty} (-1)^{n-1} = \\frac{1}{2},\\quad \\sum_{n=1}^{\\infty} (-1)^{n-1} n = \\frac{1}{4},\\quad 1+2+3+4+\\cdots \\leftrightarrow -\\frac{1}{12}","plainFallback":"1 - 1 + 1 - … = 1/2；1 - 2 + 3 - 4 + … = 1/4；1 + 2 + 3 + 4 + … ↔ -1/12","symbols":[{"sym":"-1/12","meaning":"不是普通加法收敛和，而是解析延拓后 ζ(-1) 的唯一取值"}],"intuition":"普通加法意义下这些级数显然发散，但欧拉用错位相减得到的数字，恰恰吻合高维全纯函数延拓后的“投影”。","roleInArc":"第 2 幕设下的核心悬念，直到第 5 幕解析延拓与翻转 sigmoid 才揭晓其严格含义。","actId":"act-2","tsSec":574,"tsLabel":"9:34","personIds":["p-euler","p-cauchy"],"theoremIds":["t-analytic-uniq"]},{"id":"f-basel-sin","name":"正弦无穷乘积展开与巴塞尔级数","category":"euler","latex":"\\frac{\\sin(\\pi x)}{\\pi x} = \\prod_{n=1}^{\\infty}\\left(1 - \\frac{x^2}{n^2}\\right) \\implies \\zeta(2)=\\sum_{n=1}^{\\infty}\\frac{1}{n^2}=\\frac{\\pi^2}{6}","plainFallback":"sin(πx)/(πx) = ∏(1 - x²/n²) ⇒ ∑ 1/n² = π²/6","symbols":[{"sym":"\\pm n","meaning":"sin(πx)/(πx) 的全体非零根为全体非零整数"},{"sym":"\\zeta(2)","meaning":"正整数平方倒数和，约 1.6449"}],"intuition":"把三角函数比作“无穷次多项式”，按所有零点写成乘积后比对 x² 泰勒系数，立得 π²/6。","roleInArc":"为欧拉研究 ∑n^(-s) 奠基，也示范了“按零点做乘积分解”的思想（第 6 幕黎曼会如法炮制用于 ζ(s)）。","actId":"act-2","tsSec":651,"tsLabel":"10:51","personIds":["p-euler"],"theoremIds":["t-basel"]},{"id":"f-euler-product","name":"欧拉乘积公式（加法与乘法之桥）","category":"euler","latex":"\\zeta(s) = \\sum_{n=1}^{\\infty} \\frac{1}{n^s} = \\prod_{p\\in\\mathbb{P}} \\frac{1}{1 - p^{-s}} \\qquad (\\operatorname{Re}(s) > 1)","plainFallback":"ζ(s) = ∑_{n=1}^∞ 1/n^s = ∏_{p质数} 1/(1 - p^{-s})  (Re(s) > 1)","symbols":[{"sym":"p \\in \\mathbb{P}","meaning":"遍历全体质数 2, 3, 5, 7, 11, …"},{"sym":"\\frac{1}{1-p^{-s}}","meaning":"几何级数 1 + p^{-s} + p^{-2s} + … 的求和"}],"intuition":"展开右侧无穷乘积时从每个质数括号里各选一项次幂相乘，按算术基本定理正好不重不漏拼出每一个正整数 n。","roleInArc":"解析数论的起点：把离散质数信息完全装进复分析函数 ζ(s) 中。","actId":"act-2","tsSec":746,"tsLabel":"12:26","personIds":["p-euler"],"theoremIds":["t-euler-product","t-fta","t-euclid-inf"]},{"id":"f-coprime-prob","name":"随机两整数互质概率","category":"euler","latex":"P(\\gcd(a,b)=1) = \\prod_{p\\in\\mathbb{P}}\\left(1 - \\frac{1}{p^2}\\right) = \\frac{1}{\\zeta(2)} = \\frac{6}{\\pi^2} \\approx 60.79\\%","plainFallback":"P(gcd(a,b)=1) = ∏(1 - 1/p²) = 1/ζ(2) = 6/π² ≈ 60.79%","symbols":[{"sym":"1 - p^{-2}","meaning":"两个随机整数不同时被质数 p 整除的独立概率"}],"intuition":"互质等于闯过每一个质数“不同时整除”的关卡，全部独立概率相乘正好撞上欧拉乘积在 s=2 的倒数。","roleInArc":"用直观的蒙特卡洛实验展现欧拉乘积的跨界威力。","actId":"act-2","tsSec":910,"tsLabel":"15:10","personIds":["p-euler"],"theoremIds":["t-euler-product","t-basel"]},{"id":"f-dirichlet-series","name":"狄利克雷级数与常见数论卷积","category":"transform","latex":"\\sum_{n=1}^{\\infty}\\frac{f(n)}{n^s},\\quad \\zeta(s)^2=\\sum\\frac{d(n)}{n^s},\\quad \\zeta(s)\\zeta(s-1)=\\sum\\frac{\\sigma(n)}{n^s},\\quad \\frac{\\zeta(s-1)}{\\zeta(s)}=\\sum\\frac{\\varphi(n)}{n^s}","plainFallback":"∑ f(n)/n^s；ζ² ↔ d(n)；ζ(s)ζ(s-1) ↔ σ(n)；ζ(s-1)/ζ(s) ↔ φ(n)","symbols":[{"sym":"d(n)","meaning":"n 的正约数个数"},{"sym":"\\sigma(n)","meaning":"n 的所有正约数之和"},{"sym":"\\varphi(n)","meaning":"欧拉 totient 函数，不超过 n 且与 n 互质的正整数个数"}],"intuition":"“无穷房间旅馆”的门牌底座是 n^s，相乘时指数相加变为下标相乘（ab = n），因此成为乘法数论的生成函数。","roleInArc":"说明 ζ(s) 的四则运算会自动生成各类整数规律，引出研究质数时要找的特定导数形式。","actId":"act-3","tsSec":1163,"tsLabel":"19:23","personIds":["p-dirichlet","p-euler","p-riemann"],"theoremIds":["t-euler-product"]},{"id":"f-log-deriv-mangoldt","name":"对数负导数与冯·曼戈尔特函数","category":"transform","latex":"-\\frac{\\zeta'(s)}{\\zeta(s)} = \\sum_{n=1}^{\\infty}\\frac{\\Lambda(n)}{n^s},\\qquad \\Lambda(n)=\\begin{cases}\\ln p & n=p^k\\ (k\\ge 1)\\\\ 0 & \\text{其他}\\end{cases}","plainFallback":"-ζ'(s)/ζ(s) = ∑ Λ(n)/n^s，其中 n = p^k 时 Λ(n) = ln p，其余为 0","symbols":[{"sym":"\\Lambda(n)","meaning":"冯·曼戈尔特函数，只在质数幂 p^k 处非零，抹掉所有混合合数"}],"intuition":"对乘积取对数将质数幂拆成单独行列，再求负导数既消掉了分数 1/k，又避开复数 ln 的多值困扰。","roleInArc":"把原本藏在乘积里的质数单独提纯出来，并直接为第 6 幕将零点变成简单极点做好铺垫。","actId":"act-3","tsSec":1434,"tsLabel":"23:54","personIds":["p-mangoldt","p-riemann"],"theoremIds":["t-explicit-formula"]},{"id":"f-chebyshev-psi","name":"切比雪夫阶梯函数 ψ(x)","category":"transform","latex":"\\psi(x) = \\sum_{n \\le x} \\Lambda(n) = \\sum_{p^k \\le x} \\ln p = \\ln \\operatorname{lcm}(1, 2, \\dots, \\lfloor x \\rfloor)","plainFallback":"ψ(x) = ∑_{n≤x} Λ(n) = ln lcm(1, 2, …, ⌊x⌋)","symbols":[{"sym":"\\psi(x)","meaning":"第二切比雪夫函数，在质数幂 p^k 处向上跳起高度 ln p 的阶梯"},{"sym":"\\operatorname{lcm}","meaning":"1 到 ⌊x⌋ 所有正整数的最小公倍数"}],"intuition":"相比直接数 π(x)，ψ(x) 在解析上极干净；高次幂贡献仅 O(√x ln x) 可忽略，因此 ψ(x) ~ x 就等价于素数定理。","roleInArc":"作为连接数轴质数分布与复平面显式公式的直接主角。","actId":"act-3","tsSec":1450,"tsLabel":"24:10","personIds":["p-chebyshev","p-mangoldt"],"theoremIds":["t-pnt","t-explicit-formula"]},{"id":"f-mellin-laplace","name":"梅林变换与换元后的拉普拉斯变换","category":"transform","latex":"-\\frac{\\zeta'(s)}{s\\,\\zeta(s)} = \\int_1^{\\infty} \\psi(x)\\,x^{-s-1}\\,dx = \\int_0^{\\infty} \\psi(e^u)\\,e^{-su}\\,du","plainFallback":"-ζ'(s)/(s ζ(s)) = ∫_1^∞ ψ(x) x^{-s-1} dx = ∫_0^∞ ψ(e^u) e^{-su} du","symbols":[{"sym":"x = e^u","meaning":"指数换元，把分部积分指数 x^{-s-1} 化为标准拉普拉斯核 e^{-su}"}],"intuition":"把阶梯立体的体积分别“竖切”和“横切”，即可把离散求和 ∑Λ(n)n^{-s} 变成连续积分。","roleInArc":"将待求函数 ψ(x) 装进积分号，等待复数傅里叶反演将其释放出来。","actId":"act-3","tsSec":1679,"tsLabel":"27:59","personIds":["p-riemann","p-chebyshev"],"theoremIds":["t-explicit-formula"]},{"id":"f-euler-complex-exp","name":"欧拉公式与复指数旋转","category":"transform","latex":"e^{it} = \\cos t + i\\sin t,\\qquad n^{-(\\sigma+it)} = n^{-\\sigma}\\, e^{-i(t\\ln n)}","plainFallback":"e^{it} = cos t + i sin t；n^{-(σ+it)} = n^{-σ} · e^{-i t ln n}","symbols":[{"sym":"\\sigma","meaning":"复变量 s 的实部，控制箭头长度衰减速度"},{"sym":"t\\ln n","meaning":"复变量虚部给第 n 项赋予的独特旋转角度与角速度 ln n"}],"intuition":"指数上加虚数 i 把单调增减变成匀速圆周旋转；因 ln n 严格递增，不同整数有了互不撞车的唯一频率。","roleInArc":"解释为何必须把实数 s 推到复平面：唯有旋转才能在平均后相互抵消并分离频率。","actId":"act-4","tsSec":2159,"tsLabel":"35:59","personIds":["p-euler","p-riemann"],"theoremIds":["t-explicit-formula"]},{"id":"f-roots-of-unity","name":"五次单位根对称抵消筛选","category":"transform","latex":"\\sum_{j=0}^{4} \\omega^{jk} = \\begin{cases} 5 & 5\\mid k \\\\ 0 & 5\\nmid k \\end{cases} \\qquad (\\omega = e^{2\\pi i/5})","plainFallback":"∑_{j=0}^4 ω^{jk} = 5 (当 5|k) 或 0 (当 5∤k)","symbols":[{"sym":"\\omega","meaning":"正五边形单位圆上的原始 5 次单位根，满足 1+ω+ω²+ω³+ω⁴ = 0"}],"intuition":"非 5 倍数的次幂在正五边形顶点上合力归零；连续化之后正是反向旋转筛选目标频率的傅里叶变换。","roleInArc":"作为离散版的“频率筛”，帮助无复变基础的观众直觉看懂复积分反演。","actId":"act-4","tsSec":1970,"tsLabel":"32:50","personIds":["p-euler"],"theoremIds":[]},{"id":"f-perron-inverse","name":"佩龙复积分反演公式","category":"transform","latex":"\\psi(x) = \\frac{1}{2\\pi i} \\int_{c-i\\infty}^{c+i\\infty} \\left(-\\frac{\\zeta'(s)}{\\zeta(s)}\\right) \\frac{x^s}{s}\\,ds \\qquad (c > 1)","plainFallback":"ψ(x) = (1 / 2πi) ∫_{c-i∞}^{c+i∞} (-ζ'(s)/ζ(s)) (x^s / s) ds  (c > 1)","symbols":[{"sym":"c > 1","meaning":"位于级数绝对收敛右半平面的竖直积分直线"}],"intuition":"把梅林/拉普拉斯变换沿着竖直线做傅里叶逆变换，直接把质数阶梯函数 ψ(x) 从积分号里解出来。","roleInArc":"连接第 4 幕频谱分析与第 6 幕留数定理围道计算的关键桥梁。","actId":"act-4","tsSec":2480,"tsLabel":"41:20","personIds":["p-riemann","p-cauchy"],"theoremIds":["t-explicit-formula","t-cauchy-residue"]},{"id":"f-eta-sigmoid","name":"狄利克雷 η 函数延拓与翻转 Sigmoid 母函数","category":"analytic","latex":"\\zeta(s)=\\frac{\\eta(s)}{1-2^{1-s}},\\qquad \\sum_{n=1}^{\\infty}(-1)^{n-1}e^{-nu} = \\frac{1}{1+e^u} \\implies \\zeta(-1)=-\\frac{1}{12},\\; \\zeta(-2k)=0","plainFallback":"ζ(s) = η(s)/(1 - 2^{1-s})；∑(-1)^{n-1} e^{-nu} = 1/(1+e^u) ⇒ ζ(-1)=-1/12, ζ(-2k)=0","symbols":[{"sym":"\\eta(s)","meaning":"交错 ζ 级数，在 Re(s) > 0 即可收敛，借此绕过 s=1 极点"},{"sym":"\\frac{1}{1+e^u}","meaning":"左右翻转的 sigmoid 曲线，关于点 (0, 1/2) 严格中心对称"}],"intuition":"对中心对称函数在原点求高阶导数，所有偶数阶导数必为 0，立刻批量锁定全体负偶数平凡零点与 -1/12。","roleInArc":"用最初等的光滑函数求导，解释欧拉神奇等式并定位平凡零点。","actId":"act-5","tsSec":2894,"tsLabel":"48:14","personIds":["p-dirichlet","p-euler","p-riemann"],"theoremIds":["t-analytic-uniq","t-functional-eq"]},{"id":"f-functional-eq","name":"黎曼函数方程（左右镜像对称）","category":"analytic","latex":"\\zeta(s) = 2^s \\pi^{s-1} \\sin\\!\\left(\\frac{\\pi s}{2}\\right) \\Gamma(1-s)\\, \\zeta(1-s)","plainFallback":"ζ(s) = 2^s π^{s-1} sin(πs/2) Γ(1-s) ζ(1-s)","symbols":[{"sym":"\\Gamma(1-s)","meaning":"阶乘在复平面上的延拓（伽马函数）"},{"sym":"1 - s","meaning":"复平面上关于临界点 s = 1/2 对称的点"}],"intuition":"把 Re(s) > 1 的信息精准镜像映射到 Re(s) < 0：负偶数上正弦因子为 0 产生平凡零点，且非平凡零点必对称夹在临界带 0 ≤ Re(s) ≤ 1 内。","roleInArc":"将未知零点的疆域压缩进宽度为 1 的竖直临界带，并以 Re(s)=1/2 为中轴线。","actId":"act-5","tsSec":2951,"tsLabel":"49:11","personIds":["p-riemann"],"theoremIds":["t-functional-eq","t-rh"]},{"id":"f-cauchy-residue","name":"柯西留数定理与对数导数极点化","category":"analytic","latex":"\\oint_{\\gamma} f(s)\\,ds = 2\\pi i \\sum_{a\\in\\operatorname{int}(\\gamma)} \\operatorname{Res}(f,a),\\qquad -\\frac{\\zeta'(s)}{\\zeta(s)} \\approx \\frac{-1}{s-\\rho}\\ (s\\to\\rho)","plainFallback":"∮ f(s) ds = 2πi ∑ Res(f, a)；在 ζ 零点 ρ 附近 -ζ'(s)/ζ(s) ≈ -1/(s - ρ)","symbols":[{"sym":"\\operatorname{Res}(f,a)","meaning":"极点 a 处泰勒/洛朗展开 -1 次项系数（绕小圆积分的 1/(2πi)）"},{"sym":"\\rho","meaning":"ζ(s) 的非平凡零点"}],"intuition":"把围道收缩到只绕着极点“烟囱”转无穷小一圈，整条无限长竖直积分线就坍缩成了各个柱子的留数加法。","roleInArc":"实现从“连续复积分”向“离散零点求和”转化的关键一步。","actId":"act-6","tsSec":3614,"tsLabel":"1:00:14","personIds":["p-cauchy","p-riemann"],"theoremIds":["t-cauchy-residue","t-explicit-formula"]},{"id":"f-explicit-formula","name":"黎曼–冯·曼戈尔特显式公式","category":"analytic","latex":"\\psi(x) = x - \\sum_{\\rho} \\frac{x^\\rho}{\\rho} - \\ln(2\\pi) - \\frac{1}{2}\\ln\\!\\left(1 - x^{-2}\\right)","plainFallback":"ψ(x) = x - ∑_ρ x^ρ / ρ - ln(2π) - (1/2) ln(1 - x^{-2})","symbols":[{"sym":"x","meaning":"来自 s = 1 主极点的留数，给出线性主趋势"},{"sym":"\\sum_\\rho \\frac{x^\\rho}{\\rho}","meaning":"全体非平凡零点对，给出围绕主趋势振荡的质数误差波"},{"sym":"\\ln(2\\pi),\\; \\frac{1}{2}\\ln(1-x^{-2})","meaning":"分别对应原点 s=0 与全体负偶数平凡零点的留数"}],"intuition":"收集大矩形围道内四类极点留数：离散跳变的质数阶梯被精确拆解成一条平滑直线减去全体零点驱动的波形之和。","roleInArc":"全片逻辑的巅峰枢纽：一切素数定理、误差估计与 RH 等价性都由此一目了然。","actId":"act-6","tsSec":3741,"tsLabel":"1:02:21","personIds":["p-riemann","p-mangoldt","p-chebyshev"],"theoremIds":["t-explicit-formula","t-pnt","t-rh"]},{"id":"f-zero-wave","name":"共轭零点合成余弦波与误差界等价式","category":"analytic","latex":"\\rho=\\beta\\pm i\\gamma \\implies 2\\operatorname{Re}\\!\\left(\\frac{x^\\rho}{\\rho}\\right) = \\frac{2\\,x^\\beta}{|\\rho|}\\cos(\\gamma\\ln x - \\varphi),\\qquad \\psi(x)=x+O\\!\\left(x^{\\frac{1}{2}+\\varepsilon}\\right)\\iff\\text{RH}","plainFallback":"2 Re(x^ρ/ρ) = (2 x^β / |ρ|) cos(γ ln x - φ)；ψ(x) = x + O(x^{1/2+ε}) ⇔ RH","symbols":[{"sym":"\\beta = \\operatorname{Re}(\\rho)","meaning":"零点实部，控制该列波的振幅包络增长速度 x^β"},{"sym":"\\gamma = \\operatorname{Im}(\\rho)","meaning":"零点虚部高度（14.13, 21.02, 25.01…），控制波沿 ln x 的振荡频率"}],"intuition":"若有任何零点偏离 Re(s)=1/2，对称点必有一个落在右侧 β > 1/2，导致振幅超过 √x；反之控制住误差界即可反证右侧无零点。","roleInArc":"直接阐明黎曼猜想的本质与 2026 年反向误差界证明的切入点。","actId":"act-6","tsSec":3773,"tsLabel":"1:02:53","personIds":["p-riemann","p-hadamard","p-vallee-poussin","p-alpoge"],"theoremIds":["t-rh","t-pnt"]},{"id":"f-dirichlet-l","name":"狄利克雷 L-函数与乘法特征","category":"consequence","latex":"L(s,\\chi) = \\sum_{n=1}^{\\infty} \\frac{\\chi(n)}{n^s} = \\prod_{p\\in\\mathbb{P}} \\frac{1}{1 - \\chi(p)\\,p^{-s}},\\qquad \\chi(mn)=\\chi(m)\\chi(n)","plainFallback":"L(s, χ) = ∑ χ(n)/n^s = ∏ 1/(1 - χ(p)p^{-s})，χ 满足周期性与积性","symbols":[{"sym":"\\chi(n)","meaning":"替换旅馆房间常数 1 的周期乘法特征，例如按 mod 10 余数分类"}],"intuition":"把旅馆房客从 1 换成带周期的 χ(n)，可精细刻画模同余类（如尾数为 1,3,7,9）中的质数公平性。","roleInArc":"把黎曼猜想推广为广义黎曼猜想（GRH），覆盖更大批量的数论与密码学确定性算法。","actId":"act-7","tsSec":4061,"tsLabel":"1:07:41","personIds":["p-dirichlet","p-alpoge","p-anthropic-claude"],"theoremIds":["t-grh","t-miller-rabin"]},{"id":"f-mills-const","name":"米尔斯质数生成常数","category":"consequence","latex":"p_n = \\left\\lfloor A^{3^n} \\right\\rfloor \\in \\mathbb{P},\\qquad A_{\\min} \\approx 1.30637788386\\dots\\quad (p_1=2,\\; p_2=11,\\; p_3=1361)","plainFallback":"p_n = ⌊A^{3^n}⌋ 恒为质数，最小米尔斯常数 A ≈ 1.30637788386…","symbols":[{"sym":"A","meaning":"米尔斯常数，每步取立方后再微调区间缩小精度"}],"intuition":"要让这套递推从 n=1（选 2）一路不中断算下去，需保证每一对相邻立方数 n³ 与 (n+1)³ 之间必有质数；RH 给出的误差界足以担保立方数间隙够宽。","roleInArc":"对照对比：相邻立方数间隙 ~3x^(2/3) 被 RH 拿下，而相邻平方数间隙 ~2√x（勒让德猜想）还差对数因子。","actId":"act-7","tsSec":4159,"tsLabel":"1:09:19","personIds":["p-mills","p-legendre"],"theoremIds":["t-mills","t-legendre","t-rh"]},{"id":"f-robin-ineq","name":"罗宾不等式（超级合数等价判据）","category":"consequence","latex":"\\sigma(n) < e^\\gamma\\, n\\ln\\ln n\\quad (\\forall\\, n > 5040) \\iff \\text{黎曼猜想成立},\\qquad \\gamma \\approx 0.57721","plainFallback":"对一切 n > 5040，σ(n) < e^γ n ln ln n ⇔ 黎曼猜想成立 (γ ≈ 0.57721)","symbols":[{"sym":"\\sigma(n)","meaning":"n 的所有正约数之和，衡量合数的“高度可分性”"},{"sym":"5040","meaning":"7!，柏拉图《法律篇》中的理想城邦户数，可被 1~10 全部整除"}],"intuition":"不仅质数受控于 RH，约数极端丰沛的“超级合数”上限也被 5040 之后的同一个不等式精确锁死。","roleInArc":"展示黎曼猜想在另一极——高度合数问题中的惊人等价形式。","actId":"act-7","tsSec":4481,"tsLabel":"1:14:41","personIds":["p-robin","p-plato","p-euler"],"theoremIds":["t-robin","t-rh"]},{"id":"f-gue-pair","name":"蒙哥马利对关联与随机矩阵 GUE 分布","category":"consequence","latex":"R_2(u) = 1 - \\left(\\frac{\\sin(\\pi u)}{\\pi u}\\right)^2","plainFallback":"R₂(u) = 1 - (sin(πu)/(πu))²","symbols":[{"sym":"u","meaning":"临界线上相邻非平凡零点按平均密度归一化后的间距"}],"intuition":"u → 0 时概率趋于 0，零点像带同种电荷一样互相排斥；且此分布与铀-238 重原子核能级的随机矩阵 GUE 模型分毫不差。","roleInArc":"将纯数论零点与量子混沌物理强行连线，呼应希尔伯特–波利亚算符设想。","actId":"act-7","tsSec":4555,"tsLabel":"1:15:55","personIds":["p-montgomery","p-dyson","p-odlyzko","p-hilbert","p-polya"],"theoremIds":["t-hilbert-polya","t-rh"]},{"id":"f-theta-balance","name":"2026 证明核心平衡：θ-提升格点链误差界（视频转述）","category":"analytic","latex":"\\text{Error} \\lesssim \\frac{x}{m} + m,\\qquad m = \\sqrt{x} \\implies \\frac{x}{m} + m = 2\\sqrt{x}","plainFallback":"误差 ≲ x/m + m，当链长 m = √x 时取得均值不等式平衡 2√x","symbols":[{"sym":"m","meaning":"借高阶自守形式构造的 θ-提升格点链长度，用于模拟有限域上多项式求 m 次导"}],"intuition":"视频转述 Claude 对证明思路的解释：格点链越长截断误差 x/m 越小，但每多走一步累积误差增 m；在 m = √x 处恰好平衡到 1/2 临界线。","roleInArc":"第 8 幕复盘 2026 年 Alpöge + Claude 走通“斯捷潘诺夫函数域路线 + 反向误差界”的核心机制。","actId":"act-8","tsSec":4837,"tsLabel":"1:20:37","personIds":["p-alpoge","p-anthropic-claude","p-stepanov","p-weil","p-deligne"],"theoremIds":["t-rh","t-weil-deligne"]}],"theorems":[{"id":"t-fta","name":"算术基本定理","enName":"Fundamental Theorem of Arithmetic","year":"古典时期","status":"proved","statusLabel":"经典已证","statement":"每一个大于 1 的正整数，都可以唯一地写成有限个质数的乘积（不计因子排列顺序）。","roleInArc":"把质数确立为整数乘法的“算术原子”，同时也是欧拉乘积公式展开一一对应的唯一基石。","dependsOn":[],"enables":["t-euler-product"],"actId":"act-1","tsSec":241,"tsLabel":"4:01","personIds":["p-euclid"],"formulaIds":["f-euler-product"]},{"id":"t-euclid-inf","name":"欧几里得质数无穷定理","enName":"Euclid's Theorem on Infinitude of Primes","year":"约公元前 300 年","status":"proved","statusLabel":"经典已证","statement":"质数有无穷多个；对任意有限质数集，将其全部相乘再加 1 后必含新的质因数。","roleInArc":"开启“既然无穷多，它们在数轴上如何分布”的千年追问。","dependsOn":["t-fta"],"enables":["t-pnt"],"actId":"act-1","tsSec":265,"tsLabel":"4:25","personIds":["p-euclid"],"formulaIds":["f-prime-gap","f-euler-product"]},{"id":"t-basel","name":"巴塞尔问题定理","enName":"Basel Problem","year":"1735","status":"proved","statusLabel":"经典已证","statement":"全体正整数平方的倒数之和精确等于 π²/6（且推广至所有正偶数次幂倒数和）。","roleInArc":"欧拉由此熟练掌握了按无穷零点因式分解超越函数的方法，并顺势推广出 ζ(s)。","dependsOn":[],"enables":["t-euler-product"],"actId":"act-2","tsSec":651,"tsLabel":"10:51","personIds":["p-euler"],"formulaIds":["f-basel-sin","f-coprime-prob"]},{"id":"t-euler-product","name":"欧拉乘积定理","enName":"Euler Product Formula","year":"1737","status":"proved","statusLabel":"经典已证","statement":"当 Re(s) > 1 时，全整数倒数 s 次幂求和与全体质数的 (1 - p^(-s))^(-1) 连乘积完全相等。","roleInArc":"解析数论的奠基桥梁：将离散质数乘法性质映射为连续复函数特性。","dependsOn":["t-fta","t-basel"],"enables":["t-explicit-formula","t-pnt"],"actId":"act-2","tsSec":746,"tsLabel":"12:26","personIds":["p-euler"],"formulaIds":["f-euler-product","f-coprime-prob","f-dirichlet-series"]},{"id":"t-analytic-uniq","name":"全纯函数解析延拓唯一性定理","enName":"Identity Theorem / Uniqueness of Analytic Continuation","year":"19 世纪","status":"proved","statusLabel":"经典已证","statement":"若两个在连通区域上全纯的复变函数在某一开区域（如 Re(s) > 1）内完全一致，则它们在整个定义域上的延拓 100% 唯一相同。","roleInArc":"保证了 ζ(s) 在发散区左半平面的延拓数值（包括 ζ(-1) = -1/12 与零点位置）绝非任意拼凑，而是刚性锁死。","dependsOn":[],"enables":["t-functional-eq","t-explicit-formula"],"actId":"act-5","tsSec":2997,"tsLabel":"49:57","personIds":["p-cauchy","p-riemann"],"formulaIds":["f-eta-sigmoid","f-euler-divergent"]},{"id":"t-functional-eq","name":"黎曼函数方程","enName":"Riemann Functional Equation","year":"1859","status":"proved","statusLabel":"经典已证","statement":"ζ(s) 除在 s=1 有一阶极点外可解析延拓至全复平面，且 s 与 1-s 处的函数值通过显式镜像关系互算。","roleInArc":"定位全体负偶数平凡零点，并将一切非平凡零点对称约束到临界带 0 ≤ Re(s) ≤ 1 内。","dependsOn":["t-analytic-uniq"],"enables":["t-rh","t-explicit-formula"],"actId":"act-5","tsSec":2951,"tsLabel":"49:11","personIds":["p-riemann"],"formulaIds":["f-functional-eq","f-eta-sigmoid"]},{"id":"t-cauchy-residue","name":"柯西积分定理与留数定理","enName":"Cauchy's Integral & Residue Theorem","year":"1825–1831","status":"proved","statusLabel":"经典已证","statement":"全纯函数沿无极点封闭围道的积分为 0；若围道内部含若干孤立极点，则积分等于 2πi 乘以内含全部极点的留数之和。","roleInArc":"使佩龙竖直线上的连续复积分一举坍缩为对 ζ(s) 零点与极点的离散求和。","dependsOn":["t-analytic-uniq"],"enables":["t-explicit-formula"],"actId":"act-6","tsSec":3494,"tsLabel":"58:14","personIds":["p-cauchy"],"formulaIds":["f-cauchy-residue","f-perron-inverse"]},{"id":"t-explicit-formula","name":"黎曼–冯·曼戈尔特显式公式","enName":"Riemann–von Mangoldt Explicit Formula","year":"1859 / 1895","status":"proved","statusLabel":"经典已证","statement":"切比雪夫阶梯函数 ψ(x) 精确等于线性主项 x 减去全体非平凡零点贡献 ∑ x^ρ/ρ 再减去常数与平凡零点余项。","roleInArc":"把质数分布误差与 ζ(s) 零点实部直接划上等号，是全片的核心数理引擎。","dependsOn":["t-euler-product","t-functional-eq","t-cauchy-residue"],"enables":["t-pnt","t-littlewood","t-rh"],"actId":"act-6","tsSec":3741,"tsLabel":"1:02:21","personIds":["p-riemann","p-mangoldt"],"formulaIds":["f-explicit-formula","f-zero-wave","f-chebyshev-psi"]},{"id":"t-pnt","name":"素数定理","enName":"Prime Number Theorem (PNT)","year":"1896","status":"proved","statusLabel":"经典已证","statement":"当 x → ∞ 时，π(x) 与 x/ln x（以及 Li(x)）之比趋于 1；等价于 ζ(s) 在临界带右边界 Re(s)=1 上没有零点。","roleInArc":"阿达马与德拉瓦莱普桑在高斯猜想百年后（1896 年）独立证出，完成对主趋势的严谨封顶。","dependsOn":["t-explicit-formula","t-euclid-inf"],"enables":["t-littlewood"],"actId":"act-6","tsSec":3895,"tsLabel":"1:04:55","personIds":["p-gauss","p-chebyshev","p-hadamard","p-vallee-poussin"],"formulaIds":["f-pi-li","f-chebyshev-psi","f-zero-wave"]},{"id":"t-littlewood","name":"利特尔伍德符号反转定理","enName":"Littlewood's Theorem on π(x) - Li(x)","year":"1914","status":"proved","statusLabel":"经典已证","statement":"尽管已知在 10^19 内始终 π(x) < Li(x)，但两者之差的符号会改变无穷多次（首次反超在约 1.398 × 10^316 附近）。","roleInArc":"展示复平面零点波动项在极大尺度下确实存在正负相位叠加，打破纯实数枚举直觉。","dependsOn":["t-explicit-formula","t-pnt"],"enables":[],"actId":"act-1","tsSec":510,"tsLabel":"8:30","personIds":["p-littlewood","p-gauss"],"formulaIds":["f-pi-li"]},{"id":"t-hardy-selberg","name":"临界线零点占比递进定理","enName":"Hardy & Selberg Critical Line Theorems","year":"1914 / 1942 / 2026","status":"proved","statusLabel":"经典已证","statement":"1914 年哈代证明临界线 Re(s)=1/2 上有无穷多个零点；1942 年塞尔伯格证出正比例；视频提及 2026 夏 AI 辅助推高至 67.2% 且验算超 10 万亿个零点。","roleInArc":"正面攻关路线百年战果，但“正比例 < 100%”始终无法彻底封死线外零点。","dependsOn":["t-functional-eq"],"enables":[],"actId":"act-8","tsSec":4717,"tsLabel":"1:18:37","personIds":["p-hardy","p-selberg"],"formulaIds":[]},{"id":"t-weil-deligne","name":"有限域函数域上的黎曼猜想（韦伊定理）","enName":"Weil Conjectures / Riemann Hypothesis over Finite Fields","year":"1940s / 1974","status":"proved","statusLabel":"经典已证","statement":"有限域上代数曲线与簇的局部 zeta 函数非平凡零点均满足临界线条件；其中斯捷潘诺夫用高重数辅助多项式求导法给出经典初等证明。","roleInArc":"为 2026 年证明提供了结构模板——关键障碍在于“普通整数无法像多项式那样直接求导”。","dependsOn":[],"enables":["t-rh"],"actId":"act-8","tsSec":4763,"tsLabel":"1:19:23","personIds":["p-weil","p-deligne","p-stepanov"],"formulaIds":["f-theta-balance"]},{"id":"t-rh","name":"黎曼猜想 → 黎曼定理（视频记述 2026-11 形式化证明）","enName":"Riemann Hypothesis (RH)","year":"1859 / 2026-11","status":"proved_2026","statusLabel":"视频所述 2026-11 Lean 4 形式化验证","statement":"黎曼 ζ 函数的所有非平凡零点实部均为 1/2；等价于 ψ(x) = x + O(x^(1/2+ε))。原视频叙述 2026-11-20 由 Alpöge 与 Claude 放出 1,700 万行 Lean 4 代码并在 11-21 获 Mathlib 社区核验通过。","roleInArc":"全片核心命题：通过反向误差界 + 高阶自守形式 θ-提升格点链（在 m=√x 处平衡）拿下误差界后，支撑上千条数论结论。","dependsOn":["t-functional-eq","t-explicit-formula","t-weil-deligne"],"enables":["t-mills","t-robin"],"actId":"act-8","tsSec":56,"tsLabel":"0:56","personIds":["p-riemann","p-alpoge","p-anthropic-claude","p-lean-mathlib","p-sernau","p-sutherland"],"formulaIds":["f-zero-wave","f-explicit-formula","f-theta-balance"]},{"id":"t-grh","name":"广义黎曼猜想 → 广义黎曼定理（视频记述 2026-11 同步解决）","enName":"Generalized Riemann Hypothesis (GRH)","year":"2026-11","status":"proved_2026","statusLabel":"视频所述 2026-11 Lean 4 形式化验证","statement":"所有狄利克雷 L-函数 L(s, χ) 解析延拓后的非平凡零点实部均等于 1/2。原视频述及随 RH 一并在 2026-11-20 的 Lean 4 工程中完成证明。","roleInArc":"统治同余类质数均匀性与密码学确定性素性检验，比单一 ζ 函数覆盖面更广。","dependsOn":["t-explicit-formula"],"enables":["t-miller-rabin"],"actId":"act-7","tsSec":4084,"tsLabel":"1:08:04","personIds":["p-dirichlet","p-alpoge","p-anthropic-claude","p-lean-mathlib"],"formulaIds":["f-dirichlet-l"]},{"id":"t-2026-sibling","name":"视频顺带提及的 2026 同期 AI 协同突破","enName":"Jacobian Conjecture, S^6 Complex Structure & Force-Free NS Blowup","year":"2026（视频述及）","status":"proved_2026","statusLabel":"视频述及先期突破","statement":"视频在 1:26:00 提到：在此之前 Alpöge 已与 Claude 合作解决雅可比猜想与 6 维球面上的复结构问题，并与合作者完成无外力条件下的 Navier–Stokes 方程爆破解。","roleInArc":"用以佐证顶尖数论学家直觉与 Claude 跨领域推演协同模式的连续可复用性。","dependsOn":[],"enables":[],"actId":"act-8","tsSec":5160,"tsLabel":"1:26:00","personIds":["p-alpoge","p-anthropic-claude"],"formulaIds":[]},{"id":"t-mills","name":"最小米尔斯常数存在性","enName":"Least Mills' Constant","year":"1947 / 依赖 RH","status":"corollary_equiv","statusLabel":"RH 推论 / 等价","statement":"满足 ⌊A^(3^n)⌋ 恒为质数的最小常数 A ≈ 1.30637788386 的构造依赖于每一对相邻立方数 n³ 与 (n+1)³ 之间必存在质数，由 RH 的误差界保障。","roleInArc":"生动示例 RH 如何把无穷多未知区间内的质数存在性纳入有限证明。","dependsOn":["t-rh"],"enables":[],"actId":"act-7","tsSec":4150,"tsLabel":"1:09:10","personIds":["p-mills"],"formulaIds":["f-mills-const"]},{"id":"t-miller-rabin","name":"确定性米勒–拉宾素性检验","enName":"Deterministic Miller–Rabin Primality Test","year":"1976 / 依赖 GRH","status":"corollary_equiv","statusLabel":"GRH 推论","statement":"在 GRH 成立前提下，检验一个大整数 n 是否为质数无需依赖概率抽样，只需逐一检验不超过 2(ln n)² 的小整数底数即可 100% 确诊。","roleInArc":"正面回应 RSA 安全性疑虑：不仅不会破坏密钥，反而把密钥生成素性检验升级为确定性多项式算法。","dependsOn":["t-grh"],"enables":[],"actId":"act-7","tsSec":4397,"tsLabel":"1:13:17","personIds":["p-miller","p-rabin"],"formulaIds":["f-dirichlet-l"]},{"id":"t-robin","name":"罗宾等价定理（5040 之后约数和上界）","enName":"Robin's Criterion","year":"1984","status":"corollary_equiv","statusLabel":"RH 推论 / 等价","statement":"一切大于 5040（7!）的正整数 n 都满足 σ(n) < e^γ n ln ln n，当且仅当黎曼猜想成立。","roleInArc":"将质数极精微的零点位置等价改写为初等整数的约数和上界问题。","dependsOn":["t-rh"],"enables":[],"actId":"act-7","tsSec":4481,"tsLabel":"1:14:41","personIds":["p-robin","p-plato"],"formulaIds":["f-robin-ineq"]},{"id":"t-twin-prime","name":"孪生质数猜想","enName":"Twin Prime Conjecture","year":"古典至今","status":"open","statusLabel":"仍未解决","statement":"存在无穷多对相差为 2 的质数（如 101 与 103）。","roleInArc":"提示即便宏观密度与误差界被彻底攻克，精细间隔的局部问题仍独立悬置。","dependsOn":[],"enables":[],"actId":"act-1","tsSec":348,"tsLabel":"5:48","personIds":[],"formulaIds":["f-prime-gap"]},{"id":"t-legendre","name":"勒让德猜想（相邻平方数间必有质数）","enName":"Legendre's Conjecture","year":"约 1798 / 至今","status":"open","statusLabel":"仍未解决","statement":"对于任意正整数 n，在 n² 与 (n+1)² 之间至少存在一个质数。","roleInArc":"相邻平方数间距 ~2√x 恰好卡在 RH 给出的 √x ln²x 误差界之下一个对数因子，因此即便 RH 成立也暂无法推出。","dependsOn":[],"enables":[],"actId":"act-7","tsSec":4318,"tsLabel":"1:11:58","personIds":["p-legendre"],"formulaIds":["f-mills-const"]},{"id":"t-hilbert-polya","name":"希尔伯特–波利亚猜想（未知量子物理算符）","enName":"Hilbert–Pólya Conjecture","year":"20 世纪初 / 至今","status":"open","statusLabel":"物理对应仍未找到","statement":"ζ(s) 非平凡零点的虚部 γ 对应于某个未知厄米特算符（量子力学系统能量能级）的特征值——因此物理天然保证它们全是实数。","roleInArc":"虽然 2026 年通过数论代数路线已证得 RH，但为何质数与铀-238 重核共享 GUE 规律的物理算符依然是留给未来的宇宙谜题。","dependsOn":[],"enables":[],"actId":"act-7","tsSec":4619,"tsLabel":"1:16:59","personIds":["p-hilbert","p-polya","p-montgomery","p-dyson","p-odlyzko"],"formulaIds":["f-gue-pair"]}],"people":[{"id":"p-plato","name":"柏拉图","enName":"Plato","era":"classical","years":"约前 427 – 前 347","role":"古希腊哲学家","kind":"person","contribution":"在晚年《法律篇》中主张理想城邦应恰有 5040 个公民家庭，因其可被 1 到 10 所有整数整除。","videoQuoteOrDetail":"5040 恰好成为 1984 年罗宾等价不等式最后一个反例的临界分界线。","actIds":["act-7"],"tsSec":4455,"tsLabel":"1:14:15","formulaIds":["f-robin-ineq"],"theoremIds":["t-robin"]},{"id":"p-euclid","name":"欧几里得","enName":"Euclid","era":"classical","years":"约前 300 活跃","role":"古希腊数学家","kind":"person","contribution":"在《几何原本》中以反证法证明质数无穷多，奠定算术基本定理基础。","videoQuoteOrDetail":"“有限质数清单全部乘起来再加 1”，短短几行开启两千多年质数探索史。","actIds":["act-1"],"tsSec":265,"tsLabel":"4:25","formulaIds":["f-prime-gap"],"theoremIds":["t-fta","t-euclid-inf"]},{"id":"p-euler","name":"莱昂哈德·欧拉","enName":"Leonhard Euler","era":"classical","years":"1707 – 1783","role":"瑞士数学家","kind":"person","contribution":"解决巴塞尔问题、提出欧拉乘积公式（1737）、给出欧拉公式 e^(it)=cos t+i sin t、定义欧拉函数 φ(n) 与欧拉常数 γ，并给出发散级数 -1/12 的大胆操作。","videoQuoteOrDetail":"无意间用连续分析工具撬动离散整数问题，打开了解析数论的大门。","actIds":["act-2","act-3","act-4","act-5","act-7"],"tsSec":558,"tsLabel":"9:18","formulaIds":["f-euler-divergent","f-basel-sin","f-euler-product","f-coprime-prob","f-euler-complex-exp","f-eta-sigmoid","f-robin-ineq"],"theoremIds":["t-basel","t-euler-product"]},{"id":"p-legendre","name":"阿德里安-马里·勒让德","enName":"Adrien-Marie Legendre","era":"classical","years":"1752 – 1833","role":"法国数学家","kind":"person","contribution":"1808 年独立给出素数近似经验公式 x/(ln x - 1.08366)，并留下至今未决的勒让德猜想（相邻平方数间必有质数）。","videoQuoteOrDetail":"其猜想间隙 2√x 卡在 RH 误差界下一点点对数因子，因此尚未随 RH 一并解决。","actIds":["act-1","act-7"],"tsSec":451,"tsLabel":"7:31","formulaIds":["f-legendre","f-mills-const"],"theoremIds":["t-pnt","t-legendre"]},{"id":"p-gauss","name":"卡尔·弗里德里希·高斯","enName":"Carl Friedrich Gauss","era":"classical","years":"1777 – 1855","role":"德国数学家","kind":"person","contribution":"1792 年 15 岁时手算质数表发现局部密度约 1/ln x 并提出对数积分 Li(x) 估计。","videoQuoteOrDetail":"因完美主义隐忍 57 年才在 1849 年平安夜信中透露；且直到 10^316 之外才显现他再次猜对。","actIds":["act-1"],"tsSec":348,"tsLabel":"5:48","formulaIds":["f-pi-li"],"theoremIds":["t-pnt","t-littlewood"]},{"id":"p-encke","name":"约翰·弗朗茨·恩克","enName":"Johann Franz Encke","era":"classical","years":"1791 – 1865","role":"德国天文学家","kind":"person","contribution":"1849 年平安夜收到高斯回信，使高斯少年时关于质数密度的对数积分发现得以留存传世。","videoQuoteOrDetail":"高斯在给这位天文学家的信里轻描淡写揭开了半个世纪前的秘密。","actIds":["act-1"],"tsSec":442,"tsLabel":"7:22","formulaIds":["f-pi-li"],"theoremIds":[]},{"id":"p-cauchy","name":"奥古斯丁-路易·柯西","enName":"Augustin-Louis Cauchy","era":"foundation","years":"1789 – 1857","role":"法国数学家","kind":"person","contribution":"建立严格的级数收敛理论与复变函数核心定理——柯西积分定理与留数定理。","videoQuoteOrDetail":"先把欧拉的发散操作“制裁”了一番，又亲手提供了把连续积分化为离散留数的核心手术刀。","actIds":["act-2","act-5","act-6"],"tsSec":566,"tsLabel":"9:26","formulaIds":["f-euler-divergent","f-perron-inverse","f-cauchy-residue"],"theoremIds":["t-analytic-uniq","t-cauchy-residue"]},{"id":"p-dirichlet","name":"彼得·古斯塔夫·勒热纳·狄利克雷","enName":"Peter Gustav Lejeune Dirichlet","era":"foundation","years":"1805 – 1859","role":"德国数学家","kind":"person","contribution":"奠基狄利克雷级数与狄利克雷 L-函数（引入乘法特征 χ(n)），同时以交错 η(s) 推动级数理论。","videoQuoteOrDetail":"被形象比作“无穷房间旅馆”的老板：把房客从 1 换成 χ(n) 即可研究等差数列/尾数中的质数。","actIds":["act-3","act-5","act-7"],"tsSec":1163,"tsLabel":"19:23","formulaIds":["f-dirichlet-series","f-eta-sigmoid","f-dirichlet-l"],"theoremIds":["t-grh"]},{"id":"p-chebyshev","name":"帕夫努季·利沃维奇·切比雪夫","enName":"Pafnuty Chebyshev","era":"foundation","years":"1821 – 1894","role":"俄国数学家","kind":"person","contribution":"提出切比雪夫阶梯函数 ψ(x)，把质数计数等价转化为平滑易处理的 ln lcm(1,…,⌊x⌋)。","videoQuoteOrDetail":"证明 ψ(x) ~ x 即等价于素数定理，为黎曼构建显式公式提供直接标靶。","actIds":["act-3","act-6"],"tsSec":1450,"tsLabel":"24:10","formulaIds":["f-chebyshev-psi","f-mellin-laplace","f-explicit-formula"],"theoremIds":["t-pnt"]},{"id":"p-riemann","name":"波恩哈德·黎曼","enName":"Bernhard Riemann","era":"foundation","years":"1826 – 1866","role":"德国数学家","kind":"person","contribution":"1859 年发表唯一一篇 8 页数论论文，将 ζ(s) 延拓至全复平面、建立函数方程与显式公式轮廓，并提出“非平凡零点均在 Re(s)=1/2 临界线上”的黎曼猜想。","videoQuoteOrDetail":"2026 年恰逢其诞辰 200 周年；当年手稿中已手算过最靠下的几个非平凡零点。","actIds":["act-0","act-3","act-4","act-5","act-6"],"tsSec":1004,"tsLabel":"16:44","formulaIds":["f-dirichlet-series","f-log-deriv-mangoldt","f-mellin-laplace","f-perron-inverse","f-functional-eq","f-explicit-formula","f-zero-wave"],"theoremIds":["t-analytic-uniq","t-functional-eq","t-explicit-formula","t-rh"]},{"id":"p-mangoldt","name":"汉斯·冯·曼戈尔特","enName":"Hans von Mangoldt","era":"foundation","years":"1854 – 1925","role":"德国数学家","kind":"person","contribution":"定义了只对质数幂 p^k 赋权 ln p 的冯·曼戈尔特函数 Λ(n)，并严格补全黎曼显式公式证明（1895）。","videoQuoteOrDetail":"-ζ'(s)/ζ(s) 展开后分子出现的精确系数就是 Λ(n)。","actIds":["act-3","act-4","act-6"],"tsSec":1434,"tsLabel":"23:54","formulaIds":["f-log-deriv-mangoldt","f-chebyshev-psi","f-explicit-formula"],"theoremIds":["t-explicit-formula"]},{"id":"p-maxwell","name":"詹姆斯·克拉克·麦克斯韦","enName":"James Clerk Maxwell","era":"foundation","years":"1831 – 1879","role":"英国物理学家","kind":"person","contribution":"最初提出电磁学理论时写成 20 个极其繁琐的分量方程，被视频用作“原始机器证明”的类比。","videoQuoteOrDetail":"理论完全正确但晦涩难懂，等待后来者为其重新提炼视角。","actIds":["act-8"],"tsSec":5396,"tsLabel":"1:29:56","formulaIds":[],"theoremIds":[]},{"id":"p-heaviside","name":"奥利弗·亥维赛","enName":"Oliver Heaviside","era":"foundation","years":"1850 – 1925","role":"英国物理学家与数学家","kind":"person","contribution":"用矢量微积分符号把麦克斯韦 20 个方程压缩成 4 个简洁优美的方程组。","videoQuoteOrDetail":"视频以此类比 2026 年后人类数学家的核心任务——将 1,700 万行代码压缩阐释出直觉。","actIds":["act-8"],"tsSec":5396,"tsLabel":"1:29:56","formulaIds":[],"theoremIds":[]},{"id":"p-hadamard","name":"雅克·阿达马","enName":"Jacques Hadamard","era":"modern","years":"1865 – 1963","role":"法国数学家","kind":"person","contribution":"1896 年独立证明 ζ(s) 在直线 Re(s)=1 上无零点，从而首次严格证出素数定理。","videoQuoteOrDetail":"在高斯猜出 1/ln x 整整 104 年后正式攻下素数定理。","actIds":["act-6"],"tsSec":3895,"tsLabel":"1:04:55","formulaIds":["f-zero-wave"],"theoremIds":["t-pnt"]},{"id":"p-vallee-poussin","name":"夏尔-让·德拉瓦莱普桑","enName":"Charles Jean de la Vallée Poussin","era":"modern","years":"1866 – 1962","role":"比利时数学家","kind":"person","contribution":"1896 年与阿达马同年各自独立证明 Re(s)=1 无零点，共同证成素数定理。","videoQuoteOrDetail":"证明主趋势 x 不会被误差波 x^β 盖过。","actIds":["act-6"],"tsSec":3895,"tsLabel":"1:04:55","formulaIds":["f-zero-wave"],"theoremIds":["t-pnt"]},{"id":"p-hilbert","name":"大卫·希尔伯特","enName":"David Hilbert","era":"modern","years":"1862 – 1943","role":"德国数学家","kind":"person","contribution":"留下“沉睡 500 年醒来第一个问黎曼猜想是否已证”的著名感慨；并与波利亚共同提出量子算符对应设想。","videoQuoteOrDetail":"希尔伯特–波利亚猜想在 1972 年因量子混沌与随机矩阵 GUE 再度被激活。","actIds":["act-0","act-7"],"tsSec":30,"tsLabel":"0:30","formulaIds":["f-gue-pair"],"theoremIds":["t-hilbert-polya"]},{"id":"p-polya","name":"乔治·波利亚","enName":"George Pólya","era":"modern","years":"1887 – 1985","role":"匈牙利裔美国数学家","kind":"person","contribution":"与希尔伯特提出将 ζ 非平凡零点虚部对应为某个厄米特算符特征值的设想。","videoQuoteOrDetail":"厄米特算符天然保证特征值全是实数，等价于零点全在临界线上。","actIds":["act-7"],"tsSec":4619,"tsLabel":"1:16:59","formulaIds":["f-gue-pair"],"theoremIds":["t-hilbert-polya"]},{"id":"p-hardy","name":"G. H. 哈代","enName":"G. H. Hardy","era":"modern","years":"1877 – 1947","role":"英国数学家","kind":"person","contribution":"1914 年首次证明临界线 Re(s)=1/2 上确实落有无穷多个非平凡零点。","videoQuoteOrDetail":"打响“正面计算临界线零点占比”第一枪。","actIds":["act-8"],"tsSec":4717,"tsLabel":"1:18:37","formulaIds":[],"theoremIds":["t-hardy-selberg"]},{"id":"p-littlewood","name":"约翰·埃登索尔·利特尔伍德","enName":"John Edensor Littlewood","era":"modern","years":"1885 – 1977","role":"英国数学家","kind":"person","contribution":"1914 年利用黎曼工具证明 π(x) 与 Li(x) 会无穷多次交替反超。","videoQuoteOrDetail":"首次反超发生于约 1.398 × 10^316 附近，远超可观测宇宙原子总数 10^80。","actIds":["act-1"],"tsSec":510,"tsLabel":"8:30","formulaIds":["f-pi-li"],"theoremIds":["t-littlewood"]},{"id":"p-selberg","name":"阿特勒·塞尔伯格","enName":"Atle Selberg","era":"modern","years":"1917 – 2007","role":"挪威裔美国数学家","kind":"person","contribution":"1942 年证明至少有一个正比例（非零百分比）的 ζ 非平凡零点落在临界线上。","videoQuoteOrDetail":"将临界线零点占比从“无穷多个（但可能占比为 0）”推进到正比例，后人一路推过四成直至 2026 夏的 67.2%。","actIds":["act-8"],"tsSec":4725,"tsLabel":"1:18:45","formulaIds":[],"theoremIds":["t-hardy-selberg"]},{"id":"p-mills","name":"威廉·米尔斯","enName":"William H. Mills","era":"modern","years":"1921 – 2007","role":"美国数学家","kind":"person","contribution":"1947 年证明存在实数 A 使 ⌊A^(3^n)⌋ 对一切正整数 n 均为质数。","videoQuoteOrDetail":"视频中给出其最小猜测值约为 1.30637788386，依次生成 2, 11, 1361, 2521008887，其最小性依赖黎曼定理。","actIds":["act-7"],"tsSec":4150,"tsLabel":"1:09:10","formulaIds":["f-mills-const"],"theoremIds":["t-mills"]},{"id":"p-weil","name":"安德烈·韦伊","enName":"André Weil","era":"modern","years":"1906 – 1998","role":"法国数学家","kind":"person","contribution":"提出韦伊猜想并在有限域函数域曲线上走通对应的黎曼猜想。","videoQuoteOrDetail":"与德利涅共同完善第三条“有限域多项式类比”攻关路线。","actIds":["act-8"],"tsSec":4763,"tsLabel":"1:19:23","formulaIds":["f-theta-balance"],"theoremIds":["t-weil-deligne"]},{"id":"p-deligne","name":"皮埃尔·德利涅","enName":"Pierre Deligne","era":"modern","years":"1944 –","role":"比利时数学家","kind":"person","contribution":"1974 年彻底完成高维韦伊猜想证明，圆满解决有限域上的黎曼猜想。","videoQuoteOrDetail":"奠定“第三条路”的成熟理论基础，但整数无法直接求导使之沉寂半世纪。","actIds":["act-8"],"tsSec":4763,"tsLabel":"1:19:23","formulaIds":["f-theta-balance"],"theoremIds":["t-weil-deligne"]},{"id":"p-stepanov","name":"谢尔盖·斯捷潘诺夫","enName":"Sergei Stepanov","era":"modern","years":"1941 –","role":"苏联/俄罗斯数学家","kind":"person","contribution":"创造构造高重数辅助多项式并通过连续 m 次求导制造高阶零点以控制误差的技巧。","videoQuoteOrDetail":"视频转述称，当年数学界将其用于整数“强攻失败后系统性搁置”，直到 2026 年被重新激活。","actIds":["act-8"],"tsSec":4763,"tsLabel":"1:19:23","formulaIds":["f-theta-balance"],"theoremIds":["t-weil-deligne","t-rh"]},{"id":"p-montgomery","name":"休·蒙哥马利","enName":"Hugh Montgomery","era":"modern","years":"1944 –","role":"美国数论学家","kind":"person","contribution":"1972 年推导出临界线上非平凡零点对关联间距分布公式 1 - (sin πu / πu)²。","videoQuoteOrDetail":"发现零点像带同种电荷般互相排斥，并在普林斯顿高等研究院下午茶上随手写给戴森看。","actIds":["act-7"],"tsSec":4533,"tsLabel":"1:15:33","formulaIds":["f-gue-pair"],"theoremIds":["t-hilbert-polya"]},{"id":"p-dyson","name":"弗里曼·戴森","enName":"Freeman Dyson","era":"modern","years":"1923 – 2020","role":"英裔美国理论物理学家","kind":"person","contribution":"在 1972 年普林斯顿下午茶现场一眼认出蒙哥马利的零点间距公式就是重原子核（如铀-238）随机矩阵 GUE 能级公式。","videoQuoteOrDetail":"当场愣住，促成了数论与量子混沌的世纪跨界联动。","actIds":["act-7"],"tsSec":4565,"tsLabel":"1:16:05","formulaIds":["f-gue-pair"],"theoremIds":["t-hilbert-polya"]},{"id":"p-odlyzko","name":"安德鲁·奥德利兹科","enName":"Andrew Odlyzko","era":"modern","years":"1949 –","role":"波兰裔美国数学家","kind":"person","contribution":"动用超级计算机计算至第 10^20 个零点附近的数千万个零点间距。","videoQuoteOrDetail":"统计数据点严丝合缝贴合 GUE 量子混沌曲线，从数值上强力实证了蒙哥马利–戴森发现。","actIds":["act-7"],"tsSec":4604,"tsLabel":"1:16:44","formulaIds":["f-gue-pair"],"theoremIds":["t-hilbert-polya"]},{"id":"p-robin","name":"居伊·罗宾","enName":"Guy Robin","era":"modern","years":"20 世纪法国数学家","kind":"person","contribution":"1984 年证明一切大于 5040 的整数均满足 σ(n) < e^γ n ln ln n 与黎曼猜想完全等价。","videoQuoteOrDetail":"把高深复变零点问题翻译成可逐个核验的超级合数约数和不等式。","actIds":["act-7"],"tsSec":4481,"tsLabel":"1:14:41","formulaIds":["f-robin-ineq"],"theoremIds":["t-robin"]},{"id":"p-miller","name":"加里·米勒","enName":"Gary L. Miller","era":"modern","years":"1946 –","role":"美国计算机科学家","kind":"person","contribution":"1976 年提出基于广义黎曼猜想的确定性多项式素性检验算法（后经拉宾改造为概率版本）。","videoQuoteOrDetail":"GRH 一旦成立，其算法只需检验到 2(ln n)² 即可百分百确定 n 是质数。","actIds":["act-7"],"tsSec":4397,"tsLabel":"1:13:17","formulaIds":["f-dirichlet-l"],"theoremIds":["t-miller-rabin"]},{"id":"p-rabin","name":"迈克尔·拉宾","enName":"Michael O. Rabin","era":"modern","years":"1931 –","role":"以色列/美国计算机科学家","kind":"person","contribution":"1980 年将米勒算法发展为现代密码学核心的米勒–拉宾概率素性检验。","videoQuoteOrDetail":"全球手机与服务器生成 RSA 几百位大质数密钥时的核心底层算法。","actIds":["act-7"],"tsSec":4397,"tsLabel":"1:13:17","formulaIds":["f-dirichlet-l"],"theoremIds":["t-miller-rabin"]},{"id":"p-bhargava","name":"曼朱尔·巴尔加瓦","enName":"Manjul Bhargava","era":"2026","years":"1974 –","role":"加拿大裔美国数学家（菲尔兹奖得主）","kind":"person","contribution":"普林斯顿大学教授，莱文特·阿尔珀格的博士导师。","videoQuoteOrDetail":"视频以此说明阿尔珀格自身具备深厚的数论专业背景与数学直觉，绝非普通“按回车键的工具人”。","actIds":["act-8"],"tsSec":5051,"tsLabel":"1:24:11","formulaIds":[],"theoremIds":[]},{"id":"p-alpoge","name":"莱文特·阿尔珀格","enName":"Levent Alpöge","era":"2026","years":"2026 关键推进者","role":"数论学家（Anthropic）","kind":"person","contribution":"哈佛本科、普林斯顿博士，视频述其于 2026-11-20 宣布在 Claude 协助下完成 RH 与 GRH 的 Lean 4 形式化证明。","videoQuoteOrDetail":"在玩具模型中嗅到路径融合苗头并主导关键路口直觉选择；在说明文档调侃证明打印超 25 万页、重逾一吨。","actIds":["act-0","act-6","act-8"],"tsSec":56,"tsLabel":"0:56","formulaIds":["f-zero-wave","f-dirichlet-l","f-theta-balance"],"theoremIds":["t-rh","t-grh","t-2026-sibling"]},{"id":"p-sernau","name":"塞尔瑙","enName":"Sernau","era":"2026","years":"2026 社区压缩代表","role":"数学/形式化研究者","kind":"person","contribution":"视频述其在证明发布后几天内率队借助程序与 AI 剔除冗余绕路，将 1,700 万行代码压缩至 30 万行可读版与 7.6 万行紧凑版。","videoQuoteOrDetail":"压缩版同样通过了机器检验，拉开“大压缩与大阐释时代”序幕。","actIds":["act-8"],"tsSec":5227,"tsLabel":"1:27:07","formulaIds":[],"theoremIds":["t-rh"]},{"id":"p-sutherland","name":"安德鲁·萨瑟兰","enName":"Andrew Sutherland","era":"2026","years":"MIT 数学家","kind":"person","contribution":"在亲手编译核验该套 Lean 4 代码后发表感慨：“或许最关键的一步是我们造出了一台会思考的机器。”","videoQuoteOrDetail":"点明人类史上首次“借助形式化验证确认重大定理成立，但尚无一人通读全貌”的奇点时刻。","actIds":["act-8"],"tsSec":5269,"tsLabel":"1:27:49","formulaIds":[],"theoremIds":["t-rh"]},{"id":"p-manshi","name":"漫士（漫士沉思录）","enName":"Meditation Math","era":"2026","years":"原视频作者","kind":"person","contribution":"清华姚班毕业的人工智能博士，于 2026-11-29 发布本 90 分钟硬核科普视频，完整串起素数、复变函数、显式公式与 2026 证明脉络。","videoQuoteOrDetail":"强调未来人类数学家将像亥维赛简化麦克斯韦方程那样，负责产出能够点亮直觉的工具视角。","actIds":["act-0","act-8"],"tsSec":5414,"tsLabel":"1:30:14","formulaIds":[],"theoremIds":[]},{"id":"p-anthropic-claude","name":"Anthropic / Claude","enName":"Anthropic & Claude","era":"2026","years":"AI 公司与大模型","kind":"org","contribution":"阿尔珀格任职公司及核心协同 AI 模型；视频述其承担跨领域文献检索、θ-提升格点链构造推演与约 1,700 万行 Lean 4 形式化编码。","videoQuoteOrDetail":"冲刺阶段推演速度将人类作者远远甩在身后，并于事后给出“斯捷潘诺夫方法+均值平衡”的顶层自述解读。","actIds":["act-0","act-7","act-8"],"tsSec":56,"tsLabel":"0:56","formulaIds":["f-dirichlet-l","f-theta-balance"],"theoremIds":["t-rh","t-grh","t-2026-sibling"]},{"id":"p-lean-mathlib","name":"Lean 4 & Mathlib 官方社区","enName":"Lean 4 & Mathlib Community","era":"2026","years":"形式化证明语言与标准数学库","kind":"org","contribution":"提供不可蒙混过关的程序类型检查内核；视频述及 2026-11-21 社区发布联合声明，通过多套独立实现比对确认代码与标准库黎曼猜想陈述一致。","videoQuoteOrDetail":"只要通过独立内核编译且未注入额外公理，即可在无人通读 17 万文件的情况下确定逻辑无懈可击。","actIds":["act-0","act-8"],"tsSec":88,"tsLabel":"1:28","formulaIds":[],"theoremIds":["t-rh","t-grh"]}]}</script>
+<script id="contentData" type="application/json">{"meta":{"title":"黎曼猜想全景脉络：从质数原子到 2026 形式化验证","subtitle":"基于漫士沉思录《所以，到底什么是黎曼猜想？怎么解决的？》全片 1 小时 30 分逐字整理","domain":"rh.qiwihui.com","canonicalUrl":"https://rh.qiwihui.com/","video":{"videoId":"oFX1JteHx5E","url":"https://www.youtube.com/watch?v=oFX1JteHx5E","title":"【漫士】所以，到底什么是黎曼猜想？怎么解决的？","enTitle":"[Man-Shi] So, What Exactly Is the Riemann Hypothesis? And How Was It Solved?","channel":"漫士沉思录 Meditation Math","channelUrl":"https://www.youtube.com/@manshi_math","publishDate":"2026-11-29","duration":"1:30:37","durationSec":5437,"segmentCount":663},"provenanceNote":"本站点整理的 9 幕脉络、数学推导、历史事件及 2026 年 11 月 Lean 4 证明相关数字与叙述，均严格依据原视频（2026-11-29 发布，663 段字幕）归纳并标注原始时间戳，供系统梳理与溯源学习；站内两项交互数值实验则由浏览器端实时数值计算独立验证。"},"acts":[{"id":"act-0","order":0,"shortTitle":"序幕 · 2026 震动","title":"序幕：临界线螺旋花瓣与 2026 年 11 月的历史性消息","timeRange":"0:00 – 3:28","tsSec":0,"tsLabel":"0:00","coreQuestion":"为什么一个复变函数的零点位置能“掐住上千条数论定理的咽喉”，又为何在 2026 年 11 月以 1,700 万行 Lean 4 代码的形式震动数学界？","steps":["展示复平面临界线 Re(s) = 1/2 上的函数轨迹：随虚部 t 上升，ζ(1/2 + it) 不断收拢并反复精准穿过原点。","回顾希尔伯特名言（沉睡 500 年后醒来的第一个问题），引出黎曼诞辰 200 周年（1826–2026）节点。","按原片叙述记录 2026 年 11 月 20 日进展：Anthropic 数论学家莱文特·阿尔珀格（Levent Alpöge）在 Claude 协助下放出 14 个压缩包、175,187 个 Lean 4 文件（约 1,700 万行代码），完成黎曼猜想与广义黎曼猜想形式化证明。","11 月 21 日 Lean 与 Mathlib 社区通过多个独立实现核验编译通过，确认顶层命题与标准库一字不差且未引入额外公理；但若打印成论文将超 25 万页、重逾一吨，尚无人类读完细节。"],"keyInsight":"我们正处在一个先借助机器形式化验证确认定理成立、再由人类反向压缩并重构直觉的新时代。"},{"id":"act-1","order":1,"shortTitle":"第 1 幕 · 素数分布","title":"第 1 幕：从石子到素数分布——局部无序与宏观密度","timeRange":"3:28 – 9:17","tsSec":208,"tsLabel":"3:28","coreQuestion":"质数作为不可再分的“算术原子”在局部毫无章法，人类最早是如何发现其宏观统计规律的？","steps":["12 颗石子可排成 3×4 或 2×6 矩形，7 颗石子只能排成单条：引出质数定义与算术基本定理（大于 1 的整数唯一分解为质数乘积）。","2300 年前欧几里得反证法：假定有限质数全乘再加 1 得 N，则任意已知质数除 N 余 1，故必存在新质数。","构造任意大间隙 n!+2, n!+3, …, n!+n 证明质数荒漠可任意长；对比至今未解的最小间隔问题——孪生质数猜想。","1792 年 15 岁高斯分段手算质数表，察觉局部平均密度约为 1/ln x，累加积分即对数积分 Li(x)（1849 年平安夜致恩克信才披露）；1808 年勒让德独立给出经验公式 x/(ln x - 1.08366)。","长期算至 10^19 始终有 π(x) < Li(x)，但 1914 年利特尔伍德借黎曼工具证明两者会无穷次交替反超，首次反超约在 1.398 × 10^316 附近。"],"keyInsight":"只靠逐个枚举永远看不穿 10^316 之外的反转，必须借助超越数轴计数本身的解析函数工具。"},{"id":"act-2","order":2,"shortTitle":"第 2 幕 · 欧拉乘积","title":"第 2 幕：欧拉的级数魔术与欧拉乘积——打通加法与乘法","timeRange":"9:17 – 16:44","tsSec":557,"tsLabel":"9:17","coreQuestion":"欧拉如何用无穷级数将全体正整数的“加法”与全体质数的“乘法”焊成同一条等式？","steps":["回顾欧拉对发散级数的“野生”操作（格兰迪级数 1/2、1-2+3-4=1/4、1+2+3+4=-1/12），埋下“解析延拓投影”的伏笔。","用 sin(πx)/(πx) 的零点无穷乘积展开比对 x² 系数，一举解决巴塞尔问题 ∑1/n² = π²/6 及所有偶次幂倒数和。","1737 年推广至 ∑n^(-s)，利用等比级数与算术基本定理推导出欧拉乘积公式：左侧对全整数求和，右侧对全质数连乘。","魔术一：令 s → 1⁺，左侧调和级数分组（每组均大于 1/2）发散至无穷，反推右侧必有无穷多个质数。","魔术二：令 s = 2，两随机整数互质（无共同质因子）的概率恰为 1/ζ(2) = 6/π² ≈ 60.79%。"],"keyInsight":"欧拉乘积是全篇第一座大桥梁：把离散质数的乘法结构，无损编码进了连续变量 s 的无穷级数里。"},{"id":"act-3","order":3,"shortTitle":"第 3 幕 · 1859 论文","title":"第 3 幕：黎曼 1859 年 8 页论文、狄利克雷旅馆与梅林变换","timeRange":"16:44 – 30:11","tsSec":1004,"tsLabel":"16:44","coreQuestion":"黎曼为何把欧拉级数里的实指数换成复数 s = σ + it，又如何搭建从 ζ(s) 通往质数阶梯 ψ(x) 的积分桥梁？","steps":["1859 年 33 岁黎曼提交唯一一篇数论论文《论小于给定值的素数个数》，核心动作是将实数 s 升级为复数 s = σ + it。","从“掷两颗骰子”的加法生成函数出发，说明对调底数与指数后得到的狄利克雷级数 ∑f(n)n^(-s)（“无穷房间旅馆”）天然对应乘法卷积：ζ² ↔ d(n)、ζ(s)ζ(s-1) ↔ σ(n)、ζ(s-1)/ζ(s) ↔ φ(n)。","对欧拉乘积取自然对数 ln ζ(s) 清除混合合数，再求负导数 -ζ'(s)/ζ(s) = ∑Λ(n)n^(-s)，既消掉分数 1/k 又避开复对数的多值麻烦。","定义累加阶梯函数——切比雪夫函数 ψ(x) = ln lcm(1,…,⌊x⌋)，说明证明 ψ(x) ~ x 即等价于素数定理 π(x) ~ x/ln x。","用三维立体“竖切 vs 横切”（分部积分）建立梅林变换，再做变量代换 x = e^u 化为拉普拉斯变换；但在纯实数里衰减曲线混杂，无法直接反演解出 ψ(x)。"],"keyInsight":"在纯实数域里，每个质数的贡献混成了一个单一数字，必须借用复数把指数变成可分辨频率的旋转。"},{"id":"act-4","order":4,"shortTitle":"第 4 幕 · 复数旋转","title":"第 4 幕：复数旋转、单位根筛选与傅里叶频谱对偶","timeRange":"30:11 – 42:07","tsSec":1811,"tsLabel":"30:11","coreQuestion":"引入虚数 i 后，复数怎样充当“筛子”，从无穷级数中精确提取出指定质数幂的信息并反演阶梯函数？","steps":["从 i² = -1 张成二维复平面，利用 (u, iu) 相似斜坐标系直觉证明复数乘法的几何本质：模长相乘、幅角相加。","用 5 次单位根正五边形对称抵消，秒解“{1,…,2000} 中元素和为 5 的倍数的子集个数”竞赛题，揭示离散傅里叶筛选原理。","过渡到连续版本：欧拉公式 e^(it) = cos t + i sin t 驱动匀速圆周运动；乘以反向旋转因子并取积分平均，可令目标频率静止保留、其余频率归零。","代入复数 s = σ + it 后，每一项 n^(-σ-it) 拥有唯一转速 ln n；沿竖直线扫描 -ζ'(s)/ζ(s) 即可筛出质数幂的尖锐谱线 Λ(n)。","将完全相同的复频谱反演用于 ψ(e^u) 的拉普拉斯变换，得到沿竖直线积分还原 ψ(x) 的佩龙逆变换公式。"],"keyInsight":"虚部 t 为每个正整数赋予了独一无二的旋转角频率 ln n，这是解析数论与傅里叶分析汇流的真正开关。"},{"id":"act-5","order":5,"shortTitle":"第 5 幕 · 解析延拓","title":"第 5 幕：复平面地形图、解析延拓与黎曼猜想的诞生","timeRange":"42:07 – 56:28","tsSec":2527,"tsLabel":"42:07","coreQuestion":"原始级数在 Re(s) ≤ 1 发散，为何 left-half 平面上的 ζ(s) 函数值依然唯一确定？非平凡零点为何落在临界线上？","steps":["用“高度 = |ζ(s)|、彩虹色 = 幅角”绘制四维复变函数地形图：在 Re(s) > 1 箭头螺旋收敛；沿边界 Re(s) = 1 上下点并不发散，只有 (1,0) 是一根孤立的极点“烟囱”。","类比 1/(1-z) 理解级数收敛圆只是“局部窗口”；引入交错 η(s) 将 ζ(s) 合法推至 Re(s) > 0，黎曼再用积分延拓至全平面并给出 s ↔ 1-s 函数方程。","解释全纯函数（处处可导）的刚性：局部只能旋转+等比缩放（保角方格），一旦在 Re(s) > 1 定死，向全平面铺开的延拓 100% 唯一。","用翻转 sigmoid 函数 1/(1+e^u) 在 u=0 的对称性与各阶导数，一次性重现欧拉的 -1/12 并锁死全体负偶数 -2, -4, -6,… 为“平凡零点”。","由函数方程左右对称性与 Re(s) > 1 无零点推出：一切非平凡零点必落于临界带 0 ≤ Re(s) ≤ 1；黎曼手算前几个零点（1/2+14.1347i 等）均在对称轴 Re(s) = 1/2 上，由此提出黎曼猜想。"],"keyInsight":"全纯函数的刚性锁死了发散域之外唯一真实的 ζ(s) 版图，欧拉早年“扯淡”的 -1/12 正是这座唯一冰山在水面下的真实轮廓。","labId":"spiral"},{"id":"act-6","order":6,"shortTitle":"第 6 幕 · 显式公式","title":"第 6 幕：柯西留数定理与黎曼显式公式——零点与质数的对偶","timeRange":"56:28 – 1:06:15","tsSec":3388,"tsLabel":"56:28","coreQuestion":"黎曼如何把竖直线上的连续积分变成离散零点求和，并让素数定理与黎曼猜想的等价含义彻底透明？","steps":["展示对数负导数 -ζ'(s)/ζ(s) 如何像多项式分解一样，把 ζ(s) 的每个零点 ρ 变成留数为 -1 的独立简单极点。","用“小方格保角抵消”直观证明柯西积分定理，并收缩围道得到留数定理：封闭路径积分仅取决于内部极点的留数之和 2πiA。","将竖直线补成向左无限延展的大矩形（上、下、左三边趋于 0），收集四类极点留数得到黎曼显式公式：ψ(x) = x - ∑ x^ρ/ρ - ln(2π) - (1/2)ln(1 - x^(-2))。","把共轭零点对 ρ = β ± iγ 合并成实余弦波：虚部 γ 决定振荡频率，实部 β 决定振幅包络 x^β；质数阶梯实为线性主项与无穷多列零点声波叠加的“方波”。","直接看穿等价性：1896 年阿达马与德拉瓦莱普桑证明 β=1 线上无零点即获素数定理；RH 等价于所有波动振幅被压至最低限度 x^(1/2)，反过来若能证误差不超过 x^(1/2+ε) 就等价于证成 RH（2026 反向路线）。"],"keyInsight":"质数幂是 ζ(s) 在竖直线频谱里的频率，而 ζ(s) 的非平凡零点反过来又是质数阶梯波的频率——二者构成完美的傅里叶对偶。","labId":"wave"},{"id":"act-7","order":7,"shortTitle":"第 7 幕 · 推论与量子","title":"第 7 幕：从猜想到定理——数论推论、密码学与量子混沌","timeRange":"1:06:15 – 1:18:10","tsSec":3975,"tsLabel":"1:06:15","coreQuestion":"如果黎曼猜想与广义黎曼猜想成立，上千条数论定理、RSA 密码系统与重原子核物理会发生什么？","steps":["更换“狄利克雷旅馆”房客为周期乘法特征 χ(n)，得到狄利克雷 L-函数与广义黎曼猜想（GRH）；推出尾数为 1/3/7/9 的质数分布公平且任何合法生日尾数首见质数上限可控。","米尔斯常数 A ≈ 1.30637788386 的最小性依赖每对相邻立方数间必有质数（间距 ~3x^(2/3) 远大于 RH 误差 √x ln²x）；而勒让德猜想（平方数间距 ~2√x）仍卡在对数因子而未解决。","澄清误解：RSA 加密靠大数质因数分解困难，RH 无法分解整数故不会破译密码；相反 GRH 使米勒–拉宾素性检验无需赌概率，只需测试 ≤ 2(ln n)² 底数即可确定判别。","从柏拉图《法律篇》城邦理想数 5040 出发，介绍 1984 年罗宾等价定理：对一切 n > 5040，σ(n) < e^γ n ln ln n 当且仅当 RH 成立。","1972 年蒙哥马利算出零点间距呈 1 - (sin πu / πu)² 排斥分布，普林斯顿下午茶被戴森认出与铀-238 重核能级的随机矩阵 GUE 完全一致；奥德利兹科在 10^20 零点验证，呼应至今神秘的希尔伯特–波利亚厄米特算符。"],"keyInsight":"最纯粹的算术原子与重原子核量子能级共享同一套排斥规律，而承载这一规律的量子物理算符至今仍隐身于迷雾之中。"},{"id":"act-8","order":8,"shortTitle":"第 8 幕 · 2026 突破与未来","title":"第 8 幕：2026 突破复盘——三条路线、Lean 4 验证与大阐释时代","timeRange":"1:18:10 – 1:30:37","tsSec":4690,"tsLabel":"1:18:10","coreQuestion":"167 年三条攻关路线各自走到哪一步？阿尔珀格与 Claude 如何走通第三条路，人类数学家接下来的角色又是什么？","steps":["梳理历史三条路线：①正面算临界线零点占比（1914 哈代证无穷多、1942 塞尔伯格证正比例、2026 夏 AI 推至 67.2% 且数值验算超 10 万亿零点，但难到 100%）；②寻找物理厄米特算符；③有限域函数域类比（韦伊/德利涅已证，核心是斯捷潘诺夫高重数辅助多项式求导法）。","转述 Claude 对 2026 证明思路的解释：走第三条路配合“反向误差界”，针对整数无法直接求导的难点，借高阶自守形式构造长度 m 的 θ-提升格点链模拟高阶重数，由 x/m + m 在 m = √x 取得均值不等式平衡，从而将误差锁死在 √x。","解释 Lean 4 为何“无人读完却可确认成立”：每步推理化为严格类型检查，缺少前提或循环论证即报错拒绝编译；社区核验顶层陈述与标准库一致且无额外公理。","还原人类专家与 AI 的真实分工：证明面对 1000^20 = 10^60 分叉迷宫，阿尔珀格（哈佛本科、普林斯顿巴尔加瓦博士，此前与 Claude 解决雅可比猜想、6 维球面复结构及无外力 NS 爆破解）用直觉选对方向，Claude 接管跨领域检索与千万行编码。","展望“大压缩与大阐释时代”：塞尔瑙等人用程序与 AI 把 1,700 万行代码压缩到 30 万行可读版与 7.6 万行紧凑版，并出现一两百页讲义；引述 MIT 萨瑟兰感叹与麦克斯韦 20 方程到亥维赛 4 方程的类比——提炼启发人类直觉的视角将成为数学核心任务。"],"keyInsight":"正如亥维赛把麦克斯韦的 20 个繁琐方程提炼成 4 个矢量方程，未来数学的重要使命在于把机器挖掘出的庞大矿石压缩成点亮人类直觉的简洁理论。"}],"formulas":[{"id":"f-pi-li","name":"素数计数函数与对数积分渐近式","category":"prime","latex":"\\pi(x) \\sim \\operatorname{Li}(x) = \\int_2^x \\frac{dt}{\\ln t} \\sim \\frac{x}{\\ln x}","plainFallback":"π(x) ~ Li(x) = ∫_2^x (1 / ln t) dt ~ x / ln x","symbols":[{"sym":"\\pi(x)","meaning":"不超过实数 x 的质数个数（此处 π 表示 prime 计数，非圆周率）"},{"sym":"\\operatorname{Li}(x)","meaning":"高斯提出的对数积分，将局部质数密度 1/ln t 累加"}],"intuition":"在 x 附近随机抓一个整数，它是质数的平均概率约为 1/ln x；把局部概率从 2 一路积分到 x 即得总数估计。","roleInArc":"确立高斯在 1792 年察觉的宏观规律，也是后续所有复分析机器最终要精确解释和控界的对象。","actId":"act-1","tsSec":401,"tsLabel":"6:41","personIds":["p-gauss","p-encke","p-littlewood"],"theoremIds":["t-pnt","t-littlewood"]},{"id":"f-legendre","name":"勒让德素数经验近似公式","category":"prime","latex":"\\pi(x) \\approx \\frac{x}{\\ln x - 1.08366}","plainFallback":"π(x) ≈ x / (ln x - 1.08366)","symbols":[{"sym":"1.08366","meaning":"勒让德在千万量级内通过数据拟合凑出的经验修正偏置"}],"intuition":"在 10^7 范围内比直接写 x/ln x 更贴合数据，但它只是局部经验拟合，进入更大尺度后会偏离对数积分的主导规律。","roleInArc":"说明光靠有限范围曲线拟合容易误判渐近结构，需要严谨分析。","actId":"act-1","tsSec":451,"tsLabel":"7:31","personIds":["p-legendre"],"theoremIds":["t-pnt"]},{"id":"f-prime-gap","name":"任意长连续合数（素数间隔）构造","category":"prime","latex":"n!+2,\\; n!+3,\\; \\dots,\\; n!+n \\quad (\\text{共 } n-1 \\text{ 个连续合数})","plainFallback":"n! + 2, n! + 3, ..., n! + n （共 n-1 个连续合数）","symbols":[{"sym":"n!","meaning":"1 到 n 的乘积，可被 2, 3, …, n 全部整除"}],"intuition":"n!+k 必然有因子 k（2 ≤ k ≤ n），因此可人为制造任意宽度的“无质数荒漠”。","roleInArc":"反衬质数局部极度不规则：既有任意大的间隔，又有相距为 2 的孪生质数悬念。","actId":"act-1","tsSec":315,"tsLabel":"5:15","personIds":["p-euclid"],"theoremIds":["t-euclid-inf","t-twin-prime"]},{"id":"f-euler-divergent","name":"欧拉发散级数操作（切萨罗/解析值原型）","category":"euler","latex":"\\sum_{n=1}^{\\infty} (-1)^{n-1} = \\frac{1}{2},\\quad \\sum_{n=1}^{\\infty} (-1)^{n-1} n = \\frac{1}{4},\\quad 1+2+3+4+\\cdots \\leftrightarrow -\\frac{1}{12}","plainFallback":"1 - 1 + 1 - … = 1/2；1 - 2 + 3 - 4 + … = 1/4；1 + 2 + 3 + 4 + … ↔ -1/12","symbols":[{"sym":"-1/12","meaning":"不是普通加法收敛和，而是解析延拓后 ζ(-1) 的唯一取值"}],"intuition":"普通加法意义下这些级数显然发散，但欧拉用错位相减得到的数字，恰恰吻合高维全纯函数延拓后的“投影”。","roleInArc":"第 2 幕设下的核心悬念，直到第 5 幕解析延拓与翻转 sigmoid 才揭晓其严格含义。","actId":"act-2","tsSec":574,"tsLabel":"9:34","personIds":["p-euler","p-cauchy"],"theoremIds":["t-analytic-uniq"]},{"id":"f-basel-sin","name":"正弦无穷乘积展开与巴塞尔级数","category":"euler","latex":"\\frac{\\sin(\\pi x)}{\\pi x} = \\prod_{n=1}^{\\infty}\\left(1 - \\frac{x^2}{n^2}\\right) \\implies \\zeta(2)=\\sum_{n=1}^{\\infty}\\frac{1}{n^2}=\\frac{\\pi^2}{6}","plainFallback":"sin(πx)/(πx) = ∏(1 - x²/n²) ⇒ ∑ 1/n² = π²/6","symbols":[{"sym":"\\pm n","meaning":"sin(πx)/(πx) 的全体非零根为全体非零整数"},{"sym":"\\zeta(2)","meaning":"正整数平方倒数和，约 1.6449"}],"intuition":"把三角函数比作“无穷次多项式”，按所有零点写成乘积后比对 x² 泰勒系数，立得 π²/6。","roleInArc":"为欧拉研究 ∑n^(-s) 奠基，也示范了“按零点做乘积分解”的思想（第 6 幕黎曼会如法炮制用于 ζ(s)）。","actId":"act-2","tsSec":651,"tsLabel":"10:51","personIds":["p-euler"],"theoremIds":["t-basel"]},{"id":"f-euler-product","name":"欧拉乘积公式（加法与乘法之桥）","category":"euler","latex":"\\zeta(s) = \\sum_{n=1}^{\\infty} \\frac{1}{n^s} = \\prod_{p\\in\\mathbb{P}} \\frac{1}{1 - p^{-s}} \\qquad (\\operatorname{Re}(s) > 1)","plainFallback":"ζ(s) = ∑_{n=1}^∞ 1/n^s = ∏_{p质数} 1/(1 - p^{-s})  (Re(s) > 1)","symbols":[{"sym":"p \\in \\mathbb{P}","meaning":"遍历全体质数 2, 3, 5, 7, 11, …"},{"sym":"\\frac{1}{1-p^{-s}}","meaning":"几何级数 1 + p^{-s} + p^{-2s} + … 的求和"}],"intuition":"展开右侧无穷乘积时从每个质数括号里各选一项次幂相乘，按算术基本定理正好不重不漏拼出每一个正整数 n。","roleInArc":"解析数论的起点：把离散质数信息完全装进复分析函数 ζ(s) 中。","actId":"act-2","tsSec":746,"tsLabel":"12:26","personIds":["p-euler"],"theoremIds":["t-euler-product","t-fta","t-euclid-inf"]},{"id":"f-coprime-prob","name":"随机两整数互质概率","category":"euler","latex":"P(\\gcd(a,b)=1) = \\prod_{p\\in\\mathbb{P}}\\left(1 - \\frac{1}{p^2}\\right) = \\frac{1}{\\zeta(2)} = \\frac{6}{\\pi^2} \\approx 60.79\\%","plainFallback":"P(gcd(a,b)=1) = ∏(1 - 1/p²) = 1/ζ(2) = 6/π² ≈ 60.79%","symbols":[{"sym":"1 - p^{-2}","meaning":"两个随机整数不同时被质数 p 整除的独立概率"}],"intuition":"互质等于闯过每一个质数“不同时整除”的关卡，全部独立概率相乘正好撞上欧拉乘积在 s=2 的倒数。","roleInArc":"用直观的蒙特卡洛实验展现欧拉乘积的跨界威力。","actId":"act-2","tsSec":910,"tsLabel":"15:10","personIds":["p-euler"],"theoremIds":["t-euler-product","t-basel"]},{"id":"f-dirichlet-series","name":"狄利克雷级数与常见数论卷积","category":"transform","latex":"\\sum_{n=1}^{\\infty}\\frac{f(n)}{n^s},\\quad \\zeta(s)^2=\\sum\\frac{d(n)}{n^s},\\quad \\zeta(s)\\zeta(s-1)=\\sum\\frac{\\sigma(n)}{n^s},\\quad \\frac{\\zeta(s-1)}{\\zeta(s)}=\\sum\\frac{\\varphi(n)}{n^s}","plainFallback":"∑ f(n)/n^s；ζ² ↔ d(n)；ζ(s)ζ(s-1) ↔ σ(n)；ζ(s-1)/ζ(s) ↔ φ(n)","symbols":[{"sym":"d(n)","meaning":"n 的正约数个数"},{"sym":"\\sigma(n)","meaning":"n 的所有正约数之和"},{"sym":"\\varphi(n)","meaning":"欧拉 totient 函数，不超过 n 且与 n 互质的正整数个数"}],"intuition":"“无穷房间旅馆”的门牌底座是 n^s，相乘时指数相加变为下标相乘（ab = n），因此成为乘法数论的生成函数。","roleInArc":"说明 ζ(s) 的四则运算会自动生成各类整数规律，引出研究质数时要找的特定导数形式。","actId":"act-3","tsSec":1163,"tsLabel":"19:23","personIds":["p-dirichlet","p-euler","p-riemann"],"theoremIds":["t-euler-product"]},{"id":"f-log-deriv-mangoldt","name":"对数负导数与冯·曼戈尔特函数","category":"transform","latex":"-\\frac{\\zeta'(s)}{\\zeta(s)} = \\sum_{n=1}^{\\infty}\\frac{\\Lambda(n)}{n^s},\\qquad \\Lambda(n)=\\begin{cases}\\ln p & n=p^k\\ (k\\ge 1)\\\\ 0 & \\text{其他}\\end{cases}","plainFallback":"-ζ'(s)/ζ(s) = ∑ Λ(n)/n^s，其中 n = p^k 时 Λ(n) = ln p，其余为 0","symbols":[{"sym":"\\Lambda(n)","meaning":"冯·曼戈尔特函数，只在质数幂 p^k 处非零，抹掉所有混合合数"}],"intuition":"对乘积取对数将质数幂拆成单独行列，再求负导数既消掉了分数 1/k，又避开复数 ln 的多值困扰。","roleInArc":"把原本藏在乘积里的质数单独提纯出来，并直接为第 6 幕将零点变成简单极点做好铺垫。","actId":"act-3","tsSec":1434,"tsLabel":"23:54","personIds":["p-mangoldt","p-riemann"],"theoremIds":["t-explicit-formula"]},{"id":"f-chebyshev-psi","name":"切比雪夫阶梯函数 ψ(x)","category":"transform","latex":"\\psi(x) = \\sum_{n \\le x} \\Lambda(n) = \\sum_{p^k \\le x} \\ln p = \\ln \\operatorname{lcm}(1, 2, \\dots, \\lfloor x \\rfloor)","plainFallback":"ψ(x) = ∑_{n≤x} Λ(n) = ln lcm(1, 2, …, ⌊x⌋)","symbols":[{"sym":"\\psi(x)","meaning":"第二切比雪夫函数，在质数幂 p^k 处向上跳起高度 ln p 的阶梯"},{"sym":"\\operatorname{lcm}","meaning":"1 到 ⌊x⌋ 所有正整数的最小公倍数"}],"intuition":"相比直接数 π(x)，ψ(x) 在解析上极干净；高次幂贡献仅 O(√x ln x) 可忽略，因此 ψ(x) ~ x 就等价于素数定理。","roleInArc":"作为连接数轴质数分布与复平面显式公式的直接主角。","actId":"act-3","tsSec":1450,"tsLabel":"24:10","personIds":["p-chebyshev","p-mangoldt"],"theoremIds":["t-pnt","t-explicit-formula"]},{"id":"f-mellin-laplace","name":"梅林变换与换元后的拉普拉斯变换","category":"transform","latex":"-\\frac{\\zeta'(s)}{s\\,\\zeta(s)} = \\int_1^{\\infty} \\psi(x)\\,x^{-s-1}\\,dx = \\int_0^{\\infty} \\psi(e^u)\\,e^{-su}\\,du","plainFallback":"-ζ'(s)/(s ζ(s)) = ∫_1^∞ ψ(x) x^{-s-1} dx = ∫_0^∞ ψ(e^u) e^{-su} du","symbols":[{"sym":"x = e^u","meaning":"指数换元，把分部积分指数 x^{-s-1} 化为标准拉普拉斯核 e^{-su}"}],"intuition":"把阶梯立体的体积分别“竖切”和“横切”，即可把离散求和 ∑Λ(n)n^{-s} 变成连续积分。","roleInArc":"将待求函数 ψ(x) 装进积分号，等待复数傅里叶反演将其释放出来。","actId":"act-3","tsSec":1679,"tsLabel":"27:59","personIds":["p-riemann","p-chebyshev"],"theoremIds":["t-explicit-formula"]},{"id":"f-euler-complex-exp","name":"欧拉公式与复指数旋转","category":"transform","latex":"e^{it} = \\cos t + i\\sin t,\\qquad n^{-(\\sigma+it)} = n^{-\\sigma}\\, e^{-i(t\\ln n)}","plainFallback":"e^{it} = cos t + i sin t；n^{-(σ+it)} = n^{-σ} · e^{-i t ln n}","symbols":[{"sym":"\\sigma","meaning":"复变量 s 的实部，控制箭头长度衰减速度"},{"sym":"t\\ln n","meaning":"复变量虚部给第 n 项赋予的独特旋转角度与角速度 ln n"}],"intuition":"指数上加虚数 i 把单调增减变成匀速圆周旋转；因 ln n 严格递增，不同整数有了互不撞车的唯一频率。","roleInArc":"解释为何必须把实数 s 推到复平面：唯有旋转才能在平均后相互抵消并分离频率。","actId":"act-4","tsSec":2159,"tsLabel":"35:59","personIds":["p-euler","p-riemann"],"theoremIds":["t-explicit-formula"]},{"id":"f-roots-of-unity","name":"五次单位根对称抵消筛选","category":"transform","latex":"\\sum_{j=0}^{4} \\omega^{jk} = \\begin{cases} 5 & 5\\mid k \\\\ 0 & 5\\nmid k \\end{cases} \\qquad (\\omega = e^{2\\pi i/5})","plainFallback":"∑_{j=0}^4 ω^{jk} = 5 (当 5|k) 或 0 (当 5∤k)","symbols":[{"sym":"\\omega","meaning":"正五边形单位圆上的原始 5 次单位根，满足 1+ω+ω²+ω³+ω⁴ = 0"}],"intuition":"非 5 倍数的次幂在正五边形顶点上合力归零；连续化之后正是反向旋转筛选目标频率的傅里叶变换。","roleInArc":"作为离散版的“频率筛”，帮助无复变基础的观众直觉看懂复积分反演。","actId":"act-4","tsSec":1970,"tsLabel":"32:50","personIds":["p-euler"],"theoremIds":[]},{"id":"f-perron-inverse","name":"佩龙复积分反演公式","category":"transform","latex":"\\psi(x) = \\frac{1}{2\\pi i} \\int_{c-i\\infty}^{c+i\\infty} \\left(-\\frac{\\zeta'(s)}{\\zeta(s)}\\right) \\frac{x^s}{s}\\,ds \\qquad (c > 1)","plainFallback":"ψ(x) = (1 / 2πi) ∫_{c-i∞}^{c+i∞} (-ζ'(s)/ζ(s)) (x^s / s) ds  (c > 1)","symbols":[{"sym":"c > 1","meaning":"位于级数绝对收敛右半平面的竖直积分直线"}],"intuition":"把梅林/拉普拉斯变换沿着竖直线做傅里叶逆变换，直接把质数阶梯函数 ψ(x) 从积分号里解出来。","roleInArc":"连接第 4 幕频谱分析与第 6 幕留数定理围道计算的关键桥梁。","actId":"act-4","tsSec":2480,"tsLabel":"41:20","personIds":["p-riemann","p-cauchy"],"theoremIds":["t-explicit-formula","t-cauchy-residue"]},{"id":"f-eta-sigmoid","name":"狄利克雷 η 函数延拓与翻转 Sigmoid 母函数","category":"analytic","latex":"\\zeta(s)=\\frac{\\eta(s)}{1-2^{1-s}},\\qquad \\sum_{n=1}^{\\infty}(-1)^{n-1}e^{-nu} = \\frac{1}{1+e^u} \\implies \\zeta(-1)=-\\frac{1}{12},\\; \\zeta(-2k)=0","plainFallback":"ζ(s) = η(s)/(1 - 2^{1-s})；∑(-1)^{n-1} e^{-nu} = 1/(1+e^u) ⇒ ζ(-1)=-1/12, ζ(-2k)=0","symbols":[{"sym":"\\eta(s)","meaning":"交错 ζ 级数，在 Re(s) > 0 即可收敛，借此绕过 s=1 极点"},{"sym":"\\frac{1}{1+e^u}","meaning":"左右翻转的 sigmoid 曲线，关于点 (0, 1/2) 严格中心对称"}],"intuition":"对中心对称函数在原点求高阶导数，所有偶数阶导数必为 0，立刻批量锁定全体负偶数平凡零点与 -1/12。","roleInArc":"用最初等的光滑函数求导，解释欧拉神奇等式并定位平凡零点。","actId":"act-5","tsSec":2894,"tsLabel":"48:14","personIds":["p-dirichlet","p-euler","p-riemann"],"theoremIds":["t-analytic-uniq","t-functional-eq"]},{"id":"f-functional-eq","name":"黎曼函数方程（左右镜像对称）","category":"analytic","latex":"\\zeta(s) = 2^s \\pi^{s-1} \\sin\\!\\left(\\frac{\\pi s}{2}\\right) \\Gamma(1-s)\\, \\zeta(1-s)","plainFallback":"ζ(s) = 2^s π^{s-1} sin(πs/2) Γ(1-s) ζ(1-s)","symbols":[{"sym":"\\Gamma(1-s)","meaning":"阶乘在复平面上的延拓（伽马函数）"},{"sym":"1 - s","meaning":"复平面上关于临界点 s = 1/2 对称的点"}],"intuition":"把 Re(s) > 1 的信息精准镜像映射到 Re(s) < 0：负偶数上正弦因子为 0 产生平凡零点，且非平凡零点必对称夹在临界带 0 ≤ Re(s) ≤ 1 内。","roleInArc":"将未知零点的疆域压缩进宽度为 1 的竖直临界带，并以 Re(s)=1/2 为中轴线。","actId":"act-5","tsSec":2951,"tsLabel":"49:11","personIds":["p-riemann"],"theoremIds":["t-functional-eq","t-rh"]},{"id":"f-cauchy-residue","name":"柯西留数定理与对数导数极点化","category":"analytic","latex":"\\oint_{\\gamma} f(s)\\,ds = 2\\pi i \\sum_{a\\in\\operatorname{int}(\\gamma)} \\operatorname{Res}(f,a),\\qquad -\\frac{\\zeta'(s)}{\\zeta(s)} \\approx \\frac{-1}{s-\\rho}\\ (s\\to\\rho)","plainFallback":"∮ f(s) ds = 2πi ∑ Res(f, a)；在 ζ 零点 ρ 附近 -ζ'(s)/ζ(s) ≈ -1/(s - ρ)","symbols":[{"sym":"\\operatorname{Res}(f,a)","meaning":"极点 a 处泰勒/洛朗展开 -1 次项系数（绕小圆积分的 1/(2πi)）"},{"sym":"\\rho","meaning":"ζ(s) 的非平凡零点"}],"intuition":"把围道收缩到只绕着极点“烟囱”转无穷小一圈，整条无限长竖直积分线就坍缩成了各个柱子的留数加法。","roleInArc":"实现从“连续复积分”向“离散零点求和”转化的关键一步。","actId":"act-6","tsSec":3614,"tsLabel":"1:00:14","personIds":["p-cauchy","p-riemann"],"theoremIds":["t-cauchy-residue","t-explicit-formula"]},{"id":"f-explicit-formula","name":"黎曼–冯·曼戈尔特显式公式","category":"analytic","latex":"\\psi(x) = x - \\sum_{\\rho} \\frac{x^\\rho}{\\rho} - \\ln(2\\pi) - \\frac{1}{2}\\ln\\!\\left(1 - x^{-2}\\right)","plainFallback":"ψ(x) = x - ∑_ρ x^ρ / ρ - ln(2π) - (1/2) ln(1 - x^{-2})","symbols":[{"sym":"x","meaning":"来自 s = 1 主极点的留数，给出线性主趋势"},{"sym":"\\sum_\\rho \\frac{x^\\rho}{\\rho}","meaning":"全体非平凡零点对，给出围绕主趋势振荡的质数误差波"},{"sym":"\\ln(2\\pi),\\; \\frac{1}{2}\\ln(1-x^{-2})","meaning":"分别对应原点 s=0 与全体负偶数平凡零点的留数"}],"intuition":"收集大矩形围道内四类极点留数：离散跳变的质数阶梯被精确拆解成一条平滑直线减去全体零点驱动的波形之和。","roleInArc":"全片逻辑的巅峰枢纽：一切素数定理、误差估计与 RH 等价性都由此一目了然。","actId":"act-6","tsSec":3741,"tsLabel":"1:02:21","personIds":["p-riemann","p-mangoldt","p-chebyshev"],"theoremIds":["t-explicit-formula","t-pnt","t-rh"]},{"id":"f-zero-wave","name":"共轭零点合成余弦波与误差界等价式","category":"analytic","latex":"\\rho=\\beta\\pm i\\gamma \\implies 2\\operatorname{Re}\\!\\left(\\frac{x^\\rho}{\\rho}\\right) = \\frac{2\\,x^\\beta}{|\\rho|}\\cos(\\gamma\\ln x - \\varphi),\\qquad \\psi(x)=x+O\\!\\left(x^{\\frac{1}{2}+\\varepsilon}\\right)\\iff\\text{RH}","plainFallback":"2 Re(x^ρ/ρ) = (2 x^β / |ρ|) cos(γ ln x - φ)；ψ(x) = x + O(x^{1/2+ε}) ⇔ RH","symbols":[{"sym":"\\beta = \\operatorname{Re}(\\rho)","meaning":"零点实部，控制该列波的振幅包络增长速度 x^β"},{"sym":"\\gamma = \\operatorname{Im}(\\rho)","meaning":"零点虚部高度（14.13, 21.02, 25.01…），控制波沿 ln x 的振荡频率"}],"intuition":"若有任何零点偏离 Re(s)=1/2，对称点必有一个落在右侧 β > 1/2，导致振幅超过 √x；反之控制住误差界即可反证右侧无零点。","roleInArc":"直接阐明黎曼猜想的本质与 2026 年反向误差界证明的切入点。","actId":"act-6","tsSec":3773,"tsLabel":"1:02:53","personIds":["p-riemann","p-hadamard","p-vallee-poussin","p-alpoge"],"theoremIds":["t-rh","t-pnt"]},{"id":"f-dirichlet-l","name":"狄利克雷 L-函数与乘法特征","category":"consequence","latex":"L(s,\\chi) = \\sum_{n=1}^{\\infty} \\frac{\\chi(n)}{n^s} = \\prod_{p\\in\\mathbb{P}} \\frac{1}{1 - \\chi(p)\\,p^{-s}},\\qquad \\chi(mn)=\\chi(m)\\chi(n)","plainFallback":"L(s, χ) = ∑ χ(n)/n^s = ∏ 1/(1 - χ(p)p^{-s})，χ 满足周期性与积性","symbols":[{"sym":"\\chi(n)","meaning":"替换旅馆房间常数 1 的周期乘法特征，例如按 mod 10 余数分类"}],"intuition":"把旅馆房客从 1 换成带周期的 χ(n)，可精细刻画模同余类（如尾数为 1,3,7,9）中的质数公平性。","roleInArc":"把黎曼猜想推广为广义黎曼猜想（GRH），覆盖更大批量的数论与密码学确定性算法。","actId":"act-7","tsSec":4061,"tsLabel":"1:07:41","personIds":["p-dirichlet","p-alpoge","p-anthropic-claude"],"theoremIds":["t-grh","t-miller-rabin"]},{"id":"f-mills-const","name":"米尔斯质数生成常数","category":"consequence","latex":"p_n = \\left\\lfloor A^{3^n} \\right\\rfloor \\in \\mathbb{P},\\qquad A_{\\min} \\approx 1.30637788386\\dots\\quad (p_1=2,\\; p_2=11,\\; p_3=1361)","plainFallback":"p_n = ⌊A^{3^n}⌋ 恒为质数，最小米尔斯常数 A ≈ 1.30637788386…","symbols":[{"sym":"A","meaning":"米尔斯常数，每步取立方后再微调区间缩小精度"}],"intuition":"要让这套递推从 n=1（选 2）一路不中断算下去，需保证每一对相邻立方数 n³ 与 (n+1)³ 之间必有质数；RH 给出的误差界足以担保立方数间隙够宽。","roleInArc":"对照对比：相邻立方数间隙 ~3x^(2/3) 被 RH 拿下，而相邻平方数间隙 ~2√x（勒让德猜想）还差对数因子。","actId":"act-7","tsSec":4159,"tsLabel":"1:09:19","personIds":["p-mills","p-legendre"],"theoremIds":["t-mills","t-legendre","t-rh"]},{"id":"f-robin-ineq","name":"罗宾不等式（超级合数等价判据）","category":"consequence","latex":"\\sigma(n) < e^\\gamma\\, n\\ln\\ln n\\quad (\\forall\\, n > 5040) \\iff \\text{黎曼猜想成立},\\qquad \\gamma \\approx 0.57721","plainFallback":"对一切 n > 5040，σ(n) < e^γ n ln ln n ⇔ 黎曼猜想成立 (γ ≈ 0.57721)","symbols":[{"sym":"\\sigma(n)","meaning":"n 的所有正约数之和，衡量合数的“高度可分性”"},{"sym":"5040","meaning":"7!，柏拉图《法律篇》中的理想城邦户数，可被 1~10 全部整除"}],"intuition":"不仅质数受控于 RH，约数极端丰沛的“超级合数”上限也被 5040 之后的同一个不等式精确锁死。","roleInArc":"展示黎曼猜想在另一极——高度合数问题中的惊人等价形式。","actId":"act-7","tsSec":4481,"tsLabel":"1:14:41","personIds":["p-robin","p-plato","p-euler"],"theoremIds":["t-robin","t-rh"]},{"id":"f-gue-pair","name":"蒙哥马利对关联与随机矩阵 GUE 分布","category":"consequence","latex":"R_2(u) = 1 - \\left(\\frac{\\sin(\\pi u)}{\\pi u}\\right)^2","plainFallback":"R₂(u) = 1 - (sin(πu)/(πu))²","symbols":[{"sym":"u","meaning":"临界线上相邻非平凡零点按平均密度归一化后的间距"}],"intuition":"u → 0 时概率趋于 0，零点像带同种电荷一样互相排斥；且此分布与铀-238 重原子核能级的随机矩阵 GUE 模型分毫不差。","roleInArc":"将纯数论零点与量子混沌物理强行连线，呼应希尔伯特–波利亚算符设想。","actId":"act-7","tsSec":4555,"tsLabel":"1:15:55","personIds":["p-montgomery","p-dyson","p-odlyzko","p-hilbert","p-polya"],"theoremIds":["t-hilbert-polya","t-rh"]},{"id":"f-theta-balance","name":"2026 证明核心平衡：θ-提升格点链误差界（视频转述）","category":"analytic","latex":"\\text{Error} \\lesssim \\frac{x}{m} + m,\\qquad m = \\sqrt{x} \\implies \\frac{x}{m} + m = 2\\sqrt{x}","plainFallback":"误差 ≲ x/m + m，当链长 m = √x 时取得均值不等式平衡 2√x","symbols":[{"sym":"m","meaning":"借高阶自守形式构造的 θ-提升格点链长度，用于模拟有限域上多项式求 m 次导"}],"intuition":"视频转述 Claude 对证明思路的解释：格点链越长截断误差 x/m 越小，但每多走一步累积误差增 m；在 m = √x 处恰好平衡到 1/2 临界线。","roleInArc":"第 8 幕复盘 2026 年 Alpöge + Claude 走通“斯捷潘诺夫函数域路线 + 反向误差界”的核心机制。","actId":"act-8","tsSec":4837,"tsLabel":"1:20:37","personIds":["p-alpoge","p-anthropic-claude","p-stepanov","p-weil","p-deligne"],"theoremIds":["t-rh","t-weil-deligne"]}],"theorems":[{"id":"t-fta","name":"算术基本定理","enName":"Fundamental Theorem of Arithmetic","year":"古典时期","status":"proved","statusLabel":"经典已证","statement":"每一个大于 1 的正整数，都可以唯一地写成有限个质数的乘积（不计因子排列顺序）。","roleInArc":"把质数确立为整数乘法的“算术原子”，同时也是欧拉乘积公式展开一一对应的唯一基石。","actId":"act-1","dependsOn":[],"enables":["t-euler-product"],"relatedActIds":[],"tsSec":241,"tsLabel":"4:01","personIds":["p-euclid"],"formulaIds":["f-euler-product"]},{"id":"t-euclid-inf","name":"欧几里得质数无穷定理","enName":"Euclid's Theorem on Infinitude of Primes","year":"约公元前 300 年","status":"proved","statusLabel":"经典已证","statement":"质数有无穷多个；对任意有限质数集，将其全部相乘再加 1 后必含新的质因数。","roleInArc":"开启“既然无穷多，它们在数轴上如何分布”的千年追问。","actId":"act-1","dependsOn":["t-fta"],"enables":["t-pnt"],"relatedActIds":[],"tsSec":265,"tsLabel":"4:25","personIds":["p-euclid"],"formulaIds":["f-prime-gap","f-euler-product"]},{"id":"t-basel","name":"巴塞尔问题定理","enName":"Basel Problem","year":"1735","status":"proved","statusLabel":"经典已证","statement":"全体正整数平方的倒数之和精确等于 π²/6（且推广至所有正偶数次幂倒数和）。","roleInArc":"欧拉由此熟练掌握了按无穷零点因式分解超越函数的方法，并顺势推广出 ζ(s)。","actId":"act-2","dependsOn":[],"enables":["t-euler-product"],"relatedActIds":[],"tsSec":651,"tsLabel":"10:51","personIds":["p-euler"],"formulaIds":["f-basel-sin","f-coprime-prob"]},{"id":"t-euler-product","name":"欧拉乘积定理","enName":"Euler Product Formula","year":"1737","status":"proved","statusLabel":"经典已证","statement":"当 Re(s) > 1 时，全整数倒数 s 次幂求和与全体质数的 (1 - p^(-s))^(-1) 连乘积完全相等。","roleInArc":"解析数论的奠基桥梁：将离散质数乘法性质映射为连续复函数特性。","actId":"act-2","dependsOn":["t-fta","t-basel"],"enables":["t-explicit-formula","t-pnt"],"relatedActIds":["act-4"],"tsSec":746,"tsLabel":"12:26","personIds":["p-euler"],"formulaIds":["f-euler-product","f-coprime-prob","f-dirichlet-series"]},{"id":"t-analytic-uniq","name":"全纯函数解析延拓唯一性定理","enName":"Identity Theorem / Uniqueness of Analytic Continuation","year":"19 世纪","status":"proved","statusLabel":"经典已证","statement":"若两个在连通区域上全纯的复变函数在某一开区域（如 Re(s) > 1）内完全一致，则它们在整个定义域上的延拓 100% 唯一相同。","roleInArc":"保证了 ζ(s) 在发散区左半平面的延拓数值（包括 ζ(-1) = -1/12 与零点位置）绝非任意拼凑，而是刚性锁死。","actId":"act-5","dependsOn":[],"enables":["t-functional-eq","t-explicit-formula"],"relatedActIds":[],"tsSec":2997,"tsLabel":"49:57","personIds":["p-cauchy","p-riemann"],"formulaIds":["f-eta-sigmoid","f-euler-divergent"]},{"id":"t-functional-eq","name":"黎曼函数方程","enName":"Riemann Functional Equation","year":"1859","status":"proved","statusLabel":"经典已证","statement":"ζ(s) 除在 s=1 有一阶极点外可解析延拓至全复平面，且 s 与 1-s 处的函数值通过显式镜像关系互算。","roleInArc":"定位全体负偶数平凡零点，并将一切非平凡零点对称约束到临界带 0 ≤ Re(s) ≤ 1 内。","actId":"act-5","dependsOn":["t-analytic-uniq"],"enables":["t-rh","t-explicit-formula"],"relatedActIds":[],"tsSec":2951,"tsLabel":"49:11","personIds":["p-riemann"],"formulaIds":["f-functional-eq","f-eta-sigmoid"]},{"id":"t-cauchy-residue","name":"柯西积分定理与留数定理","enName":"Cauchy's Integral & Residue Theorem","year":"1825–1831","status":"proved","statusLabel":"经典已证","statement":"全纯函数沿无极点封闭围道的积分为 0；若围道内部含若干孤立极点，则积分等于 2πi 乘以内含全部极点的留数之和。","roleInArc":"使佩龙竖直线上的连续复积分一举坍缩为对 ζ(s) 零点与极点的离散求和。","actId":"act-6","dependsOn":["t-analytic-uniq"],"enables":["t-explicit-formula"],"relatedActIds":[],"tsSec":3494,"tsLabel":"58:14","personIds":["p-cauchy"],"formulaIds":["f-cauchy-residue","f-perron-inverse"]},{"id":"t-explicit-formula","name":"黎曼–冯·曼戈尔特显式公式","enName":"Riemann–von Mangoldt Explicit Formula","year":"1859 / 1895","status":"proved","statusLabel":"经典已证","statement":"切比雪夫阶梯函数 ψ(x) 精确等于线性主项 x 减去全体非平凡零点贡献 ∑ x^ρ/ρ 再减去常数与平凡零点余项。","roleInArc":"把质数分布误差与 ζ(s) 零点实部直接划上等号，是全片的核心数理引擎。","actId":"act-6","dependsOn":["t-euler-product","t-functional-eq","t-cauchy-residue"],"enables":["t-pnt","t-littlewood","t-rh"],"relatedActIds":["act-8"],"tsSec":3741,"tsLabel":"1:02:21","personIds":["p-riemann","p-mangoldt"],"formulaIds":["f-explicit-formula","f-zero-wave","f-chebyshev-psi"]},{"id":"t-pnt","name":"素数定理","enName":"Prime Number Theorem (PNT)","year":"1896","status":"proved","statusLabel":"经典已证","statement":"当 x → ∞ 时，π(x) 与 x/ln x（以及 Li(x)）之比趋于 1；等价于 ζ(s) 在临界带右边界 Re(s)=1 上没有零点。","roleInArc":"阿达马与德拉瓦莱普桑在高斯猜想百年后（1896 年）独立证出，完成对主趋势的严谨封顶。","actId":"act-6","dependsOn":["t-explicit-formula","t-euclid-inf"],"enables":["t-littlewood"],"relatedActIds":["act-1","act-3"],"tsSec":3895,"tsLabel":"1:04:55","personIds":["p-gauss","p-chebyshev","p-hadamard","p-vallee-poussin"],"formulaIds":["f-pi-li","f-chebyshev-psi","f-zero-wave"]},{"id":"t-littlewood","name":"利特尔伍德符号反转定理","enName":"Littlewood's Theorem on π(x) - Li(x)","year":"1914","status":"proved","statusLabel":"经典已证","statement":"尽管已知在 10^19 内始终 π(x) < Li(x)，但两者之差的符号会改变无穷多次（首次反超在约 1.398 × 10^316 附近）。","roleInArc":"展示复平面零点波动项在极大尺度下确实存在正负相位叠加，打破纯实数枚举直觉。","actId":"act-1","dependsOn":["t-explicit-formula","t-pnt"],"enables":[],"relatedActIds":[],"tsSec":510,"tsLabel":"8:30","personIds":["p-littlewood","p-gauss"],"formulaIds":["f-pi-li"]},{"id":"t-hardy-selberg","name":"临界线零点占比递进定理","enName":"Hardy & Selberg Critical Line Theorems","year":"1914 / 1942 / 2026","status":"proved","statusLabel":"经典已证","statement":"1914 年哈代证明临界线 Re(s)=1/2 上有无穷多个零点；1942 年塞尔伯格证出正比例；视频提及 2026 夏 AI 辅助推高至 67.2% 且验算超 10 万亿个零点。","roleInArc":"正面攻关路线百年战果，但“正比例 < 100%”始终无法彻底封死线外零点。","actId":"act-8","dependsOn":["t-functional-eq"],"enables":[],"relatedActIds":[],"tsSec":4717,"tsLabel":"1:18:37","personIds":["p-hardy","p-selberg"],"formulaIds":[]},{"id":"t-weil-deligne","name":"有限域函数域上的黎曼猜想（韦伊定理）","enName":"Weil Conjectures / Riemann Hypothesis over Finite Fields","year":"1940s / 1974","status":"proved","statusLabel":"经典已证","statement":"有限域上代数曲线与簇的局部 zeta 函数非平凡零点均满足临界线条件；其中斯捷潘诺夫用高重数辅助多项式求导法给出经典初等证明。","roleInArc":"为 2026 年证明提供了结构模板——关键障碍在于“普通整数无法像多项式那样直接求导”。","actId":"act-8","dependsOn":[],"enables":["t-rh"],"relatedActIds":[],"tsSec":4763,"tsLabel":"1:19:23","personIds":["p-weil","p-deligne","p-stepanov"],"formulaIds":["f-theta-balance"]},{"id":"t-rh","name":"黎曼猜想 → 黎曼定理（视频记述 2026-11 形式化证明）","enName":"Riemann Hypothesis (RH)","year":"1859 / 2026-11","status":"proved_2026","statusLabel":"视频所述 2026-11 Lean 4 形式化验证","statement":"黎曼 ζ 函数的所有非平凡零点实部均为 1/2；等价于 ψ(x) = x + O(x^(1/2+ε))。原视频叙述 2026-11-20 由 Alpöge 与 Claude 放出 1,700 万行 Lean 4 代码并在 11-21 获 Mathlib 社区核验通过。","roleInArc":"全片核心命题：通过反向误差界 + 高阶自守形式 θ-提升格点链（在 m=√x 处平衡）拿下误差界后，支撑上千条数论结论。","actId":"act-5","dependsOn":["t-functional-eq","t-explicit-formula","t-weil-deligne"],"enables":["t-mills","t-robin"],"relatedActIds":["act-0","act-6","act-8"],"tsSec":56,"tsLabel":"0:56","personIds":["p-riemann","p-alpoge","p-anthropic-claude","p-lean-mathlib","p-sernau","p-sutherland"],"formulaIds":["f-zero-wave","f-explicit-formula","f-theta-balance"]},{"id":"t-grh","name":"广义黎曼猜想 → 广义黎曼定理（视频记述 2026-11 同步解决）","enName":"Generalized Riemann Hypothesis (GRH)","year":"2026-11","status":"proved_2026","statusLabel":"视频所述 2026-11 Lean 4 形式化验证","statement":"所有狄利克雷 L-函数 L(s, χ) 解析延拓后的非平凡零点实部均等于 1/2。原视频述及随 RH 一并在 2026-11-20 的 Lean 4 工程中完成证明。","roleInArc":"统治同余类质数均匀性与密码学确定性素性检验，比单一 ζ 函数覆盖面更广。","actId":"act-7","dependsOn":["t-explicit-formula"],"enables":["t-miller-rabin"],"relatedActIds":["act-0","act-8"],"tsSec":4084,"tsLabel":"1:08:04","personIds":["p-dirichlet","p-alpoge","p-anthropic-claude","p-lean-mathlib"],"formulaIds":["f-dirichlet-l"]},{"id":"t-2026-sibling","name":"视频顺带提及的 2026 同期 AI 协同突破","enName":"Jacobian Conjecture, S^6 Complex Structure & Force-Free NS Blowup","year":"2026（视频述及）","status":"proved_2026","statusLabel":"视频述及先期突破","statement":"视频在 1:26:00 提到：在此之前 Alpöge 已与 Claude 合作解决雅可比猜想与 6 维球面上的复结构问题，并与合作者完成无外力条件下的 Navier–Stokes 方程爆破解。","roleInArc":"用以佐证顶尖数论学家直觉与 Claude 跨领域推演协同模式的连续可复用性。","actId":"act-8","dependsOn":[],"enables":[],"relatedActIds":[],"tsSec":5160,"tsLabel":"1:26:00","personIds":["p-alpoge","p-anthropic-claude"],"formulaIds":[]},{"id":"t-mills","name":"最小米尔斯常数存在性","enName":"Least Mills' Constant","year":"1947 / 依赖 RH","status":"corollary_equiv","statusLabel":"RH 推论 / 等价","statement":"满足 ⌊A^(3^n)⌋ 恒为质数的最小常数 A ≈ 1.30637788386 的构造依赖于每一对相邻立方数 n³ 与 (n+1)³ 之间必存在质数，由 RH 的误差界保障。","roleInArc":"生动示例 RH 如何把无穷多未知区间内的质数存在性纳入有限证明。","actId":"act-7","dependsOn":["t-rh"],"enables":[],"relatedActIds":[],"tsSec":4150,"tsLabel":"1:09:10","personIds":["p-mills"],"formulaIds":["f-mills-const"]},{"id":"t-miller-rabin","name":"确定性米勒–拉宾素性检验","enName":"Deterministic Miller–Rabin Primality Test","year":"1976 / 依赖 GRH","status":"corollary_equiv","statusLabel":"GRH 推论","statement":"在 GRH 成立前提下，检验一个大整数 n 是否为质数无需依赖概率抽样，只需逐一检验不超过 2(ln n)² 的小整数底数即可 100% 确诊。","roleInArc":"正面回应 RSA 安全性疑虑：不仅不会破坏密钥，反而把密钥生成素性检验升级为确定性多项式算法。","actId":"act-7","dependsOn":["t-grh"],"enables":[],"relatedActIds":[],"tsSec":4397,"tsLabel":"1:13:17","personIds":["p-miller","p-rabin"],"formulaIds":["f-dirichlet-l"]},{"id":"t-robin","name":"罗宾等价定理（5040 之后约数和上界）","enName":"Robin's Criterion","year":"1984","status":"corollary_equiv","statusLabel":"RH 推论 / 等价","statement":"一切大于 5040（7!）的正整数 n 都满足 σ(n) < e^γ n ln ln n，当且仅当黎曼猜想成立。","roleInArc":"将质数极精微的零点位置等价改写为初等整数的约数和上界问题。","actId":"act-7","dependsOn":["t-rh"],"enables":[],"relatedActIds":[],"tsSec":4481,"tsLabel":"1:14:41","personIds":["p-robin","p-plato"],"formulaIds":["f-robin-ineq"]},{"id":"t-twin-prime","name":"孪生质数猜想","enName":"Twin Prime Conjecture","year":"古典至今","status":"open","statusLabel":"仍未解决","statement":"存在无穷多对相差为 2 的质数（如 101 与 103）。","roleInArc":"提示即便宏观密度与误差界被彻底攻克，精细间隔的局部问题仍独立悬置。","actId":"act-1","dependsOn":[],"enables":[],"relatedActIds":[],"tsSec":348,"tsLabel":"5:48","personIds":[],"formulaIds":["f-prime-gap"]},{"id":"t-legendre","name":"勒让德猜想（相邻平方数间必有质数）","enName":"Legendre's Conjecture","year":"约 1798 / 至今","status":"open","statusLabel":"仍未解决","statement":"对于任意正整数 n，在 n² 与 (n+1)² 之间至少存在一个质数。","roleInArc":"相邻平方数间距 ~2√x 恰好卡在 RH 给出的 √x ln²x 误差界之下一个对数因子，因此即便 RH 成立也暂无法推出。","actId":"act-7","dependsOn":[],"enables":[],"relatedActIds":[],"tsSec":4318,"tsLabel":"1:11:58","personIds":["p-legendre"],"formulaIds":["f-mills-const"]},{"id":"t-hilbert-polya","name":"希尔伯特–波利亚猜想（未知量子物理算符）","enName":"Hilbert–Pólya Conjecture","year":"20 世纪初 / 至今","status":"open","statusLabel":"物理对应仍未找到","statement":"ζ(s) 非平凡零点的虚部 γ 对应于某个未知厄米特算符（量子力学系统能量能级）的特征值——因此物理天然保证它们全是实数。","roleInArc":"虽然 2026 年通过数论代数路线已证得 RH，但为何质数与铀-238 重核共享 GUE 规律的物理算符依然是留给未来的宇宙谜题。","actId":"act-7","dependsOn":[],"enables":[],"relatedActIds":[],"tsSec":4619,"tsLabel":"1:16:59","personIds":["p-hilbert","p-polya","p-montgomery","p-dyson","p-odlyzko"],"formulaIds":["f-gue-pair"]}],"people":[{"id":"p-plato","name":"柏拉图","enName":"Plato","era":"classical","years":"约前 427 – 前 347","role":"古希腊哲学家","kind":"person","contribution":"在晚年《法律篇》中主张理想城邦应恰有 5040 个公民家庭，因其可被 1 到 10 所有整数整除。","videoQuoteOrDetail":"5040 恰好成为 1984 年罗宾等价不等式最后一个反例的临界分界线。","primaryActId":"act-7","alsoActIds":[],"tsSec":4455,"tsLabel":"1:14:15","formulaIds":["f-robin-ineq"],"theoremIds":["t-robin"]},{"id":"p-euclid","name":"欧几里得","enName":"Euclid","era":"classical","years":"约前 300 活跃","role":"古希腊数学家","kind":"person","contribution":"在《几何原本》中以反证法证明质数无穷多，奠定算术基本定理基础。","videoQuoteOrDetail":"“有限质数清单全部乘起来再加 1”，短短几行开启两千多年质数探索史。","primaryActId":"act-1","alsoActIds":[],"tsSec":265,"tsLabel":"4:25","formulaIds":["f-prime-gap"],"theoremIds":["t-fta","t-euclid-inf"]},{"id":"p-euler","name":"莱昂哈德·欧拉","enName":"Leonhard Euler","era":"classical","years":"1707 – 1783","role":"瑞士数学家","kind":"person","contribution":"解决巴塞尔问题、提出欧拉乘积公式（1737）、给出欧拉公式 e^(it)=cos t+i sin t、定义欧拉函数 φ(n) 与欧拉常数 γ，并给出发散级数 -1/12 的大胆操作。","videoQuoteOrDetail":"无意间用连续分析工具撬动离散整数问题，打开了解析数论的大门。","primaryActId":"act-2","alsoActIds":["act-3","act-4","act-5","act-7"],"tsSec":558,"tsLabel":"9:18","formulaIds":["f-euler-divergent","f-basel-sin","f-euler-product","f-coprime-prob","f-euler-complex-exp","f-eta-sigmoid","f-robin-ineq"],"theoremIds":["t-basel","t-euler-product"]},{"id":"p-legendre","name":"阿德里安-马里·勒让德","enName":"Adrien-Marie Legendre","era":"classical","years":"1752 – 1833","role":"法国数学家","kind":"person","contribution":"1808 年独立给出素数近似经验公式 x/(ln x - 1.08366)，并留下至今未决的勒让德猜想（相邻平方数间必有质数）。","videoQuoteOrDetail":"其猜想间隙 2√x 卡在 RH 误差界下一点点对数因子，因此尚未随 RH 一并解决。","primaryActId":"act-1","alsoActIds":["act-7"],"tsSec":451,"tsLabel":"7:31","formulaIds":["f-legendre","f-mills-const"],"theoremIds":["t-pnt","t-legendre"]},{"id":"p-gauss","name":"卡尔·弗里德里希·高斯","enName":"Carl Friedrich Gauss","era":"classical","years":"1777 – 1855","role":"德国数学家","kind":"person","contribution":"1792 年 15 岁时手算质数表发现局部密度约 1/ln x 并提出对数积分 Li(x) 估计。","videoQuoteOrDetail":"因完美主义隐忍 57 年才在 1849 年平安夜信中透露；且直到 10^316 之外才显现他再次猜对。","primaryActId":"act-1","alsoActIds":[],"tsSec":348,"tsLabel":"5:48","formulaIds":["f-pi-li"],"theoremIds":["t-pnt","t-littlewood"]},{"id":"p-encke","name":"约翰·弗朗茨·恩克","enName":"Johann Franz Encke","era":"classical","years":"1791 – 1865","role":"德国天文学家","kind":"person","contribution":"1849 年平安夜收到高斯回信，使高斯少年时关于质数密度的对数积分发现得以留存传世。","videoQuoteOrDetail":"高斯在给这位天文学家的信里轻描淡写揭开了半个世纪前的秘密。","primaryActId":"act-1","alsoActIds":[],"tsSec":442,"tsLabel":"7:22","formulaIds":["f-pi-li"],"theoremIds":[]},{"id":"p-cauchy","name":"奥古斯丁-路易·柯西","enName":"Augustin-Louis Cauchy","era":"foundation","years":"1789 – 1857","role":"法国数学家","kind":"person","contribution":"建立严格的级数收敛理论与复变函数核心定理——柯西积分定理与留数定理。","videoQuoteOrDetail":"先把欧拉的发散操作“制裁”了一番，又亲手提供了把连续积分化为离散留数的核心手术刀。","primaryActId":"act-6","alsoActIds":["act-2","act-5"],"tsSec":566,"tsLabel":"9:26","formulaIds":["f-euler-divergent","f-perron-inverse","f-cauchy-residue"],"theoremIds":["t-analytic-uniq","t-cauchy-residue"]},{"id":"p-dirichlet","name":"彼得·古斯塔夫·勒热纳·狄利克雷","enName":"Peter Gustav Lejeune Dirichlet","era":"foundation","years":"1805 – 1859","role":"德国数学家","kind":"person","contribution":"奠基狄利克雷级数与狄利克雷 L-函数（引入乘法特征 χ(n)），同时以交错 η(s) 推动级数理论。","videoQuoteOrDetail":"被形象比作“无穷房间旅馆”的老板：把房客从 1 换成 χ(n) 即可研究等差数列/尾数中的质数。","primaryActId":"act-3","alsoActIds":["act-5","act-7"],"tsSec":1163,"tsLabel":"19:23","formulaIds":["f-dirichlet-series","f-eta-sigmoid","f-dirichlet-l"],"theoremIds":["t-grh"]},{"id":"p-chebyshev","name":"帕夫努季·利沃维奇·切比雪夫","enName":"Pafnuty Chebyshev","era":"foundation","years":"1821 – 1894","role":"俄国数学家","kind":"person","contribution":"提出切比雪夫阶梯函数 ψ(x)，把质数计数等价转化为平滑易处理的 ln lcm(1,…,⌊x⌋)。","videoQuoteOrDetail":"证明 ψ(x) ~ x 即等价于素数定理，为黎曼构建显式公式提供直接标靶。","primaryActId":"act-3","alsoActIds":["act-6"],"tsSec":1450,"tsLabel":"24:10","formulaIds":["f-chebyshev-psi","f-mellin-laplace","f-explicit-formula"],"theoremIds":["t-pnt"]},{"id":"p-riemann","name":"波恩哈德·黎曼","enName":"Bernhard Riemann","era":"foundation","years":"1826 – 1866","role":"德国数学家","kind":"person","contribution":"1859 年发表唯一一篇 8 页数论论文，将 ζ(s) 延拓至全复平面、建立函数方程与显式公式轮廓，并提出“非平凡零点均在 Re(s)=1/2 临界线上”的黎曼猜想。","videoQuoteOrDetail":"2026 年恰逢其诞辰 200 周年；当年手稿中已手算过最靠下的几个非平凡零点。","primaryActId":"act-5","alsoActIds":["act-0","act-3","act-4","act-6"],"tsSec":1004,"tsLabel":"16:44","formulaIds":["f-dirichlet-series","f-log-deriv-mangoldt","f-mellin-laplace","f-perron-inverse","f-functional-eq","f-explicit-formula","f-zero-wave"],"theoremIds":["t-analytic-uniq","t-functional-eq","t-explicit-formula","t-rh"]},{"id":"p-mangoldt","name":"汉斯·冯·曼戈尔特","enName":"Hans von Mangoldt","era":"foundation","years":"1854 – 1925","role":"德国数学家","kind":"person","contribution":"定义了只对质数幂 p^k 赋权 ln p 的冯·曼戈尔特函数 Λ(n)，并严格补全黎曼显式公式证明（1895）。","videoQuoteOrDetail":"-ζ'(s)/ζ(s) 展开后分子出现的精确系数就是 Λ(n)。","primaryActId":"act-3","alsoActIds":["act-4","act-6"],"tsSec":1434,"tsLabel":"23:54","formulaIds":["f-log-deriv-mangoldt","f-chebyshev-psi","f-explicit-formula"],"theoremIds":["t-explicit-formula"]},{"id":"p-maxwell","name":"詹姆斯·克拉克·麦克斯韦","enName":"James Clerk Maxwell","era":"foundation","years":"1831 – 1879","role":"英国物理学家","kind":"person","contribution":"最初提出电磁学理论时写成 20 个极其繁琐的分量方程，被视频用作“原始机器证明”的类比。","videoQuoteOrDetail":"理论完全正确但晦涩难懂，等待后来者为其重新提炼视角。","primaryActId":"act-8","alsoActIds":[],"tsSec":5396,"tsLabel":"1:29:56","formulaIds":[],"theoremIds":[]},{"id":"p-heaviside","name":"奥利弗·亥维赛","enName":"Oliver Heaviside","era":"foundation","years":"1850 – 1925","role":"英国物理学家与数学家","kind":"person","contribution":"用矢量微积分符号把麦克斯韦 20 个方程压缩成 4 个简洁优美的方程组。","videoQuoteOrDetail":"视频以此类比 2026 年后人类数学家的核心任务——将 1,700 万行代码压缩阐释出直觉。","primaryActId":"act-8","alsoActIds":[],"tsSec":5396,"tsLabel":"1:29:56","formulaIds":[],"theoremIds":[]},{"id":"p-hadamard","name":"雅克·阿达马","enName":"Jacques Hadamard","era":"modern","years":"1865 – 1963","role":"法国数学家","kind":"person","contribution":"1896 年独立证明 ζ(s) 在直线 Re(s)=1 上无零点，从而首次严格证出素数定理。","videoQuoteOrDetail":"在高斯猜出 1/ln x 整整 104 年后正式攻下素数定理。","primaryActId":"act-6","alsoActIds":[],"tsSec":3895,"tsLabel":"1:04:55","formulaIds":["f-zero-wave"],"theoremIds":["t-pnt"]},{"id":"p-vallee-poussin","name":"夏尔-让·德拉瓦莱普桑","enName":"Charles Jean de la Vallée Poussin","era":"modern","years":"1866 – 1962","role":"比利时数学家","kind":"person","contribution":"1896 年与阿达马同年各自独立证明 Re(s)=1 无零点，共同证成素数定理。","videoQuoteOrDetail":"证明主趋势 x 不会被误差波 x^β 盖过。","primaryActId":"act-6","alsoActIds":[],"tsSec":3895,"tsLabel":"1:04:55","formulaIds":["f-zero-wave"],"theoremIds":["t-pnt"]},{"id":"p-hilbert","name":"大卫·希尔伯特","enName":"David Hilbert","era":"modern","years":"1862 – 1943","role":"德国数学家","kind":"person","contribution":"留下“沉睡 500 年醒来第一个问黎曼猜想是否已证”的著名感慨；并与波利亚共同提出量子算符对应设想。","videoQuoteOrDetail":"希尔伯特–波利亚猜想在 1972 年因量子混沌与随机矩阵 GUE 再度被激活。","primaryActId":"act-0","alsoActIds":["act-7"],"tsSec":30,"tsLabel":"0:30","formulaIds":["f-gue-pair"],"theoremIds":["t-hilbert-polya"]},{"id":"p-polya","name":"乔治·波利亚","enName":"George Pólya","era":"modern","years":"1887 – 1985","role":"匈牙利裔美国数学家","kind":"person","contribution":"与希尔伯特提出将 ζ 非平凡零点虚部对应为某个厄米特算符特征值的设想。","videoQuoteOrDetail":"厄米特算符天然保证特征值全是实数，等价于零点全在临界线上。","primaryActId":"act-7","alsoActIds":[],"tsSec":4619,"tsLabel":"1:16:59","formulaIds":["f-gue-pair"],"theoremIds":["t-hilbert-polya"]},{"id":"p-hardy","name":"G. H. 哈代","enName":"G. H. Hardy","era":"modern","years":"1877 – 1947","role":"英国数学家","kind":"person","contribution":"1914 年首次证明临界线 Re(s)=1/2 上确实落有无穷多个非平凡零点。","videoQuoteOrDetail":"打响“正面计算临界线零点占比”第一枪。","primaryActId":"act-8","alsoActIds":[],"tsSec":4717,"tsLabel":"1:18:37","formulaIds":[],"theoremIds":["t-hardy-selberg"]},{"id":"p-littlewood","name":"约翰·埃登索尔·利特尔伍德","enName":"John Edensor Littlewood","era":"modern","years":"1885 – 1977","role":"英国数学家","kind":"person","contribution":"1914 年利用黎曼工具证明 π(x) 与 Li(x) 会无穷多次交替反超。","videoQuoteOrDetail":"首次反超发生于约 1.398 × 10^316 附近，远超可观测宇宙原子总数 10^80。","primaryActId":"act-1","alsoActIds":[],"tsSec":510,"tsLabel":"8:30","formulaIds":["f-pi-li"],"theoremIds":["t-littlewood"]},{"id":"p-selberg","name":"阿特勒·塞尔伯格","enName":"Atle Selberg","era":"modern","years":"1917 – 2007","role":"挪威裔美国数学家","kind":"person","contribution":"1942 年证明至少有一个正比例（非零百分比）的 ζ 非平凡零点落在临界线上。","videoQuoteOrDetail":"将临界线零点占比从“无穷多个（但可能占比为 0）”推进到正比例，后人一路推过四成直至 2026 夏的 67.2%。","primaryActId":"act-8","alsoActIds":[],"tsSec":4725,"tsLabel":"1:18:45","formulaIds":[],"theoremIds":["t-hardy-selberg"]},{"id":"p-mills","name":"威廉·米尔斯","enName":"William H. Mills","era":"modern","years":"1921 – 2007","role":"美国数学家","kind":"person","contribution":"1947 年证明存在实数 A 使 ⌊A^(3^n)⌋ 对一切正整数 n 均为质数。","videoQuoteOrDetail":"视频中给出其最小猜测值约为 1.30637788386，依次生成 2, 11, 1361, 2521008887，其最小性依赖黎曼定理。","primaryActId":"act-7","alsoActIds":[],"tsSec":4150,"tsLabel":"1:09:10","formulaIds":["f-mills-const"],"theoremIds":["t-mills"]},{"id":"p-weil","name":"安德烈·韦伊","enName":"André Weil","era":"modern","years":"1906 – 1998","role":"法国数学家","kind":"person","contribution":"提出韦伊猜想并在有限域函数域曲线上走通对应的黎曼猜想。","videoQuoteOrDetail":"与德利涅共同完善第三条“有限域多项式类比”攻关路线。","primaryActId":"act-8","alsoActIds":[],"tsSec":4763,"tsLabel":"1:19:23","formulaIds":["f-theta-balance"],"theoremIds":["t-weil-deligne"]},{"id":"p-deligne","name":"皮埃尔·德利涅","enName":"Pierre Deligne","era":"modern","years":"1944 –","role":"比利时数学家","kind":"person","contribution":"1974 年彻底完成高维韦伊猜想证明，圆满解决有限域上的黎曼猜想。","videoQuoteOrDetail":"奠定“第三条路”的成熟理论基础，但整数无法直接求导使之沉寂半世纪。","primaryActId":"act-8","alsoActIds":[],"tsSec":4763,"tsLabel":"1:19:23","formulaIds":["f-theta-balance"],"theoremIds":["t-weil-deligne"]},{"id":"p-stepanov","name":"谢尔盖·斯捷潘诺夫","enName":"Sergei Stepanov","era":"modern","years":"1941 –","role":"苏联/俄罗斯数学家","kind":"person","contribution":"创造构造高重数辅助多项式并通过连续 m 次求导制造高阶零点以控制误差的技巧。","videoQuoteOrDetail":"视频转述称，当年数学界将其用于整数“强攻失败后系统性搁置”，直到 2026 年被重新激活。","primaryActId":"act-8","alsoActIds":[],"tsSec":4763,"tsLabel":"1:19:23","formulaIds":["f-theta-balance"],"theoremIds":["t-weil-deligne","t-rh"]},{"id":"p-montgomery","name":"休·蒙哥马利","enName":"Hugh Montgomery","era":"modern","years":"1944 –","role":"美国数论学家","kind":"person","contribution":"1972 年推导出临界线上非平凡零点对关联间距分布公式 1 - (sin πu / πu)²。","videoQuoteOrDetail":"发现零点像带同种电荷般互相排斥，并在普林斯顿高等研究院下午茶上随手写给戴森看。","primaryActId":"act-7","alsoActIds":[],"tsSec":4533,"tsLabel":"1:15:33","formulaIds":["f-gue-pair"],"theoremIds":["t-hilbert-polya"]},{"id":"p-dyson","name":"弗里曼·戴森","enName":"Freeman Dyson","era":"modern","years":"1923 – 2020","role":"英裔美国理论物理学家","kind":"person","contribution":"在 1972 年普林斯顿下午茶现场一眼认出蒙哥马利的零点间距公式就是重原子核（如铀-238）随机矩阵 GUE 能级公式。","videoQuoteOrDetail":"当场愣住，促成了数论与量子混沌的世纪跨界联动。","primaryActId":"act-7","alsoActIds":[],"tsSec":4565,"tsLabel":"1:16:05","formulaIds":["f-gue-pair"],"theoremIds":["t-hilbert-polya"]},{"id":"p-odlyzko","name":"安德鲁·奥德利兹科","enName":"Andrew Odlyzko","era":"modern","years":"1949 –","role":"波兰裔美国数学家","kind":"person","contribution":"动用超级计算机计算至第 10^20 个零点附近的数千万个零点间距。","videoQuoteOrDetail":"统计数据点严丝合缝贴合 GUE 量子混沌曲线，从数值上强力实证了蒙哥马利–戴森发现。","primaryActId":"act-7","alsoActIds":[],"tsSec":4604,"tsLabel":"1:16:44","formulaIds":["f-gue-pair"],"theoremIds":["t-hilbert-polya"]},{"id":"p-robin","name":"居伊·罗宾","enName":"Guy Robin","era":"modern","years":"20 世纪法国数学家","kind":"person","contribution":"1984 年证明一切大于 5040 的整数均满足 σ(n) < e^γ n ln ln n 与黎曼猜想完全等价。","videoQuoteOrDetail":"把高深复变零点问题翻译成可逐个核验的超级合数约数和不等式。","primaryActId":"act-7","alsoActIds":[],"tsSec":4481,"tsLabel":"1:14:41","formulaIds":["f-robin-ineq"],"theoremIds":["t-robin"]},{"id":"p-miller","name":"加里·米勒","enName":"Gary L. Miller","era":"modern","years":"1946 –","role":"美国计算机科学家","kind":"person","contribution":"1976 年提出基于广义黎曼猜想的确定性多项式素性检验算法（后经拉宾改造为概率版本）。","videoQuoteOrDetail":"GRH 一旦成立，其算法只需检验到 2(ln n)² 即可百分百确定 n 是质数。","primaryActId":"act-7","alsoActIds":[],"tsSec":4397,"tsLabel":"1:13:17","formulaIds":["f-dirichlet-l"],"theoremIds":["t-miller-rabin"]},{"id":"p-rabin","name":"迈克尔·拉宾","enName":"Michael O. Rabin","era":"modern","years":"1931 –","role":"以色列/美国计算机科学家","kind":"person","contribution":"1980 年将米勒算法发展为现代密码学核心的米勒–拉宾概率素性检验。","videoQuoteOrDetail":"全球手机与服务器生成 RSA 几百位大质数密钥时的核心底层算法。","primaryActId":"act-7","alsoActIds":[],"tsSec":4397,"tsLabel":"1:13:17","formulaIds":["f-dirichlet-l"],"theoremIds":["t-miller-rabin"]},{"id":"p-bhargava","name":"曼朱尔·巴尔加瓦","enName":"Manjul Bhargava","era":"2026","years":"1974 –","role":"加拿大裔美国数学家（菲尔兹奖得主）","kind":"person","contribution":"普林斯顿大学教授，莱文特·阿尔珀格的博士导师。","videoQuoteOrDetail":"视频以此说明阿尔珀格自身具备深厚的数论专业背景与数学直觉，绝非普通“按回车键的工具人”。","primaryActId":"act-8","alsoActIds":[],"tsSec":5051,"tsLabel":"1:24:11","formulaIds":[],"theoremIds":[]},{"id":"p-alpoge","name":"莱文特·阿尔珀格","enName":"Levent Alpöge","era":"2026","years":"2026 关键推进者","role":"数论学家（Anthropic）","kind":"person","contribution":"哈佛本科、普林斯顿博士，视频述其于 2026-11-20 宣布在 Claude 协助下完成 RH 与 GRH 的 Lean 4 形式化证明。","videoQuoteOrDetail":"在玩具模型中嗅到路径融合苗头并主导关键路口直觉选择；在说明文档调侃证明打印超 25 万页、重逾一吨。","primaryActId":"act-0","alsoActIds":["act-6","act-8"],"tsSec":56,"tsLabel":"0:56","formulaIds":["f-zero-wave","f-dirichlet-l","f-theta-balance"],"theoremIds":["t-rh","t-grh","t-2026-sibling"]},{"id":"p-sernau","name":"塞尔瑙","enName":"Sernau","era":"2026","years":"2026 社区压缩代表","role":"数学/形式化研究者","kind":"person","contribution":"视频述其在证明发布后几天内率队借助程序与 AI 剔除冗余绕路，将 1,700 万行代码压缩至 30 万行可读版与 7.6 万行紧凑版。","videoQuoteOrDetail":"压缩版同样通过了机器检验，拉开“大压缩与大阐释时代”序幕。","primaryActId":"act-8","alsoActIds":[],"tsSec":5227,"tsLabel":"1:27:07","formulaIds":[],"theoremIds":["t-rh"]},{"id":"p-sutherland","name":"安德鲁·萨瑟兰","enName":"Andrew Sutherland","era":"2026","years":"MIT 数学家","kind":"person","contribution":"在亲手编译核验该套 Lean 4 代码后发表感慨：“或许最关键的一步是我们造出了一台会思考的机器。”","videoQuoteOrDetail":"点明人类史上首次“借助形式化验证确认重大定理成立，但尚无一人通读全貌”的奇点时刻。","primaryActId":"act-8","alsoActIds":[],"tsSec":5269,"tsLabel":"1:27:49","formulaIds":[],"theoremIds":["t-rh"]},{"id":"p-manshi","name":"漫士（漫士沉思录）","enName":"Meditation Math","era":"2026","years":"原视频作者","kind":"person","contribution":"清华姚班毕业的人工智能博士，于 2026-11-29 发布本 90 分钟硬核科普视频，完整串起素数、复变函数、显式公式与 2026 证明脉络。","videoQuoteOrDetail":"强调未来人类数学家将像亥维赛简化麦克斯韦方程那样，负责产出能够点亮直觉的工具视角。","primaryActId":"act-0","alsoActIds":["act-8"],"tsSec":5414,"tsLabel":"1:30:14","formulaIds":[],"theoremIds":[]},{"id":"p-anthropic-claude","name":"Anthropic / Claude","enName":"Anthropic & Claude","era":"2026","years":"AI 公司与大模型","kind":"org","contribution":"阿尔珀格任职公司及核心协同 AI 模型；视频述其承担跨领域文献检索、θ-提升格点链构造推演与约 1,700 万行 Lean 4 形式化编码。","videoQuoteOrDetail":"冲刺阶段推演速度将人类作者远远甩在身后，并于事后给出“斯捷潘诺夫方法+均值平衡”的顶层自述解读。","primaryActId":"act-0","alsoActIds":["act-7","act-8"],"tsSec":56,"tsLabel":"0:56","formulaIds":["f-dirichlet-l","f-theta-balance"],"theoremIds":["t-rh","t-grh","t-2026-sibling"]},{"id":"p-lean-mathlib","name":"Lean 4 & Mathlib 官方社区","enName":"Lean 4 & Mathlib Community","era":"2026","years":"形式化证明语言与标准数学库","kind":"org","contribution":"提供不可蒙混过关的程序类型检查内核；视频述及 2026-11-21 社区发布联合声明，通过多套独立实现比对确认代码与标准库黎曼猜想陈述一致。","videoQuoteOrDetail":"只要通过独立内核编译且未注入额外公理，即可在无人通读 17 万文件的情况下确定逻辑无懈可击。","primaryActId":"act-0","alsoActIds":["act-8"],"tsSec":88,"tsLabel":"1:28","formulaIds":[],"theoremIds":["t-rh","t-grh"]}]}</script>
 <script>
 (() => {
   const DATA = JSON.parse(document.getElementById("contentData").textContent);
@@ -981,7 +1187,6 @@
   const THEOREM_MAP = new Map(DATA.theorems.map((t) => [t.id, t]));
   const PERSON_MAP = new Map(DATA.people.map((p) => [p.id, p]));
 
-  // First 50 verified nontrivial zeros (imaginary parts) of Riemann zeta(1/2 + i*gamma)
   const ZEROS_50 = [
     14.134725, 21.022040, 25.010858, 30.424876, 32.935062,
     37.586178, 40.918719, 43.327073, 48.005151, 49.773832,
@@ -995,11 +1200,69 @@
     134.756510, 138.116042, 139.736209, 141.123707, 143.111846
   ];
 
-  // State
-  let formulaCat = "all";
-  let theoremStatus = "all";
-  let peopleEra = "all";
-  let searchQuery = "";
+  const CAT_LABELS = {
+    prime: "素数分布",
+    euler: "欧拉级数与乘积",
+    transform: "生成函数与变换",
+    analytic: "延拓、留数与显式公式",
+    consequence: "推论与量子物理"
+  };
+
+  const STATUS_BADGE = {
+    proved: "b-proved",
+    proved_2026: "b-2026",
+    corollary_equiv: "b-equiv",
+    open: "b-open"
+  };
+
+  const state = {
+    focus: "all",
+    theoremStatus: "all",
+    query: ""
+  };
+
+  let spiralVal = 26.5;
+  let waveVal = 15;
+  let spiralTimer = null;
+
+  function buildActBundles(data) {
+    const byAct = new Map(
+      data.acts.map((act) => [
+        act.id,
+        {
+          act,
+          formulas: [],
+          theorems: [],
+          relatedTheorems: [],
+          people: [],
+          returningPeople: []
+        }
+      ])
+    );
+    for (const f of data.formulas) {
+      const b = byAct.get(f.actId);
+      if (b) b.formulas.push(f);
+    }
+    for (const t of data.theorems) {
+      const b = byAct.get(t.actId);
+      if (b) b.theorems.push(t);
+      for (const relId of t.relatedActIds || []) {
+        const rb = byAct.get(relId);
+        if (rb) rb.relatedTheorems.push(t);
+      }
+    }
+    for (const p of data.people) {
+      const b = byAct.get(p.primaryActId);
+      if (b) b.people.push(p);
+      for (const alsoId of p.alsoActIds || []) {
+        const ab = byAct.get(alsoId);
+        if (ab) ab.returningPeople.push(p);
+      }
+    }
+    return data.acts.map((act) => byAct.get(act.id));
+  }
+
+  const ACT_BUNDLES = buildActBundles(DATA);
 
   function esc(str) {
     return String(str ?? "")
@@ -1011,6 +1274,11 @@
 
   function ytLink(sec) {
     return sec > 0 ? `${VIDEO_URL}&t=${sec}s` : VIDEO_URL;
+  }
+
+  function matchesQuery(text) {
+    if (!state.query) return true;
+    return text.toLowerCase().includes(state.query.toLowerCase());
   }
 
   function renderMathIn(root = document) {
@@ -1029,7 +1297,13 @@
     });
   }
 
-  // Theme
+  function stopSpiralTimer() {
+    if (spiralTimer) {
+      clearInterval(spiralTimer);
+      spiralTimer = null;
+    }
+  }
+
   const rootEl = document.documentElement;
   const themeBtn = document.getElementById("themeToggle");
   function applyTheme(theme) {
@@ -1043,7 +1317,6 @@
   const savedTheme = localStorage.getItem("rh-theme") ||
     (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 
-  // Populate Meta & KPIs
   document.getElementById("metaChannel").textContent = DATA.meta.video.channel;
   document.getElementById("metaDate").textContent = DATA.meta.video.publishDate;
   document.getElementById("metaProvenance").textContent = DATA.meta.provenanceNote;
@@ -1052,27 +1325,378 @@
   document.getElementById("kpiTheorems").textContent = String(DATA.theorems.length);
   document.getElementById("kpiPeople").textContent = String(DATA.people.length);
 
-  // Jump helper for cross-links
+  function renderSidebarAndDiagramCounts() {
+    const sbList = document.getElementById("actSidebarList");
+    sbList.innerHTML = ACT_BUNDLES.map((b) => {
+      const a = b.act;
+      return `
+        <button class="sb-item" type="button" data-act-nav="${esc(a.id)}">
+          <div class="sb-item-top">
+            <span class="sb-title">${esc(a.shortTitle)}</span>
+            <span class="sb-ts">${esc(a.tsLabel)}</span>
+          </div>
+          <div class="sb-counts">
+            <span>F ${b.formulas.length}</span>
+            <span>T ${b.theorems.length}</span>
+            <span>P ${b.people.length}</span>
+          </div>
+        </button>
+      `;
+    }).join("");
+
+    for (const b of ACT_BUNDLES) {
+      const el = document.querySelector(`.arc-counts[data-counts-for="${b.act.id}"]`);
+      if (el) {
+        el.textContent = `公式 ${b.formulas.length} · 定理 ${b.theorems.length} · 人物 ${b.people.length}`;
+      }
+    }
+  }
+
+  function syncControlsFromState() {
+    document.querySelectorAll("#focusTabs [data-focus]").forEach((btn) => {
+      btn.classList.toggle("active", btn.getAttribute("data-focus") === state.focus);
+    });
+    const statusRow = document.getElementById("theoremStatusRow");
+    statusRow.classList.toggle("visible", state.focus === "theorems");
+    document.querySelectorAll("#theoremStatusRow .pill").forEach((btn) => {
+      btn.classList.toggle("active", btn.getAttribute("data-status") === state.theoremStatus);
+    });
+    const searchInput = document.getElementById("globalSearch");
+    if (searchInput.value !== state.query) searchInput.value = state.query;
+  }
+
+  function renderFormulaCard(f) {
+    const pChips = f.personIds.map((id) => {
+      const p = PERSON_MAP.get(id);
+      return p ? `<button class="chip chip-p" type="button" data-jump-id="${esc(id)}" data-jump-type="person">${esc(p.name)}</button>` : "";
+    }).join("");
+    const tChips = f.theoremIds.map((id) => {
+      const t = THEOREM_MAP.get(id);
+      return t ? `<button class="chip chip-t" type="button" data-jump-id="${esc(id)}" data-jump-type="theorem">${esc(t.name.split("（")[0])}</button>` : "";
+    }).join("");
+    return `
+      <article class="item-card" id="${esc(f.id)}">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">${esc(f.name)}</h3>
+            <div class="card-sub">${esc(CAT_LABELS[f.category] || f.category)}</div>
+          </div>
+          <a class="ts-link" href="${esc(ytLink(f.tsSec))}" target="_blank" rel="noopener">▶ ${esc(f.tsLabel)}</a>
+        </div>
+        <div class="math-box" data-tex="${esc(f.latex)}">${esc(f.plainFallback)}</div>
+        <ul class="sym-list">
+          ${f.symbols.map((s) => `<li><span class="sym-key math-inline" data-tex="${esc(s.sym)}">${esc(s.sym)}</span><span>${esc(s.meaning)}</span></li>`).join("")}
+        </ul>
+        <p class="card-body"><strong>直观解释：</strong>${esc(f.intuition)}</p>
+        <p class="card-body"><strong>脉络作用：</strong>${esc(f.roleInArc)}</p>
+        <div class="chip-row">
+          ${tChips}${pChips}
+        </div>
+      </article>
+    `;
+  }
+
+  function renderTheoremCard(t) {
+    const depChips = t.dependsOn.map((id) => {
+      const dt = THEOREM_MAP.get(id);
+      return dt ? `<button class="chip" type="button" data-jump-id="${esc(id)}" data-jump-type="theorem">← ${esc(dt.name.split("（")[0])}</button>` : "";
+    }).join("");
+    const enChips = t.enables.map((id) => {
+      const et = THEOREM_MAP.get(id);
+      return et ? `<button class="chip chip-t" type="button" data-jump-id="${esc(id)}" data-jump-type="theorem">→ ${esc(et.name.split("（")[0])}</button>` : "";
+    }).join("");
+    const pChips = t.personIds.map((id) => {
+      const p = PERSON_MAP.get(id);
+      return p ? `<button class="chip chip-p" type="button" data-jump-id="${esc(id)}" data-jump-type="person">${esc(p.name)}</button>` : "";
+    }).join("");
+    return `
+      <article class="item-card" id="${esc(t.id)}">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">${esc(t.name)}</h3>
+            <div class="card-sub">${esc(t.enName)} · ${esc(t.year)}</div>
+          </div>
+          <span class="badge ${STATUS_BADGE[t.status] || "b-neutral"}">${esc(t.statusLabel)}</span>
+        </div>
+        <p class="card-body"><strong>内容陈述：</strong>${esc(t.statement)}</p>
+        <p class="card-body"><strong>在脉络中的角色：</strong>${esc(t.roleInArc)}</p>
+        <div class="chip-row">
+          <a class="ts-link" href="${esc(ytLink(t.tsSec))}" target="_blank" rel="noopener">▶ ${esc(t.tsLabel)}</a>
+          ${depChips}${enChips}${pChips}
+        </div>
+      </article>
+    `;
+  }
+
+  function renderPersonCard(p) {
+    const badgeCls = p.kind === "org" ? "b-2026" : "b-neutral";
+    const alsoChips = (p.alsoActIds || []).map((id) => {
+      const a = ACT_MAP.get(id);
+      return a ? `<button class="chip" type="button" data-jump-id="${esc(id)}" data-jump-type="act">亦见于：${esc(a.shortTitle)}</button>` : "";
+    }).join("");
+    return `
+      <article class="item-card" id="${esc(p.id)}">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">${esc(p.name)}</h3>
+            <div class="card-sub">${esc(p.enName)} · ${esc(p.years)}</div>
+          </div>
+          <span class="badge ${badgeCls}">${esc(p.role)}</span>
+        </div>
+        <p class="card-body"><strong>核心贡献：</strong>${esc(p.contribution)}</p>
+        <p class="card-body"><strong>视频细节：</strong>${esc(p.videoQuoteOrDetail)}</p>
+        <div class="chip-row">
+          <a class="ts-link" href="${esc(ytLink(p.tsSec))}" target="_blank" rel="noopener">▶ ${esc(p.tsLabel)}</a>
+          ${alsoChips}
+        </div>
+      </article>
+    `;
+  }
+
+  function renderSpiralLabHtml() {
+    return `
+      <div class="lab-card" id="lab-spiral">
+        <div>
+          <h4>交互实验 A：临界线螺旋花瓣 ζ(1/2 + it)</h4>
+          <p class="lab-sub">当虚部 t 沿着临界线 Re(s)=1/2 攀升时，函数轨迹反复收拢并刺穿坐标原点 (0, 0)。</p>
+        </div>
+        <div class="lab-canvas-wrap">
+          <canvas id="canvasSpiral" class="lab-canvas"></canvas>
+        </div>
+        <div class="lab-controls">
+          <button class="btn" id="spiralPlayBtn" type="button">播放</button>
+          <input id="spiralSlider" type="range" min="0" max="45" step="any" value="${esc(spiralVal)}" aria-label="虚部 t 上限" />
+          <button class="btn" type="button" data-gamma="14.134725">γ₁=14.13</button>
+          <button class="btn" type="button" data-gamma="21.022040">γ₂=21.02</button>
+          <button class="btn" type="button" data-gamma="25.010858">γ₃=25.01</button>
+        </div>
+        <div class="lab-readout" id="spiralReadout">t = ${Number(spiralVal).toFixed(2)} | ζ(1/2+it) = ...</div>
+      </div>
+    `;
+  }
+
+  function renderWaveLabHtml() {
+    return `
+      <div class="lab-card" id="lab-wave">
+        <div>
+          <h4>交互实验 B：零点余弦波叠加还原质数阶梯 ψ(x)</h4>
+          <p class="lab-sub">按显式公式逐步叠加前 N 对非平凡零点的平滑余弦波，观察它们如何压平合数并切出质数幂悬崖。</p>
+        </div>
+        <div class="lab-canvas-wrap">
+          <canvas id="canvasWave" class="lab-canvas"></canvas>
+        </div>
+        <div class="lab-controls">
+          <span style="font-size:13px;color:var(--text-2)">零点对数 N:</span>
+          <input id="waveSlider" type="range" min="0" max="50" step="1" value="${esc(waveVal)}" aria-label="叠加零点对数 N" />
+          <button class="btn" type="button" data-n="0">N=0</button>
+          <button class="btn" type="button" data-n="5">N=5</button>
+          <button class="btn" type="button" data-n="15">N=15</button>
+          <button class="btn" type="button" data-n="50">N=50</button>
+        </div>
+        <div class="lab-readout" id="waveReadout">已叠加前 ${esc(waveVal)} 对非平凡零点</div>
+      </div>
+    `;
+  }
+
+  function filterFormula(f) {
+    const hay = `${f.name} ${f.plainFallback} ${f.intuition} ${f.roleInArc}`;
+    return matchesQuery(hay);
+  }
+
+  function filterTheorem(t) {
+    if (state.focus === "theorems" && state.theoremStatus !== "all" && t.status !== state.theoremStatus) {
+      return false;
+    }
+    const hay = `${t.name} ${t.enName} ${t.statement} ${t.roleInArc} ${t.statusLabel}`;
+    return matchesQuery(hay);
+  }
+
+  function filterPerson(p) {
+    const hay = `${p.name} ${p.enName} ${p.role} ${p.contribution} ${p.videoQuoteOrDetail}`;
+    return matchesQuery(hay);
+  }
+
+  let actObserver = null;
+  function observeActs() {
+    if (actObserver) actObserver.disconnect();
+    const chapters = Array.from(document.querySelectorAll("#storylineContainer .act-chapter"));
+    if (!chapters.length) return;
+    actObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const id = entry.target.id;
+        document.querySelectorAll("#actSidebarList [data-act-nav]").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-act-nav") === id);
+        });
+      });
+    }, { rootMargin: "-20% 0px -65% 0px" });
+    chapters.forEach((c) => actObserver.observe(c));
+  }
+
+  function renderStoryline() {
+    stopSpiralTimer();
+    const container = document.getElementById("storylineContainer");
+    const showFormulas = state.focus === "all" || state.focus === "formulas";
+    const showTheorems = state.focus === "all" || state.focus === "theorems";
+    const showPeople = state.focus === "all" || state.focus === "people";
+
+    let totalActsShown = 0;
+    let totalF = 0;
+    let totalT = 0;
+    let totalP = 0;
+
+    const blocksHtml = ACT_BUNDLES.map((b) => {
+      const a = b.act;
+      const mFormulas = showFormulas ? b.formulas.filter(filterFormula) : [];
+      const mTheorems = showTheorems ? b.theorems.filter(filterTheorem) : [];
+      const mRelatedTheorems = showTheorems ? b.relatedTheorems.filter(filterTheorem) : [];
+      const mPeople = showPeople ? b.people.filter(filterPerson) : [];
+      const mReturningPeople = showPeople ? b.returningPeople.filter(filterPerson) : [];
+
+      const hasItems =
+        mFormulas.length > 0 ||
+        mTheorems.length > 0 ||
+        mRelatedTheorems.length > 0 ||
+        mPeople.length > 0 ||
+        mReturningPeople.length > 0;
+
+      const isFiltering = state.focus !== "all" || Boolean(state.query);
+      if (isFiltering && !hasItems) return "";
+
+      totalActsShown += 1;
+      totalF += mFormulas.length;
+      totalT += mTheorems.length;
+      totalP += mPeople.length;
+
+      const actLabel = a.order === 0 ? "序幕" : `第 ${a.order} 幕`;
+      const narrativeHtml = state.focus === "all"
+        ? `
+          <div class="act-narrative">
+            <p class="act-question">核心问题：${esc(a.coreQuestion)}</p>
+            <ul class="act-steps">${a.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
+            <div class="insight-box"><strong>关键直觉：</strong>${esc(a.keyInsight)}</div>
+          </div>
+        `
+        : `<p class="act-question-compact"><strong>核心问题：</strong>${esc(a.coreQuestion)}</p>`;
+
+      const showLab = Boolean(a.labId) && (state.focus === "all" || state.focus === "formulas") && !state.query;
+      const labHtml = showLab
+        ? (a.labId === "spiral" ? renderSpiralLabHtml() : a.labId === "wave" ? renderWaveLabHtml() : "")
+        : "";
+
+      const formulaSection = showFormulas && mFormulas.length > 0
+        ? `
+          <div class="sub-block">
+            <div class="sub-block-head">
+              <h4 class="sub-block-title">本幕核心公式 <span class="sub-block-count">${mFormulas.length}</span></h4>
+            </div>
+            <div class="card-grid">${mFormulas.map(renderFormulaCard).join("")}</div>
+          </div>
+        `
+        : "";
+
+      const relatedTheoremRow = mRelatedTheorems.length > 0
+        ? `
+          <div class="related-strip">
+            <span>本幕关联提及：</span>
+            ${mRelatedTheorems.map((t) => {
+              const pa = ACT_MAP.get(t.actId);
+              return `<button class="chip chip-t" type="button" data-jump-id="${esc(t.id)}" data-jump-type="theorem">${esc(t.name.split("（")[0])}${pa ? `（主属：${esc(pa.shortTitle)}）` : ""}</button>`;
+            }).join("")}
+          </div>
+        `
+        : "";
+
+      const theoremSection = showTheorems && (mTheorems.length > 0 || mRelatedTheorems.length > 0)
+        ? `
+          <div class="sub-block">
+            <div class="sub-block-head">
+              <h4 class="sub-block-title">本幕定理与猜想 <span class="sub-block-count">${mTheorems.length}</span></h4>
+            </div>
+            ${mTheorems.length > 0 ? `<div class="card-grid">${mTheorems.map(renderTheoremCard).join("")}</div>` : ""}
+            ${relatedTheoremRow}
+          </div>
+        `
+        : "";
+
+      const returningPeopleRow = mReturningPeople.length > 0
+        ? `
+          <div class="related-strip">
+            <span>本幕复现人物（点击回溯首次登场）：</span>
+            ${mReturningPeople.map((p) => {
+              const pa = ACT_MAP.get(p.primaryActId);
+              return `<button class="chip chip-p" type="button" data-jump-id="${esc(p.id)}" data-jump-type="person">${esc(p.name)}${pa ? `（${esc(pa.shortTitle)}）` : ""}</button>`;
+            }).join("")}
+          </div>
+        `
+        : "";
+
+      const peopleSection = showPeople && (mPeople.length > 0 || mReturningPeople.length > 0)
+        ? `
+          <div class="sub-block">
+            <div class="sub-block-head">
+              <h4 class="sub-block-title">本幕登场人物与机构 <span class="sub-block-count">${mPeople.length}</span></h4>
+            </div>
+            ${mPeople.length > 0 ? `<div class="people-grid">${mPeople.map(renderPersonCard).join("")}</div>` : ""}
+            ${returningPeopleRow}
+          </div>
+        `
+        : "";
+
+      return `
+        <section class="act-chapter" id="${esc(a.id)}">
+          <div class="act-header">
+            <div class="act-header-main">
+              <div class="act-badge-row">
+                <span class="act-badge">${esc(actLabel)}</span>
+                <div class="act-count-pills">
+                  <span class="count-pill">公式 ${b.formulas.length}</span>
+                  <span class="count-pill">定理 ${b.theorems.length}</span>
+                  <span class="count-pill">人物 ${b.people.length}</span>
+                </div>
+              </div>
+              <h3 class="act-title">${esc(a.title)}</h3>
+            </div>
+            <a class="ts-link" href="${esc(ytLink(a.tsSec))}" target="_blank" rel="noopener">▶ ${esc(a.timeRange)}</a>
+          </div>
+          ${narrativeHtml}
+          ${labHtml}
+          ${formulaSection}
+          ${theoremSection}
+          ${peopleSection}
+        </section>
+      `;
+    }).filter(Boolean).join("");
+
+    if (!blocksHtml) {
+      container.innerHTML = `<div class="empty-state">当前筛选条件下没有匹配的内容，可清空搜索词或切换回「完整脉络」。</div>`;
+    } else {
+      container.innerHTML = blocksHtml;
+    }
+
+    const summaryEl = document.getElementById("searchSummary");
+    if (state.query || state.focus !== "all") {
+      summaryEl.textContent = `${totalActsShown} 幕 · ${totalF} 公式 / ${totalT} 定理 / ${totalP} 人物`;
+    } else {
+      summaryEl.textContent = "";
+    }
+
+    syncControlsFromState();
+    renderMathIn(container);
+    if (document.getElementById("canvasSpiral")) drawSpiral();
+    if (document.getElementById("canvasWave")) drawWave();
+    observeActs();
+  }
+
   function jumpToTarget(id, type) {
-    if (type === "formula" && formulaCat !== "all") {
-      formulaCat = "all";
-      syncActivePill("#formulaFilters", "data-cat", "all");
-      renderFormulas();
-    } else if (type === "theorem" && theoremStatus !== "all") {
-      theoremStatus = "all";
-      syncActivePill("#theoremFilters", "data-status", "all");
-      renderTheorems();
-    } else if (type === "person" && peopleEra !== "all") {
-      peopleEra = "all";
-      syncActivePill("#peopleFilters", "data-era", "all");
-      renderPeople();
+    let el = document.getElementById(id);
+    if (!el) {
+      state.focus = "all";
+      state.theoremStatus = "all";
+      state.query = "";
+      renderStoryline();
+      el = document.getElementById(id);
     }
-    if (searchQuery) {
-      searchQuery = "";
-      document.getElementById("globalSearch").value = "";
-      renderAllLists();
-    }
-    const el = document.getElementById(id);
     if (!el) return;
     el.scrollIntoView({ behavior: "smooth", block: "center" });
     el.classList.remove("pulse-target");
@@ -1080,208 +1704,15 @@
     el.classList.add("pulse-target");
   }
 
-  function syncActivePill(containerSel, attr, val) {
-    document.querySelectorAll(`${containerSel} .pill`).forEach((btn) => {
-      btn.classList.toggle("active", btn.getAttribute(attr) === val);
-    });
-  }
-
-  // Render Acts
-  function renderActs() {
-    const box = document.getElementById("actsContainer");
-    box.innerHTML = DATA.acts.map((a) => {
-      const fChips = a.formulaIds.map((id) => {
-        const f = FORMULA_MAP.get(id);
-        return f ? `<button class="chip chip-f" type="button" data-jump-id="${esc(id)}" data-jump-type="formula">公式：${esc(f.name)}</button>` : "";
-      }).join("");
-      const tChips = a.theoremIds.map((id) => {
-        const t = THEOREM_MAP.get(id);
-        return t ? `<button class="chip chip-t" type="button" data-jump-id="${esc(id)}" data-jump-type="theorem">定理：${esc(t.name.split("（")[0])}</button>` : "";
-      }).join("");
-      const pChips = a.personIds.map((id) => {
-        const p = PERSON_MAP.get(id);
-        return p ? `<button class="chip chip-p" type="button" data-jump-id="${esc(id)}" data-jump-type="person">${esc(p.name)}</button>` : "";
-      }).join("");
-
-      return `
-        <article class="act-card" id="${esc(a.id)}">
-          <div class="act-top">
-            <h3 class="act-title">${esc(a.title)}</h3>
-            <a class="ts-link" href="${esc(ytLink(a.tsSec))}" target="_blank" rel="noopener">▶ ${esc(a.timeRange)}</a>
-          </div>
-          <p class="act-question">核心问题：${esc(a.coreQuestion)}</p>
-          <ul class="act-steps">
-            ${a.steps.map((s) => `<li>${esc(s)}</li>`).join("")}
-          </ul>
-          <div class="insight-box"><strong>关键直觉：</strong>${esc(a.keyInsight)}</div>
-          <div class="chip-row">
-            ${fChips}${tChips}${pChips}
-          </div>
-        </article>
-      `;
-    }).join("");
-  }
-
-  const CAT_LABELS = {
-    prime: "素数分布",
-    euler: "欧拉级数与乘积",
-    transform: "生成函数与变换",
-    analytic: "延拓、留数与显式公式",
-    consequence: "推论与量子物理"
-  };
-
-  function matchesQuery(text) {
-    if (!searchQuery) return true;
-    return text.toLowerCase().includes(searchQuery.toLowerCase());
-  }
-
-  function renderFormulas() {
-    const box = document.getElementById("formulasContainer");
-    const list = DATA.formulas.filter((f) => {
-      if (formulaCat !== "all" && f.category !== formulaCat) return false;
-      const hay = `${f.name} ${f.plainFallback} ${f.intuition} ${f.roleInArc}`;
-      return matchesQuery(hay);
-    });
-    if (!list.length) {
-      box.innerHTML = `<div class="empty-state">当前筛选条件下没有匹配的公式。</div>`;
-      return;
-    }
-    box.innerHTML = list.map((f) => {
-      const act = ACT_MAP.get(f.actId);
-      const pChips = f.personIds.map((id) => {
-        const p = PERSON_MAP.get(id);
-        return p ? `<button class="chip chip-p" type="button" data-jump-id="${esc(id)}" data-jump-type="person">${esc(p.name)}</button>` : "";
-      }).join("");
-      const tChips = f.theoremIds.map((id) => {
-        const t = THEOREM_MAP.get(id);
-        return t ? `<button class="chip chip-t" type="button" data-jump-id="${esc(id)}" data-jump-type="theorem">${esc(t.name.split("（")[0])}</button>` : "";
-      }).join("");
-      return `
-        <article class="item-card" id="${esc(f.id)}">
-          <div class="card-head">
-            <div>
-              <h3 class="card-title">${esc(f.name)}</h3>
-              <div class="card-sub">${esc(CAT_LABELS[f.category] || f.category)}</div>
-            </div>
-            <a class="ts-link" href="${esc(ytLink(f.tsSec))}" target="_blank" rel="noopener">▶ ${esc(f.tsLabel)}</a>
-          </div>
-          <div class="math-box" data-tex="${esc(f.latex)}">${esc(f.plainFallback)}</div>
-          <ul class="sym-list">
-            ${f.symbols.map((s) => `<li><span class="sym-key math-inline" data-tex="${esc(s.sym)}">${esc(s.sym)}</span><span>${esc(s.meaning)}</span></li>`).join("")}
-          </ul>
-          <p class="card-body"><strong>直观解释：</strong>${esc(f.intuition)}</p>
-          <p class="card-body"><strong>脉络作用：</strong>${esc(f.roleInArc)}</p>
-          <div class="chip-row">
-            ${act ? `<button class="chip" type="button" data-jump-id="${esc(act.id)}" data-jump-type="act">${esc(act.shortTitle)}</button>` : ""}
-            ${tChips}${pChips}
-          </div>
-        </article>
-      `;
-    }).join("");
-    renderMathIn(box);
-  }
-
-  const STATUS_BADGE = {
-    proved: "b-proved",
-    proved_2026: "b-2026",
-    corollary_equiv: "b-equiv",
-    open: "b-open"
-  };
-
-  function renderTheorems() {
-    const box = document.getElementById("theoremsContainer");
-    const list = DATA.theorems.filter((t) => {
-      if (theoremStatus !== "all" && t.status !== theoremStatus) return false;
-      const hay = `${t.name} ${t.enName} ${t.statement} ${t.roleInArc} ${t.statusLabel}`;
-      return matchesQuery(hay);
-    });
-    if (!list.length) {
-      box.innerHTML = `<div class="empty-state">当前筛选条件下没有匹配的定理或猜想。</div>`;
-      return;
-    }
-    box.innerHTML = list.map((t) => {
-      const act = ACT_MAP.get(t.actId);
-      const depChips = t.dependsOn.map((id) => {
-        const dt = THEOREM_MAP.get(id);
-        return dt ? `<button class="chip" type="button" data-jump-id="${esc(id)}" data-jump-type="theorem">← ${esc(dt.name.split("（")[0])}</button>` : "";
-      }).join("");
-      const enChips = t.enables.map((id) => {
-        const et = THEOREM_MAP.get(id);
-        return et ? `<button class="chip chip-t" type="button" data-jump-id="${esc(id)}" data-jump-type="theorem">→ ${esc(et.name.split("（")[0])}</button>` : "";
-      }).join("");
-      const pChips = t.personIds.map((id) => {
-        const p = PERSON_MAP.get(id);
-        return p ? `<button class="chip chip-p" type="button" data-jump-id="${esc(id)}" data-jump-type="person">${esc(p.name)}</button>` : "";
-      }).join("");
-      return `
-        <article class="item-card" id="${esc(t.id)}">
-          <div class="card-head">
-            <div>
-              <h3 class="card-title">${esc(t.name)}</h3>
-              <div class="card-sub">${esc(t.enName)} · ${esc(t.year)}</div>
-            </div>
-            <span class="badge ${STATUS_BADGE[t.status] || "b-neutral"}">${esc(t.statusLabel)}</span>
-          </div>
-          <p class="card-body"><strong>内容陈述：</strong>${esc(t.statement)}</p>
-          <p class="card-body"><strong>在脉络中的角色：</strong>${esc(t.roleInArc)}</p>
-          <div class="chip-row">
-            <a class="ts-link" href="${esc(ytLink(t.tsSec))}" target="_blank" rel="noopener">▶ ${esc(t.tsLabel)}</a>
-            ${act ? `<button class="chip" type="button" data-jump-id="${esc(act.id)}" data-jump-type="act">${esc(act.shortTitle)}</button>` : ""}
-            ${depChips}${enChips}${pChips}
-          </div>
-        </article>
-      `;
-    }).join("");
-  }
-
-  function renderPeople() {
-    const box = document.getElementById("peopleContainer");
-    const list = DATA.people.filter((p) => {
-      if (peopleEra !== "all" && p.era !== peopleEra) return false;
-      const hay = `${p.name} ${p.enName} ${p.role} ${p.contribution} ${p.videoQuoteOrDetail}`;
-      return matchesQuery(hay);
-    });
-    if (!list.length) {
-      box.innerHTML = `<div class="empty-state">当前筛选条件下没有匹配的人物或机构。</div>`;
-      return;
-    }
-    box.innerHTML = list.map((p) => {
-      const badgeCls = p.kind === "org" ? "b-2026" : "b-neutral";
-      const actChips = p.actIds.map((id) => {
-        const a = ACT_MAP.get(id);
-        return a ? `<button class="chip" type="button" data-jump-id="${esc(id)}" data-jump-type="act">${esc(a.shortTitle)}</button>` : "";
-      }).join("");
-      return `
-        <article class="item-card" id="${esc(p.id)}">
-          <div class="card-head">
-            <div>
-              <h3 class="card-title">${esc(p.name)}</h3>
-              <div class="card-sub">${esc(p.enName)} · ${esc(p.years)}</div>
-            </div>
-            <span class="badge ${badgeCls}">${esc(p.role)}</span>
-          </div>
-          <p class="card-body"><strong>核心贡献：</strong>${esc(p.contribution)}</p>
-          <p class="card-body"><strong>视频细节：</strong>${esc(p.videoQuoteOrDetail)}</p>
-          <div class="chip-row">
-            <a class="ts-link" href="${esc(ytLink(p.tsSec))}" target="_blank" rel="noopener">▶ ${esc(p.tsLabel)}</a>
-            ${actChips}
-          </div>
-        </article>
-      `;
-    }).join("");
-  }
-
-  function renderAllLists() {
-    renderFormulas();
-    renderTheorems();
-    renderPeople();
-  }
-
-  // Event delegation for chips & SVG nodes
   document.addEventListener("click", (e) => {
     const jumpEl = e.target.closest("[data-jump-id]");
     if (jumpEl) {
       jumpToTarget(jumpEl.getAttribute("data-jump-id"), jumpEl.getAttribute("data-jump-type"));
+      return;
+    }
+    const sbAct = e.target.closest("[data-act-nav]");
+    if (sbAct) {
+      jumpToTarget(sbAct.getAttribute("data-act-nav"), "act");
       return;
     }
     const arcNode = e.target.closest(".arc-node[data-act]");
@@ -1289,39 +1720,33 @@
       jumpToTarget(arcNode.getAttribute("data-act"), "act");
       return;
     }
-    const kpi = e.target.closest(".kpi-card[data-jump]");
+    const kpi = e.target.closest(".kpi-card[data-focus-jump]");
     if (kpi) {
-      const target = document.querySelector(kpi.getAttribute("data-jump"));
+      state.focus = kpi.getAttribute("data-focus-jump");
+      if (state.focus !== "theorems") state.theoremStatus = "all";
+      renderStoryline();
+      const target = document.getElementById("sec-storyline");
       if (target) target.scrollIntoView({ behavior: "smooth" });
     }
   });
 
-  // Filters
-  document.getElementById("formulaFilters").addEventListener("click", (e) => {
-    const btn = e.target.closest(".pill[data-cat]");
+  document.getElementById("focusTabs").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-focus]");
     if (!btn) return;
-    formulaCat = btn.getAttribute("data-cat");
-    syncActivePill("#formulaFilters", "data-cat", formulaCat);
-    renderFormulas();
+    state.focus = btn.getAttribute("data-focus");
+    renderStoryline();
   });
-  document.getElementById("theoremFilters").addEventListener("click", (e) => {
+
+  document.getElementById("theoremStatusRow").addEventListener("click", (e) => {
     const btn = e.target.closest(".pill[data-status]");
     if (!btn) return;
-    theoremStatus = btn.getAttribute("data-status");
-    syncActivePill("#theoremFilters", "data-status", theoremStatus);
-    renderTheorems();
-  });
-  document.getElementById("peopleFilters").addEventListener("click", (e) => {
-    const btn = e.target.closest(".pill[data-era]");
-    if (!btn) return;
-    peopleEra = btn.getAttribute("data-era");
-    syncActivePill("#peopleFilters", "data-era", peopleEra);
-    renderPeople();
+    state.theoremStatus = btn.getAttribute("data-status");
+    renderStoryline();
   });
 
   document.getElementById("globalSearch").addEventListener("input", (e) => {
-    searchQuery = e.target.value.trim();
-    renderAllLists();
+    state.query = e.target.value.trim();
+    renderStoryline();
   });
 
   themeBtn.addEventListener("click", () => {
@@ -1329,9 +1754,6 @@
     applyTheme(isDark ? "light" : "dark");
   });
 
-  // ==========================
-  // Lab A: Euler-Maclaurin Zeta(1/2 + it) Spiral (N = 30)
-  // ==========================
   function zetaCritical(t) {
     const sigma = 0.5, N = 30;
     let re = 0, im = 0;
@@ -1372,7 +1794,7 @@
   function setupCanvas(canvas) {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rect = canvas.getBoundingClientRect();
-    const w = Math.max(280, Math.floor(rect.width));
+    const w = Math.max(260, Math.floor(rect.width));
     const h = Math.max(240, Math.floor(rect.height));
     if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
       canvas.width = Math.floor(w * dpr);
@@ -1387,17 +1809,17 @@
     return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   }
 
-  const spiralSlider = document.getElementById("spiralSlider");
-  const spiralPlayBtn = document.getElementById("spiralPlayBtn");
-  const spiralReadout = document.getElementById("spiralReadout");
-  let spiralTimer = null;
-
   function drawSpiral() {
     const canvas = document.getElementById("canvasSpiral");
+    const spiralSlider = document.getElementById("spiralSlider");
+    const spiralReadout = document.getElementById("spiralReadout");
+    if (!canvas || !spiralSlider || !spiralReadout) return;
+
     const { ctx, w, h } = setupCanvas(canvas);
     const tMax = parseFloat(spiralSlider.value);
+    spiralVal = tMax;
 
-    const bg = cssVar("--surface-2");
+    const bg = cssVar("--surface");
     const grid = cssVar("--border");
     const textCol = cssVar("--text-2");
     const accent = cssVar("--accent");
@@ -1406,14 +1828,12 @@
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, w, h);
 
-    // Coordinate mapping: Re in [-1.6, 3.6], Im in [-2.6, 2.6]
     const cx = w * 0.36;
     const cy = h * 0.50;
     const scale = Math.min(w / 5.6, h / 5.4);
     const toX = (re) => cx + re * scale;
     const toY = (im) => cy - im * scale;
 
-    // Axes & unit circle
     ctx.strokeStyle = grid;
     ctx.lineWidth = 1;
     ctx.beginPath();
@@ -1427,7 +1847,6 @@
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // Origin cross
     ctx.fillStyle = ok;
     ctx.beginPath();
     ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
@@ -1436,7 +1855,6 @@
     ctx.font = "11px ui-monospace, monospace";
     ctx.fillText("(0, 0)", cx + 7, cy - 6);
 
-    // Curve
     const steps = Math.max(2, Math.floor(tMax * 40));
     ctx.strokeStyle = accent;
     ctx.lineWidth = 1.9;
@@ -1452,7 +1870,6 @@
     }
     ctx.stroke();
 
-    // Mark zero crossings <= tMax
     const passed = ZEROS_50.filter((g) => g <= tMax && g <= 45);
     if (passed.length > 0) {
       ctx.fillStyle = ok;
@@ -1461,7 +1878,6 @@
       ctx.fillText(`已刺穿原点: ${label}`, 10, 18);
     }
 
-    // Current head
     ctx.fillStyle = accent;
     ctx.beginPath();
     ctx.arc(toX(cur[0]), toY(cur[1]), 5, 0, Math.PI * 2);
@@ -1472,43 +1888,6 @@
       `t = ${tMax.toFixed(2)} | ζ(1/2+it) = ${cur[0].toFixed(4)} ${cur[1] >= 0 ? "+" : "-"} ${Math.abs(cur[1]).toFixed(4)}i | |ζ| = ${mag.toFixed(4)} | 穿过零点: ${passed.length} 个`;
   }
 
-  spiralSlider.addEventListener("input", drawSpiral);
-  document.querySelectorAll("[data-gamma]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      if (spiralTimer) {
-        clearInterval(spiralTimer);
-        spiralTimer = null;
-        spiralPlayBtn.textContent = "播放";
-      }
-      spiralSlider.value = btn.getAttribute("data-gamma");
-      drawSpiral();
-    });
-  });
-  spiralPlayBtn.addEventListener("click", () => {
-    if (spiralTimer) {
-      clearInterval(spiralTimer);
-      spiralTimer = null;
-      spiralPlayBtn.textContent = "播放";
-      return;
-    }
-    if (parseFloat(spiralSlider.value) >= 44.8) spiralSlider.value = "0";
-    spiralPlayBtn.textContent = "暂停";
-    spiralTimer = setInterval(() => {
-      let v = parseFloat(spiralSlider.value) + 0.14;
-      if (v >= 45) {
-        v = 45;
-        clearInterval(spiralTimer);
-        spiralTimer = null;
-        spiralPlayBtn.textContent = "播放";
-      }
-      spiralSlider.value = v.toFixed(2);
-      drawSpiral();
-    }, 30);
-  });
-
-  // ==========================
-  // Lab B: Explicit Formula Wave Reconstruction of psi(x)
-  // ==========================
   const X_MAX = 56;
   const PRIME_POWER_JUMPS = (() => {
     const jumps = new Float64Array(X_MAX + 1);
@@ -1537,15 +1916,17 @@
     return val;
   }
 
-  const waveSlider = document.getElementById("waveSlider");
-  const waveReadout = document.getElementById("waveReadout");
-
   function drawWave() {
     const canvas = document.getElementById("canvasWave");
+    const waveSlider = document.getElementById("waveSlider");
+    const waveReadout = document.getElementById("waveReadout");
+    if (!canvas || !waveSlider || !waveReadout) return;
+
     const { ctx, w, h } = setupCanvas(canvas);
     const nZeros = parseInt(waveSlider.value, 10);
+    waveVal = nZeros;
 
-    const bg = cssVar("--surface-2");
+    const bg = cssVar("--surface");
     const grid = cssVar("--border");
     const textCol = cssVar("--text-2");
     const accent = cssVar("--accent");
@@ -1562,7 +1943,6 @@
     const toX = (x) => padL + ((x - xMin) / (xMax - xMin)) * pw;
     const toY = (y) => padT + ph - (y / yMax) * ph;
 
-    // Grid & axes
     ctx.strokeStyle = grid;
     ctx.lineWidth = 1;
     ctx.font = "11px ui-monospace, monospace";
@@ -1578,7 +1958,6 @@
       ctx.fillText(String(gy), 8, py + 4);
     }
 
-    // y = x dashed trend
     ctx.strokeStyle = textCol;
     ctx.setLineDash([4, 4]);
     ctx.beginPath();
@@ -1587,7 +1966,6 @@
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // Exact step function psi(x)
     ctx.strokeStyle = accent;
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -1599,7 +1977,6 @@
     ctx.lineTo(toX(X_MAX), toY(PRIME_POWER_JUMPS[X_MAX]));
     ctx.stroke();
 
-    // Approximation psi_N(x)
     ctx.strokeStyle = warn;
     ctx.lineWidth = 1.8;
     ctx.beginPath();
@@ -1613,7 +1990,6 @@
     }
     ctx.stroke();
 
-    // Legend
     ctx.fillStyle = accent;
     ctx.fillRect(padL + 8, padT + 6, 12, 3);
     ctx.fillStyle = textCol;
@@ -1628,17 +2004,59 @@
       `已叠加前 ${nZeros} 对非平凡零点（N=0 时仅线性趋势减常数；N 越大，x=2,3,4,5,7,8,9,11… 质数幂台阶越陡峭）`;
   }
 
-  waveSlider.addEventListener("input", drawWave);
-  document.querySelectorAll("[data-n]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      waveSlider.value = btn.getAttribute("data-n");
+  const storylineBox = document.getElementById("storylineContainer");
+  storylineBox.addEventListener("input", (e) => {
+    if (e.target.id === "spiralSlider") drawSpiral();
+    else if (e.target.id === "waveSlider") drawWave();
+  });
+  storylineBox.addEventListener("click", (e) => {
+    const gammaBtn = e.target.closest("[data-gamma]");
+    if (gammaBtn) {
+      stopSpiralTimer();
+      const playBtn = document.getElementById("spiralPlayBtn");
+      const slider = document.getElementById("spiralSlider");
+      if (playBtn) playBtn.textContent = "播放";
+      if (slider) slider.value = gammaBtn.getAttribute("data-gamma");
+      drawSpiral();
+      return;
+    }
+    const playBtn = e.target.closest("#spiralPlayBtn");
+    if (playBtn) {
+      const slider = document.getElementById("spiralSlider");
+      if (!slider) return;
+      if (spiralTimer) {
+        stopSpiralTimer();
+        playBtn.textContent = "播放";
+        return;
+      }
+      if (parseFloat(slider.value) >= 44.8) slider.value = "0";
+      playBtn.textContent = "暂停";
+      spiralTimer = setInterval(() => {
+        const activeSlider = document.getElementById("spiralSlider");
+        const activeBtn = document.getElementById("spiralPlayBtn");
+        if (!activeSlider || !activeBtn) {
+          stopSpiralTimer();
+          return;
+        }
+        let v = parseFloat(activeSlider.value) + 0.14;
+        if (v >= 45) {
+          v = 45;
+          stopSpiralTimer();
+          activeBtn.textContent = "播放";
+        }
+        activeSlider.value = v.toFixed(2);
+        drawSpiral();
+      }, 30);
+      return;
+    }
+    const nBtn = e.target.closest("[data-n]");
+    if (nBtn) {
+      const slider = document.getElementById("waveSlider");
+      if (slider) slider.value = nBtn.getAttribute("data-n");
       drawWave();
-    });
+    }
   });
 
-  // ==========================
-  // Transcript Lazy Load & Search
-  // ==========================
   let transcriptData = null;
   const trActSelect = document.getElementById("trActFilter");
   DATA.acts.forEach((a) => {
@@ -1697,20 +2115,8 @@
   document.getElementById("trSearch").addEventListener("input", renderTranscript);
   trActSelect.addEventListener("change", renderTranscript);
 
-  // Active nav highlight on scroll
-  const navLinks = Array.from(document.querySelectorAll(".nav-link"));
-  const sections = navLinks.map((l) => document.querySelector(l.getAttribute("href"))).filter(Boolean);
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      navLinks.forEach((l) => l.classList.toggle("active", l.getAttribute("href") === `#${entry.target.id}`));
-    });
-  }, { rootMargin: "-25% 0px -65% 0px" });
-  sections.forEach((s) => io.observe(s));
-
-  // Initial render
-  renderActs();
-  renderAllLists();
+  renderSidebarAndDiagramCounts();
+  renderStoryline();
   applyTheme(savedTheme);
   window.addEventListener("resize", () => { drawSpiral(); drawWave(); });
   window.addEventListener("load", () => renderMathIn(document));
